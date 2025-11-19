@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+cmd="npx playwright test"
+docker compose exec playwright /bin/bash -c "$cmd"

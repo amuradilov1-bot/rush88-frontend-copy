@@ -1,0 +1,10 @@
+{
+  "name": "@rush88/rush88-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@rush88/rush88"
+    ]
+  }
+}

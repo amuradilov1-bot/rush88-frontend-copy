@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+cmd="npm $@"
+docker compose exec app /bin/sh -c "$cmd"

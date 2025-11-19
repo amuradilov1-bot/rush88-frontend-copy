@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+cmd="nx $@"
+docker compose exec app /bin/sh -c "$cmd"
