@@ -6,9 +6,9 @@
 
 ## Commands
 
-To access `npm` inside container run `bin/npm {command}`
-To access `nx` inside container run `bin/nx {command}`
-To run lint for project `bin/nx lint rush88`
+To access `npm` inside container run `bin/npm {command}`\
+To access `nx` inside container run `bin/nx {command}`\
+To run lint for project `bin/nx lint rush88`\
 To run type-cjecl for project `bin/nx typecheck rush88`
 
 ## Playwright
