@@ -1,0 +1,15 @@
+{
+  "name": "@rush88/rush88",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/rush88/src",
+  "projectType": "application",
+  "tags": ["type:app"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit --project apps/rush88/tsconfig.json"
+      }
+    }
+  }
+}

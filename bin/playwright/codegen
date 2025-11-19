@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+cmd="npx playwright codegen $@"
+docker compose exec playwright /bin/bash -c "$cmd"

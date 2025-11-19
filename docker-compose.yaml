@@ -1,0 +1,35 @@
+name: 'rush88-frontend'
+
+services:
+  app:
+    container_name: rush88-frontend
+    network_mode: host
+    build:
+      dockerfile: ./docker/app/Dockerfile
+      target: dev
+      args:
+        - UID=${UID}
+    entrypoint: tail -F /dev/null
+    volumes:
+      - ./app:/app
+      - npmcache:/home/app/.npm
+    env_file:
+      - .env
+
+  playwright:
+    network_mode: host
+    build:
+      dockerfile: ./docker/playwright/Dockerfile
+      target: dev
+      args:
+        - UID=${UID}
+    entrypoint: /bin/bash -c "npm install && tail -F /dev/null"
+    user: $UID
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - ./app:/e2e
+      - ~/.Xauthority:/root/.Xauthority:ro
+
+volumes:
+  npmcache: { }
