@@ -9,7 +9,6 @@ services:
       target: dev
       args:
         - UID=${UID}
-    entrypoint: tail -F /dev/null
     volumes:
       - ./app:/app
       - npmcache:/home/app/.npm
