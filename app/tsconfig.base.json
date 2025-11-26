@@ -16,6 +16,10 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@rush88/source"]
+    "customConditions": ["@rush88/source"],
+    "paths": {
+      "@rush88/ui": ["libs/ui/src/index.ts"],
+      "@rush88/ui/*": ["libs/ui/src/*"]
+    }
   }
 }
