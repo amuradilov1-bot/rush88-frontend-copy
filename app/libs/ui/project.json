@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ui/src",
+  "projectType": "library",
+  "name": "ui",
+  "tags": ["type:ui"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {}
+  }
+}
+
+

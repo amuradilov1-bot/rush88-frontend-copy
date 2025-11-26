@@ -1,3 +1,5 @@
+import { Button } from '@rush88/ui';
+
 export default function Index() {
   /*
    * Replace the elements below with your own.
@@ -13,6 +15,11 @@ export default function Index() {
               <span> Hello there, </span>
               Welcome @rush88/rush88 👋
             </h1>
+            <div className="mt-4">
+              <Button>Shadcn Button Test</Button>
+              <Button variant="outline" className="ml-2">Outline</Button>
+              <Button variant="secondary" className="ml-2">Secondary</Button>
+            </div>
           </div>
 
           <div id="hero" className="rounded">

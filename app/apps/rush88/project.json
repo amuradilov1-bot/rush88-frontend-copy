@@ -4,6 +4,7 @@
   "sourceRoot": "apps/rush88/src",
   "projectType": "application",
   "tags": ["type:app"],
+  "postcssConfig": "apps/rush88/postcss.config.js",
   "targets": {
     "typecheck": {
       "executor": "nx:run-commands",
