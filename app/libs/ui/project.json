@@ -7,7 +7,20 @@
   "targets": {
     "lint": {},
     "test": {},
-    "typecheck": {}
+    "typecheck": {},
+    "storybook": {
+      "executor": "@nx/storybook:storybook",
+      "options": {
+        "configDir": "libs/ui/.storybook"
+      }
+    },
+    "build-storybook": {
+      "executor": "@nx/storybook:build",
+      "options": {
+        "configDir": "libs/ui/.storybook",
+        "outputDir": "dist/storybook/ui"
+      }
+    }
   }
 }
 

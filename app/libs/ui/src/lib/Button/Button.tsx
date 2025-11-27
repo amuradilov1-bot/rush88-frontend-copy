@@ -1,7 +1,7 @@
 import {
   Button as ShadcnButton,
   type ButtonProps as ShadcnButtonProps,
-} from "@rush88/ui/components/ui/button"
+} from "../../components/ui/button"
 
 export type ButtonProps = ShadcnButtonProps
 
