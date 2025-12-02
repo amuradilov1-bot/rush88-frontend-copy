@@ -1,12 +1,9 @@
-import {
-  Button as ShadcnButton,
-  type ButtonProps as ShadcnButtonProps,
-} from "../../components/ui/button"
+import ButtonComponent, { type ButtonProps as ButtonPropsType } from "../../components/ui/button/button"
 
-export type ButtonProps = ShadcnButtonProps
+export type ButtonProps = ButtonPropsType
 
 export const Button = (props: ButtonProps) => {
-  return <ShadcnButton {...props} />
+  return <ButtonComponent {...props} />
 }
 
 Button.displayName = "Button"
