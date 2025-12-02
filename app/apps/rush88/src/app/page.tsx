@@ -15,10 +15,22 @@ export default function Index() {
               <span> Hello there, </span>
               Welcome @rush88/rush88 👋
             </h1>
-            <div className="mt-4">
-              <Button>Shadcn Button Test</Button>
-              <Button variant="outline" className="ml-2">Outline</Button>
-              <Button variant="secondary" className="ml-2">Secondary</Button>
+            <div className="mt-4 space-y-4">
+              <h3 className="text-lg font-semibold">HeroUI Custom Buttons</h3>
+              <div className="flex flex-wrap gap-3">
+                <Button color="primaryGreen">Sign in</Button>
+                <Button color="primaryOrange">Sign Up</Button>
+                <Button color="searchIcon"></Button>
+                <Button color="giftIcon"></Button>
+                <Button color="bellIcon"></Button>
+                
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button color="primary" isLoading>Loading...</Button>
+                <Button color="secondary" isDisabled>Disabled</Button>
+                <Button color="primary" size="sm">Small</Button>
+                <Button color="primary" size="md">Medium</Button>
+              </div>
             </div>
           </div>
 
