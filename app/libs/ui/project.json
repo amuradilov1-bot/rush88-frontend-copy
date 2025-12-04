@@ -1,0 +1,27 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ui/src",
+  "projectType": "library",
+  "name": "ui",
+  "tags": ["type:ui"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {},
+    "storybook": {
+      "executor": "@nx/storybook:storybook",
+      "options": {
+        "configDir": "libs/ui/.storybook"
+      }
+    },
+    "build-storybook": {
+      "executor": "@nx/storybook:build",
+      "options": {
+        "configDir": "libs/ui/.storybook",
+        "outputDir": "dist/storybook/ui"
+      }
+    }
+  }
+}
+
+

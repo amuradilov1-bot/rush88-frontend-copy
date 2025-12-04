@@ -1,0 +1,63 @@
+stages:
+  - test
+  - audit
+  - build
+  - deploy
+
+include:
+  # test
+  - component: gitlab.blurify.com/devops/pipeline-catalog/node-lint-and-test@main
+
+  # dev
+  - component: gitlab.blurify.com/devops/pipeline-catalog/build-and-push-docker-image@main
+    inputs:
+      job_name: dev:build
+      stage: build
+      image_tag: dev
+      docker_file_path: "docker/app/Dockerfile"
+      docker_build_args: "--build-arg NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}"
+      environment: dev
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH == "dev"'
+          when: always
+        - when: never
+  - component: gitlab.blurify.com/devops/pipeline-catalog/deploy-docker-compose@main
+    inputs:
+      job_name: dev:deploy
+      stage: deploy
+      environment: dev
+      needs:
+        - job: dev:build
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH == "dev"'
+        - when: never
+      compose_file: docker-compose.dev.yml
+      tags:
+        - alpha04
+
+  # stage
+  - component: gitlab.blurify.com/devops/pipeline-catalog/build-and-push-docker-image@main
+    inputs:
+      job_name: stage:build
+      stage: build
+      image_tag: stage
+      docker_file_path: "docker/app/Dockerfile"
+      docker_build_args: "--build-arg NEXT_PUBLIC_TARGET_ENV=${NEXT_PUBLIC_TARGET_ENV}"
+      environment: stage
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'
+          when: always
+        - when: never
+  - component: gitlab.blurify.com/devops/pipeline-catalog/deploy-docker-compose@main
+    inputs:
+      job_name: stage:deploy
+      stage: deploy
+      environment: stage
+      needs:
+        - job: stage:build
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'
+        - when: never
+      compose_file: docker-compose.stage.yml
+      tags:
+        - alpha04
