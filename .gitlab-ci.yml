@@ -1,0 +1,7 @@
+stages:
+  - test
+  - audit
+
+include:
+  # test
+  - component: gitlab.blurify.com/devops/pipeline-catalog/node-lint-and-test@main
