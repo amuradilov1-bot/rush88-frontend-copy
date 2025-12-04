@@ -5,3 +5,5 @@ stages:
 include:
   # test
   - component: gitlab.blurify.com/devops/pipeline-catalog/node-lint-and-test@main
+    inputs:
+      image: node:24-alpine
