@@ -5,8 +5,8 @@ set -e
 npm install
 
 while true; do
-    nx start rush88 || {
-        echo "WARNING: nx start rush88 exited unexpectedly"
+    nx dev rush88 || {
+        echo "WARNING: nx dev rush88 exited unexpectedly"
         sleep 60
     }
 done
