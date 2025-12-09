@@ -15,9 +15,15 @@ To run type-cjecl for project `bin/nx typecheck rush88`
 
 - All available commands are located in the `bin/playwright` directory
 
+## Development rules
+
+Before you start making any changes, please check the project [development rules](./docs/developmentRules.md).
+
 ## MACOS workaround for network_mode:host
+
 - create a file docker-compose.override.yml
 - file contents:
+
 ```
 name: 'dan-frontend'
 
@@ -27,4 +33,5 @@ services:
     ports:
       - "${DOCKER_NETWORK_IP:-127.0.0.1}:3000:3000"
 ```
+
 restart container
