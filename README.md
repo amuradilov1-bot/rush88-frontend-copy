@@ -11,6 +11,8 @@ To access `nx` inside container run `bin/nx {command}`\
 To run lint for project `bin/nx lint rush88`\
 To run type-cjecl for project `bin/nx typecheck rush88`
 
+To run all frontends apps (useful for multizone) you can use the command: `nx run-many --target=dev --all` (optional parameter: `--output-style=stream`)
+
 ## Playwright
 
 - All available commands are located in the `bin/playwright` directory
