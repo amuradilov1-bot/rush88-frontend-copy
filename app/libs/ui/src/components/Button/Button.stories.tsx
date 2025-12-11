@@ -1,6 +1,7 @@
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-
 import { Button } from './Button';
+import { Search } from '../../icons'
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -15,7 +16,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: { type: 'select' },
-      options: ['primary', 'secondary', 'custom'],
+      options: ['primary', 'secondary', 'disabled'],
     },
     size: {
       control: { type: 'inline-radio' },
@@ -30,76 +31,42 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-export const Primary: Story = {};
-
-export const Secondary: Story = {
-  args: { variant: 'secondary' },
-};
-
-export const Custom: Story = {
-  args: { variant: 'custom' },
-};
-
-export const Sizes: Story = {
+export const AllButtons: Story = {
   render: (args) => (
-    <div className="flex gap-3 items-center flex-wrap">
-      <Button {...args} size="sm">
-        Small
-      </Button>
-      <Button {...args} size="md">
-        Medium
-      </Button>
-      <Button {...args} size="lg">
-        Large
-      </Button>
+    <div className='flex flex-col gap-3'>
+      <div className='flex w-80 border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
+        <Button {...args} variant='primary' size='sm'>Small</Button>
+        <Button {...args} variant='secondary' size='md'>Medium</Button>
+        <Button {...args} variant='disabled' size='lg'>Large</Button>
+      </div>
+
+      <div className='w-80 border border-dashed border-gray-300 p-3 grid gap-2'>
+        <Button {...args} fit={false}>Full width parent (fit = false)</Button>
+        <Button {...args} fit>Fit content (fit = true)</Button>
+      </div>
+
+      <div className='w-80 border border-dashed border-gray-300 p-3 grid gap-2'>
+        <Button {...args} asChild={true}><a href='#' className='no-underline'>Link inside Button</a></Button>
+      </div>
+
+      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
+        <Button {...args} variant='primary' size='sm' icon iconPosition='left'><Search /> Search</Button>
+        <Button {...args} variant='secondary' size='md' icon iconPosition='left'><Search /> Search</Button>
+        <Button {...args} variant='tertiary' size='lg' icon iconPosition='right'><Search /> Search</Button>
+        <Button {...args} variant='disabled' size='lg' icon iconPosition='right'><Search /> Search</Button>
+      </div>
+
+      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
+        <Button {...args} variant='primary' size='sm' icon iconPosition='left'><Search /></Button>
+        <Button {...args} variant='secondary' size='md' icon iconPosition='left'><Search /></Button>
+        <Button {...args} variant='tertiary' size='lg' icon iconPosition='right'><Search /></Button>
+        <Button {...args} variant='disabled' size='lg' icon iconPosition='right'><Search /></Button>
+      </div>
+
+      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
+        <Button {...args} variant='primary' size='md' vector>Sign In</Button>
+        <Button {...args} variant='secondary' size='md' vector>Sign Up</Button>
+      </div>
     </div>
   ),
-};
-
-export const Fit: Story = {
-  render: (args) => (
-    <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
-      <Button {...args} fit={false}>
-        Full width parent (fit = false)
-      </Button>
-      <Button {...args} fit>
-        Fit content (fit = true)
-      </Button>
-    </div>
-  ),
-};
-
-export const AsChildLink: Story = {
-  args: { asChild: true },
-  render: (args) => (
-    <Button {...args}>
-      <a href="#" className="no-underline">
-        Link inside Button
-      </a>
-    </Button>
-  ),
-};
-
-export const WithIcon: Story = {
-  render: (args) => (
-    <Button {...args}>
-      {/* Simple inline SVG icon for demonstration */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className="mr-2"
-        aria-hidden
-      >
-        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z" />
-      </svg>
-      With icon
-    </Button>
-  ),
-};
-
-export const Disabled: Story = {
-  args: { disabled: true },
 };
