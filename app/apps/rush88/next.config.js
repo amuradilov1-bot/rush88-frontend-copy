@@ -12,11 +12,21 @@ const nextConfig = {
   nx: {},
   // Transpile workspace packages
   transpilePackages: ['@rush88/ui'],
+  async rewrites() {
+    return [
+      {
+        source: '/account/:path*',
+        destination: 'http://localhost:3001/:path*' // Proxy to Account app
+      }
+    ];
+  }
 };
 
 const plugins = [
   // Add more Next.js plugins to this list if needed.
-  withNx,
+  withNx
 ];
 
-module.exports = composePlugins(...plugins)(nextConfig);
+const config = composePlugins(...plugins)(nextConfig);
+
+module.exports = config;

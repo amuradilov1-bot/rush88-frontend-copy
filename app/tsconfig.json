@@ -11,6 +11,12 @@
     },
     {
       "path": "./libs/ui"
+    },
+    {
+      "path": "./apps/modules/account-e2e"
+    },
+    {
+      "path": "./apps/modules/account"
     }
   ],
   "ts-node": {
