@@ -1,0 +1,10 @@
+@import "@rush88/ui/styles/globals.css";
+@source "../../../../libs/ui";
+
+@theme {
+  --color-primary: rgb(127,0,0);
+  --color-secondary: rgb(255,200,0);
+  --color-custom: rgb(123,123,200);
+
+  --color-white: rgb(255,255,255);
+}

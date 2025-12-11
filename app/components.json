@@ -12,10 +12,8 @@
   },
   "aliases": {
     "components": "@rush88/ui/components",
-    "utils": "@rush88/ui/utils",
-    "ui": "@rush88/ui/components",
-    "lib": "@rush88/ui/lib",
-    "hooks": "@rush88/ui/hooks"
+    "ui": "@rush88/ui",
+    "utils": "@rush88/ui/utils"
   }
 }
 
