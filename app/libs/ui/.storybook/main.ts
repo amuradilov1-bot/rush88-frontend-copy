@@ -4,7 +4,7 @@ import { mergeConfig } from 'vite';
 import { join } from 'path';
 
 const config: StorybookConfig = {
-  stories: ['../src/lib/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
+  stories: ['../src/components/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
@@ -19,6 +19,14 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           '@rush88/ui': join(__dirname, '../src'),
+          'virtual:brand-rush88.css': join(
+            __dirname,
+            '../../../apps/rush88/src/app/theme.css',
+          ),
+/*          'virtual:brand-other.css': join(
+            __dirname,
+            '../../../apps/other/src/app/theme.css',
+          ),*/
         },
         extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
       },

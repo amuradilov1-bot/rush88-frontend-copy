@@ -1,14 +1,11 @@
 import { Button } from '@rush88/ui';
 
 export default function Index() {
-  /*
-   * Replace the elements below with your own.
-   *
-   * Note: The corresponding styles are in the ./index.tailwind file.
-   */
   return (
-    <div>
-      Main app
+    <div className="flex flex-col">
+      <Button variant="primary" size="sm">Hello</Button>
+      <Button variant="secondary" size="md" fit>Hello2</Button>
+      <Button variant="primary" size="lg">Hello3</Button>
     </div>
   );
 }
