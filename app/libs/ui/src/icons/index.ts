@@ -15,3 +15,5 @@ export * from './SecondaryVectorTop';
 export * from './SecondaryVectorBottom';
 export * from './Search';
 export * from './Sports';
+export * from './PasswordVisible.icon';
+export * from './PasswordHidden.icon';
