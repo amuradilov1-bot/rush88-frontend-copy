@@ -17,7 +17,11 @@
       }
     ],
     "types": ["jest", "node"],
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": [
     "../../apps/rush88/.next/types/**/*.ts",

@@ -44,7 +44,9 @@ export const Primary: Story = {
   },
   args: {
     value: 'casino',
-    onChange: () => { /* noop for storybook args */ },
+    onChange: () => {
+      /* noop for storybook args */
+    },
     options: defaultOptions,
     variant: 'primary',
     size: 'md',
