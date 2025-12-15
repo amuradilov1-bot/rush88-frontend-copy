@@ -1,21 +1,17 @@
 import { Button } from '@rush88/ui';
-import { Search } from '@rush88/ui/icons';
 
-export default function Index() {
+import { getTranslation } from '@/libs/i18n/getTranslation';
+
+export default async function Index() {
+  const { t } = await getTranslation(['common']);
+
   return (
-    <div className="flex flex-col w-80 border border-dashed border-gray-300 p-3 grid gap-2">
+    <div className="flex flex-col">
       <Button variant="primary" size="sm">
-        {' '}
-        Primary Button
+        {t('welcome.title')}
       </Button>
       <Button variant="secondary" size="md" fit>
-        Secondary Button
-      </Button>
-      <Button variant="disabled" size="lg">
-        Disabled Button
-      </Button>
-      <Button variant="tertiary" size="lg" fit>
-        <Search />
+        {t('welcome.subtitle')}
       </Button>
     </div>
   );

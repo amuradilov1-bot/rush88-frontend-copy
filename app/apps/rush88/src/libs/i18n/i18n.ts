@@ -1,0 +1,44 @@
+import { createInstance } from 'i18next';
+import resourcesToBackend from 'i18next-resources-to-backend';
+import { initReactI18next } from 'react-i18next/initReactI18next';
+
+import { defaultNS, languages } from './settings';
+
+const runsOnServerSide = typeof window === 'undefined';
+
+export default async function initTranslations(
+  locale: string,
+  namespaces = [defaultNS],
+  i18nInstance = createInstance(),
+) {
+  i18nInstance = i18nInstance || createInstance();
+
+  await i18nInstance
+    .use(initReactI18next)
+    .use(
+      resourcesToBackend(
+        (language: string, namespace: string) =>
+          import(`@/libs/locales/${language}/${namespace}.json`),
+      ),
+    )
+    .init({
+      debug: false,
+      supportedLngs: languages,
+      fallbackLng: undefined,
+      lng: locale,
+      fallbackNS: defaultNS,
+      defaultNS,
+      ns: namespaces,
+      detection: {
+        order: ['path', 'htmlTag', 'cookie', 'navigator'],
+      },
+      preload: runsOnServerSide ? [locale] : [],
+    });
+
+  return {
+    i18n: i18nInstance,
+    resources: { [locale]: i18nInstance.services.resourceStore.data[locale] },
+    t: i18nInstance.t,
+    lng: locale,
+  };
+}
