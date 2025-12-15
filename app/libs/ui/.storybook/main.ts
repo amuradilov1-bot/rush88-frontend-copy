@@ -5,10 +5,7 @@ import { join } from 'path';
 
 const config: StorybookConfig = {
   stories: ['../src/components/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
-  addons: [
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
-  ],
+  addons: ['@storybook/addon-essentials', '@storybook/addon-interactions'],
   framework: {
     name: '@storybook/react-vite',
     options: {},
@@ -23,7 +20,7 @@ const config: StorybookConfig = {
             __dirname,
             '../../../apps/rush88/src/app/theme.css',
           ),
-/*          'virtual:brand-other.css': join(
+          /*          'virtual:brand-other.css': join(
             __dirname,
             '../../../apps/other/src/app/theme.css',
           ),*/
@@ -35,4 +32,3 @@ const config: StorybookConfig = {
 };
 
 export default config;
-

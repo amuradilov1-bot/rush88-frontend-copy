@@ -22,7 +22,7 @@ const brands: Record<string, BrandDef> = {
     title: 'Rush88',
     importCss: () => import('virtual:brand-rush88.css'),
   },
-/*  other: {
+  /*  other: {
     title: 'Other',
     importCss: () => import('virtual:brand-other.css'),
   },*/
@@ -35,7 +35,10 @@ export const globalTypes = {
     defaultValue: 'rush88',
     toolbar: {
       icon: 'paintbrush',
-      items: Object.entries(brands).map(([value, { title }]) => ({ value, title })),
+      items: Object.entries(brands).map(([value, { title }]) => ({
+        value,
+        title,
+      })),
       dynamicTitle: true,
     },
   },
@@ -54,7 +57,7 @@ const headStyleNodes = (): StyleNode[] => {
 
 const diffNodes = (before: StyleNode[], after: StyleNode[]): StyleNode[] => {
   const beforeSet = new Set(before);
-  return after.filter((n) => !beforeSet.has(n));
+  return after.filter(n => !beforeSet.has(n));
 };
 
 const loadBrandStylesOnce = async (brand: string): Promise<void> => {
@@ -78,7 +81,7 @@ const activateBrandStyles = (brand: string): void => {
   if (typeof document === 'undefined') return;
   loadedNodes.forEach((nodes, id) => {
     const isActive = id === brand;
-    nodes.forEach((node) => {
+    nodes.forEach(node => {
       node.setAttribute('data-brand-owner', id);
 
       if (isActive) {
@@ -103,4 +106,3 @@ const withBrand: Decorator = (Story, context) => {
 };
 
 export const decorators = [withBrand];
-

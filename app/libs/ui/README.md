@@ -12,15 +12,13 @@ Shared UI component library powered by shadcn/ui components.
 ## Usage
 
 ```tsx
-import { Button } from "@rush88/ui"
+import { Button } from '@rush88/ui';
 
 export function Example() {
-  return <Button>Click me</Button>
+  return <Button>Click me</Button>;
 }
 ```
 
 ## Testing
 
 Run `nx test ui` to execute the unit tests via Jest.
-
-

@@ -7,7 +7,7 @@ describe('Input.Text', () => {
     render(
       <div>
         <Input.Text placeholder="Email" disabled />
-      </div>
+      </div>,
     );
 
     const input = screen.getByPlaceholderText('Email') as HTMLInputElement;
