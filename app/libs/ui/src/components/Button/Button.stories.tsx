@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
-import { Search } from '../../icons'
+import { Search } from '../../icons';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -32,40 +32,110 @@ export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const AllButtons: Story = {
-  render: (args) => (
-    <div className='flex flex-col gap-3'>
-      <div className='flex w-80 border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
-        <Button {...args} variant='primary' size='sm'>Small</Button>
-        <Button {...args} variant='secondary' size='md'>Medium</Button>
-        <Button {...args} variant='disabled' size='lg'>Large</Button>
+  render: args => (
+    <div className="flex flex-col gap-3">
+      <div className="flex w-80 border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+        <Button {...args} variant="primary" size="sm">
+          Small
+        </Button>
+        <Button {...args} variant="secondary" size="md">
+          Medium
+        </Button>
+        <Button {...args} variant="disabled" size="lg">
+          Large
+        </Button>
       </div>
 
-      <div className='w-80 border border-dashed border-gray-300 p-3 grid gap-2'>
-        <Button {...args} fit={false}>Full width parent (fit = false)</Button>
-        <Button {...args} fit>Fit content (fit = true)</Button>
+      <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
+        <Button {...args} fit={false}>
+          Full width parent (fit = false)
+        </Button>
+        <Button {...args} fit>
+          Fit content (fit = true)
+        </Button>
       </div>
 
-      <div className='w-80 border border-dashed border-gray-300 p-3 grid gap-2'>
-        <Button {...args} asChild={true}><a href='#' className='no-underline'>Link inside Button</a></Button>
+      <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
+        <Button {...args} asChild={true}>
+          <a href="#" className="no-underline">
+            Link inside Button
+          </a>
+        </Button>
       </div>
 
-      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
-        <Button {...args} variant='primary' size='sm' icon iconPosition='left'><Search /> Search</Button>
-        <Button {...args} variant='secondary' size='md' icon iconPosition='left'><Search /> Search</Button>
-        <Button {...args} variant='tertiary' size='lg' icon iconPosition='right'><Search /> Search</Button>
-        <Button {...args} variant='disabled' size='lg' icon iconPosition='right'><Search /> Search</Button>
+      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+        <Button {...args} variant="primary" size="sm" icon iconPosition="left">
+          <Search /> Search
+        </Button>
+        <Button
+          {...args}
+          variant="secondary"
+          size="md"
+          icon
+          iconPosition="left"
+        >
+          <Search /> Search
+        </Button>
+        <Button
+          {...args}
+          variant="tertiary"
+          size="lg"
+          icon
+          iconPosition="right"
+        >
+          <Search /> Search
+        </Button>
+        <Button
+          {...args}
+          variant="disabled"
+          size="lg"
+          icon
+          iconPosition="right"
+        >
+          <Search /> Search
+        </Button>
       </div>
 
-      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
-        <Button {...args} variant='primary' size='sm' icon iconPosition='left'><Search /></Button>
-        <Button {...args} variant='secondary' size='md' icon iconPosition='left'><Search /></Button>
-        <Button {...args} variant='tertiary' size='lg' icon iconPosition='right'><Search /></Button>
-        <Button {...args} variant='disabled' size='lg' icon iconPosition='right'><Search /></Button>
+      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+        <Button {...args} variant="primary" size="sm" icon iconPosition="left">
+          <Search />
+        </Button>
+        <Button
+          {...args}
+          variant="secondary"
+          size="md"
+          icon
+          iconPosition="left"
+        >
+          <Search />
+        </Button>
+        <Button
+          {...args}
+          variant="tertiary"
+          size="lg"
+          icon
+          iconPosition="right"
+        >
+          <Search />
+        </Button>
+        <Button
+          {...args}
+          variant="disabled"
+          size="lg"
+          icon
+          iconPosition="right"
+        >
+          <Search />
+        </Button>
       </div>
 
-      <div className='flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap'>
-        <Button {...args} variant='primary' size='md' vector>Sign In</Button>
-        <Button {...args} variant='secondary' size='md' vector>Sign Up</Button>
+      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+        <Button {...args} variant="primary" size="md" vector>
+          Sign In
+        </Button>
+        <Button {...args} variant="secondary" size="md" vector>
+          Sign Up
+        </Button>
       </div>
     </div>
   ),

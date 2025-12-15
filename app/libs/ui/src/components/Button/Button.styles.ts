@@ -25,9 +25,7 @@ export const buttonVariants = cva(
           'active:bg-tertiary-200',
           'hover:bg-tertiary-300',
         ),
-        disabled: clsx(
-          'bg-gradient-disabled-100 rounded-sm',
-        ),
+        disabled: clsx('bg-gradient-disabled-100 rounded-sm'),
       },
       size: {
         sm: 'py-2 px-2.5 text-sm',

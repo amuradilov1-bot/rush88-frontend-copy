@@ -4,9 +4,5 @@ export default function Index() {
    *
    * Note: The corresponding styles are in the ./index.tailwind file.
    */
-  return (
-    <div>
-      Account app
-    </div>
-  );
+  return <div>Account app</div>;
 }

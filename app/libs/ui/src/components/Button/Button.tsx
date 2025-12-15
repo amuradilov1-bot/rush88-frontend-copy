@@ -54,15 +54,29 @@ export const Button = ({
   if (vector) {
     return (
       <div className="relative inline-flex flex-col">
-        {TopVector && <TopVector className="absolute top-0 left-0 w-full h-auto pointer-events-none" />}
+        {TopVector && (
+          <TopVector className="absolute top-0 left-0 w-full h-auto pointer-events-none" />
+        )}
         <Component
           data-slot="button"
-          className={cn(buttonVariants({ variant, size, fit, icon, iconPosition, vector, className }))}
+          className={cn(
+            buttonVariants({
+              variant,
+              size,
+              fit,
+              icon,
+              iconPosition,
+              vector,
+              className,
+            }),
+          )}
           {...props}
         >
           {children}
         </Component>
-        {BottomVector && <BottomVector className="absolute bottom-0 left-0 w-full h-auto pointer-events-none px-5" />}
+        {BottomVector && (
+          <BottomVector className="absolute bottom-0 left-0 w-full h-auto pointer-events-none px-5" />
+        )}
       </div>
     );
   }
@@ -70,7 +84,17 @@ export const Button = ({
   return (
     <Component
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, fit, icon, iconPosition, vector, className }))}
+      className={cn(
+        buttonVariants({
+          variant,
+          size,
+          fit,
+          icon,
+          iconPosition,
+          vector,
+          className,
+        }),
+      )}
       {...props}
     >
       {children}

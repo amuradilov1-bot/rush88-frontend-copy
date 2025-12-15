@@ -22,7 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: (args) => (
+  render: args => (
     <div className="w-80">
       <Input.Text {...args} />
     </div>
@@ -31,7 +31,7 @@ export const Default: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true },
-  render: (args) => (
+  render: args => (
     <div className="w-80">
       <Input.Text {...args} />
     </div>
@@ -41,7 +41,7 @@ export const Disabled: Story = {
 export const Error: Story = {
   name: 'Error state',
   args: { 'aria-invalid': true },
-  render: (args) => (
+  render: args => (
     <div className="w-80">
       <Input.Text {...args} />
     </div>
@@ -51,7 +51,7 @@ export const Error: Story = {
 export const AcceptOnlyNumber: Story = {
   name: 'Accept only number',
   args: { acceptOnlyNumber: true, placeholder: 'Type: +12345' },
-  render: (args) => (
+  render: args => (
     <div className="w-80">
       <Input.Text {...args} />
     </div>
@@ -59,9 +59,12 @@ export const AcceptOnlyNumber: Story = {
 };
 
 export const Password: Story = {
-  render: (args) => (
+  render: args => (
     <div className="w-80">
-      <Input.Password placeholder={args.placeholder ?? 'Password'} disabled={args.disabled} />
+      <Input.Password
+        placeholder={args.placeholder ?? 'Password'}
+        disabled={args.disabled}
+      />
     </div>
   ),
 };

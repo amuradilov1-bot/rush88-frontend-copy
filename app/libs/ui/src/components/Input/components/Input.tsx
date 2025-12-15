@@ -1,6 +1,12 @@
 'use client';
 
-import { ChangeEvent, ComponentPropsWithRef, ElementType, ReactNode, useCallback } from 'react';
+import {
+  ChangeEvent,
+  ComponentPropsWithRef,
+  ElementType,
+  ReactNode,
+  useCallback,
+} from 'react';
 
 import { cn } from '../../../utils';
 import { inputVariants } from './Input.styles';
@@ -10,14 +16,24 @@ type InternalInputProps<TElement extends ElementType> = {
   acceptOnlyNumber?: boolean;
   suffixElement?: ReactNode;
   dataSlot?: string;
-}
+};
 
 export type InputProps<TElement extends ElementType = 'input'> =
-  InternalInputProps<TElement>
-  & Omit<ComponentPropsWithRef<TElement>, keyof InternalInputProps<TElement>>;
+  InternalInputProps<TElement> &
+    Omit<ComponentPropsWithRef<TElement>, keyof InternalInputProps<TElement>>;
 
-export const Input = <TElement extends ElementType = 'input'>(props: InputProps<TElement>) => {
-  const { as, onChange, dataSlot, suffixElement, disabled, acceptOnlyNumber, ...restProps } = props;
+export const Input = <TElement extends ElementType = 'input'>(
+  props: InputProps<TElement>,
+) => {
+  const {
+    as,
+    onChange,
+    dataSlot,
+    suffixElement,
+    disabled,
+    acceptOnlyNumber,
+    ...restProps
+  } = props;
 
   const Component: ElementType = (() => {
     if (as) return as;
@@ -45,15 +61,15 @@ export const Input = <TElement extends ElementType = 'input'>(props: InputProps<
       className={cn(
         'relative w-full',
         inputVariants({ error: !!props['aria-invalid'], disabled }),
-      )}>
-
+      )}
+    >
       <Component
         data-slot={dataSlot ?? 'input'}
         className={cn(
           'w-full',
           'focus-within:outline-none',
           'disabled:pointer-events-none',
-          !!displayedSuffix && 'pr-6'
+          !!displayedSuffix && 'pr-6',
         )}
         disabled={disabled}
         onChange={handleChange}

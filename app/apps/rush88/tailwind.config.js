@@ -14,4 +14,4 @@ module.exports = {
     ...createGlobPatternsForDependencies(__dirname),
   ],
   plugins: [...(uiConfig.plugins || [])],
-}
+};
