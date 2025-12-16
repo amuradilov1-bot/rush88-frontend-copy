@@ -2,6 +2,7 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import { mergeConfig } from 'vite';
 import { join } from 'path';
+import svgr from 'vite-plugin-svgr';
 
 const config: StorybookConfig = {
   stories: ['../src/components/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
@@ -12,7 +13,14 @@ const config: StorybookConfig = {
   },
   async viteFinal(viteConfig) {
     return mergeConfig(viteConfig, {
-      plugins: [nxViteTsPaths()],
+      plugins: [
+        nxViteTsPaths(),
+        svgr({
+          svgrOptions: {
+            exportType: 'default',
+          },
+        }),
+      ],
       resolve: {
         alias: {
           '@rush88/ui': join(__dirname, '../src'),

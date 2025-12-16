@@ -2,6 +2,7 @@ import { FlatCompat } from '@eslint/eslintrc';
 import i18next from 'eslint-plugin-i18next';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
+import baseConfig from '../../eslint.config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -11,6 +12,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  ...baseConfig,
   {
     ignores: [
       'node_modules/**',
@@ -71,6 +73,13 @@ const eslintConfig = [
     ],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
+      'import/no-relative-packages': 'off',
+    },
+  },
+  {
+    files: ['**/scripts/*.js'],
+    rules: {
+      '@typescript-eslint/no-var-requires': 'off',
     },
   },
 ];
