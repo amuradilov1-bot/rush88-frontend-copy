@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
 import { Search } from '../../icons';
@@ -57,7 +56,12 @@ export const AllButtons: Story = {
 
       <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
         <Button {...args} asChild={true}>
-          <a href="#" className="no-underline">
+          <a
+            href="about:blank"
+            className="no-underline"
+            target="_blank"
+            rel="noreferrer"
+          >
             Link inside Button
           </a>
         </Button>

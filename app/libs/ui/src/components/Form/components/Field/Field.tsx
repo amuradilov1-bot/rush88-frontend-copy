@@ -30,7 +30,8 @@ export const Field = ({
   children,
   ...props
 }: FieldProps) => {
-  const id = propsId ?? useId();
+  const genId = useId();
+  const id = propsId ?? genId;
   const descriptionId = `${id}-description`;
   const errorId = `${id}-error`;
 
