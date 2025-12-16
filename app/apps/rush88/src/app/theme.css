@@ -29,6 +29,10 @@
   --color-tertiary-500: rgb(20, 33, 55, 1);
   --color-tertiary-700: rgb(13, 24, 42);
 
+  --color-neutral-0: rgb(255, 255, 255);
+  --color-neutral-500: rgb(128,128,128);
+  --color-neutral-900: rgb(0, 0, 0);
+
   --color-danger-500: rgb(244, 43, 43);
 
   --background-image-gradient-primary-100: linear-gradient(
@@ -85,4 +89,23 @@
   --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
+
+  --text-body-xs: 0.75rem;
+  --text-body-xs--line-height: 150%;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 150%;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 150%;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 150%;
+
+  --spacing: 4px;
+
+  --text-h-line-height: 1;
+  --text-h-6xl: 5rem;
+  --text-h-5xl: 3.75rem;
+  --text-h-4xl: 3.125rem;
+  --text-h-3xl: 2.5rem;
+  --text-h-2xl: 2.25rem;
+  --text-h-xl: 2rem;
 }

@@ -8,3 +8,9 @@
     cursor: pointer;
   }
 }
+
+@utility text-heading-* {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-h-line-height);
+  font-size: --value(--text-h- *);
+}

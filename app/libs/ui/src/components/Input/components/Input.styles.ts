@@ -9,7 +9,7 @@ export const inputVariants = cva(
   {
     variants: {
       error: {
-        true: 'border-danger-500 hover:border-danger-500',
+        true: 'border-danger-500 hover:border-danger-500 rounded-b-none',
         false: null,
       },
       disabled: {
