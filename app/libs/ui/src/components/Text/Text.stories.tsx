@@ -105,8 +105,8 @@ export const Weights: Story = {
 };
 
 export const AsProp: Story = {
-  name: 'As prop (custom element)'
-  ,args: { as: 'span' },
+  name: 'As prop (custom element)',
+  args: { as: 'span' },
   render: args => <Text {...args} />,
 };
 
@@ -114,7 +114,9 @@ export const AsChild: Story = {
   args: { asChild: true },
   render: args => (
     <Text {...args}>
-      <a href="#">Lorem ipsum dolor sit amet</a>
+      <a href="about:blank" target="_blank" rel="noreferrer">
+        Lorem ipsum dolor sit amet
+      </a>
     </Text>
   ),
 };

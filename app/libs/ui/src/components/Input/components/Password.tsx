@@ -31,10 +31,6 @@ export const Password = (props: PasswordProps) => {
   );
 
   return (
-    <Input
-      type={displayedType}
-      suffixElement={displayedSuffix}
-      {...props}
-    />
+    <Input type={displayedType} suffixElement={displayedSuffix} {...props} />
   );
 };

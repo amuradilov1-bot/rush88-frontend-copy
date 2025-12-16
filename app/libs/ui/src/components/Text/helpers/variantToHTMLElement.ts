@@ -9,7 +9,8 @@ export const variantToHTMLElementMap = {
   headingXl: 'h6',
 } as const;
 
-export type VariantToHTMLElementMap = (typeof variantToHTMLElementMap)[keyof typeof variantToHTMLElementMap];
+export type VariantToHTMLElementMap =
+  (typeof variantToHTMLElementMap)[keyof typeof variantToHTMLElementMap];
 
 type TextVariant = TextVariantProps['variant'];
 

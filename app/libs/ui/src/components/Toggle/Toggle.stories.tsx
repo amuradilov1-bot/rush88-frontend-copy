@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { ComponentProps, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Toggle } from './Toggle';
 
@@ -37,11 +37,13 @@ const defaultOptions = [
   { value: 'sports', label: 'Sports' },
 ];
 
+const TogglePrimaryRender = (args: ComponentProps<typeof Toggle>) => {
+  const [value, setValue] = useState('casino');
+  return <Toggle {...args} value={value} onChange={setValue} />;
+};
+
 export const Primary: Story = {
-  render: args => {
-    const [value, setValue] = useState('casino');
-    return <Toggle {...args} value={value} onChange={setValue} />;
-  },
+  render: args => <TogglePrimaryRender {...args} />,
   args: {
     value: 'casino',
     onChange: () => {

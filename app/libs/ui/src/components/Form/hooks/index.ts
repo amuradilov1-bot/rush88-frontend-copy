@@ -1,1 +1,1 @@
-export * from './useForm.hook'
+export * from './useForm.hook';
