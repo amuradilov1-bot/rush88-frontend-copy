@@ -35,6 +35,10 @@
 
   --color-danger-500: rgb(244, 43, 43);
 
+  --color-disabled-100: rgb(97, 110, 154);
+  --color-disabled-200: rgb(63, 77, 125);
+  --color-disabled-300: rgb(63, 69, 82);
+
   --background-image-gradient-primary-100: linear-gradient(
     180deg,
     var(--color-primary-300) 0%,

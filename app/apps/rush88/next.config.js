@@ -1,4 +1,4 @@
-//@ts-check
+/* eslint-disable @typescript-eslint/no-var-requires */
 
 const { composePlugins, withNx } = require('@nx/next');
 
