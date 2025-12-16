@@ -12,5 +12,14 @@
 @utility text-heading-* {
   font-weight: var(--font-weight-bold);
   line-height: var(--text-h-line-height);
-  font-size: --value(--text-h- *);
+  font-size: --value(--text-h-*);
+}
+
+@keyframes progress-bar-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 21px 0;
+  }
 }
