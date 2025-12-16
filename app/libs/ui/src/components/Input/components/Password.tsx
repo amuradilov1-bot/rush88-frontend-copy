@@ -8,7 +8,6 @@ type PasswordProps = Omit<InputProps, 'type'>;
 
 export const Password = (props: PasswordProps) => {
   const [showPassword, setShowPassword] = useState(false);
-
   const displayedType = showPassword ? 'text' : 'password';
 
   const ShowPasswordButtonIcon = showPassword
@@ -32,6 +31,10 @@ export const Password = (props: PasswordProps) => {
   );
 
   return (
-    <Input type={displayedType} suffixElement={displayedSuffix} {...props} />
+    <Input
+      type={displayedType}
+      suffixElement={displayedSuffix}
+      {...props}
+    />
   );
 };
