@@ -17,6 +17,9 @@
   --color-primary-1000: rgb(3, 69, 37);
   --color-primary-1100: rgb(9, 41, 8);
 
+  --color-progress-bar-primary-200: rgb(41, 208, 13);
+  --color-progress-bar-primary-100: rgb(37, 180, 13);
+
   --color-secondary-100: rgb(255, 220, 15);
   --color-secondary-200: rgb(213, 183, 5);
   --color-secondary-300: rgb(195, 159, 0);
@@ -30,7 +33,7 @@
   --color-tertiary-700: rgb(13, 24, 42);
 
   --color-neutral-0: rgb(255, 255, 255);
-  --color-neutral-500: rgb(128,128,128);
+  --color-neutral-500: rgb(128, 128, 128);
   --color-neutral-900: rgb(0, 0, 0);
 
   --color-danger-500: rgb(244, 43, 43);
