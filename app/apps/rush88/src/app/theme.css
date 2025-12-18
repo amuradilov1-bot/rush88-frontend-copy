@@ -16,6 +16,11 @@
   --color-primary-900: rgb(3, 69, 37);
   --color-primary-1000: rgb(3, 69, 37);
   --color-primary-1100: rgb(9, 41, 8);
+  --color-primary-1200: rgba(13, 45, 49);
+
+  --color-side-menu-100: rgb(95, 233, 62);
+  --color-side-menu-200: rgb(22, 179, 8, 1);
+  --color-side-menu-300: rgb(9, 117, 33);
 
   --color-progress-bar-primary-200: rgb(41, 208, 13);
   --color-progress-bar-primary-100: rgb(37, 180, 13);

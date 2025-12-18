@@ -9,3 +9,4 @@ export * from './Footer';
 export * from './ProgressBar';
 export * from './Modal';
 export * from './MobileMenu';
+export * from './Header';

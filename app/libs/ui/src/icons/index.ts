@@ -16,3 +16,5 @@ export * from './SecondaryVectorBottom';
 export * from './PasswordVisible.icon';
 export * from './PasswordHidden.icon';
 export * from './Close';
+export * from './SideMenuLeft';
+export * from './SideMenuRight';

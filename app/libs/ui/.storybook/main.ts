@@ -35,6 +35,16 @@ const config: StorybookConfig = {
         },
         extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
       },
+      define: {
+        'process.env.STORYBOOK': JSON.stringify('true'),
+      },
+      assetsInclude: [
+        '**/*.png',
+        '**/*.jpg',
+        '**/*.jpeg',
+        '**/*.gif',
+        '**/*.svg',
+      ],
     });
   },
 };
