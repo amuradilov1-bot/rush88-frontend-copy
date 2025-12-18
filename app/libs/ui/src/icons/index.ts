@@ -15,3 +15,4 @@ export * from './SecondaryVectorTop';
 export * from './SecondaryVectorBottom';
 export * from './PasswordVisible.icon';
 export * from './PasswordHidden.icon';
+export * from './Close';

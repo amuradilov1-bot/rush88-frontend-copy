@@ -7,4 +7,5 @@ export * from './Toggle';
 export * from './LanguageSwitcher';
 export * from './Footer';
 export * from './ProgressBar';
+export * from './Modal';
 export * from './MobileMenu';
