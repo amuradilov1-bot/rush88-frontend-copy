@@ -1,61 +1,61 @@
-export const Menu = ({ ...props }: React.ComponentProps<'svg'>) => {
-  return (
-    <svg
-      width="28"
-      height="23"
-      viewBox="0 0 28 23"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
-      <path d="M4.90909 0H14L14.9091 1.81818H4L4.90909 0Z" fill="white" />
+export const Menu = ({ ...props }: React.ComponentProps<'svg'>) => (
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <g clipPath="url(#clip0_28324_258359)">
       <path
-        d="M4.90909 6.45459H23.0909L24 8.27277H4L4.90909 6.45459Z"
+        d="M20.9775 10H7.02254C6.45736 10 6 9.55273 6 9C6 8.44727 6.45736 8 7.02254 8H20.9775C21.5426 8 22 8.44727 22 9C22 9.55273 21.5426 10 20.9775 10Z"
+        fill="#748FC1"
+      />
+      <path
+        d="M20.9775 15H7.02254C6.45736 15 6 14.5527 6 14C6 13.4473 6.45736 13 7.02254 13H20.9775C21.5426 13 22 13.4473 22 14C22 14.5527 21.5426 15 20.9775 15Z"
+        fill="#748FC1"
+      />
+      <path
+        d="M20.9775 20H7.02254C6.45736 20 6 19.5527 6 19C6 18.4473 6.45736 18 7.02254 18H20.9775C21.5426 18 22 18.4473 22 19C22 19.5527 21.5426 20 20.9775 20Z"
+        fill="#748FC1"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip0_28324_258359">
+        <rect width="16" height="12" fill="white" transform="translate(6 8)" />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+export const MenuHover = ({ ...props }: React.ComponentProps<'svg'>) => (
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <g clipPath="url(#clip0_28324_258933)">
+      <path
+        d="M20.9775 10H7.02254C6.45736 10 6 9.55273 6 9C6 8.44727 6.45736 8 7.02254 8H20.9775C21.5426 8 22 8.44727 22 9C22 9.55273 21.5426 10 20.9775 10Z"
         fill="white"
       />
-      <g filter="url(#filter0_d_28219_256799)">
-        <path
-          d="M4.90909 12.9089H23.0909L24 14.7271H4L4.90909 12.9089Z"
-          fill="white"
-        />
-      </g>
-      <defs>
-        <filter
-          id="filter0_d_28219_256799"
-          x="0"
-          y="12.9089"
-          width="28"
-          height="9.81812"
-          filterUnits="userSpaceOnUse"
-          colorInterpolationFilters="sRGB"
-        >
-          <feFlood floodOpacity="0" result="BackgroundImageFix" />
-          <feColorMatrix
-            in="SourceAlpha"
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-            result="hardAlpha"
-          />
-          <feOffset dy="4" />
-          <feGaussianBlur stdDeviation="2" />
-          <feComposite in2="hardAlpha" operator="out" />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"
-          />
-          <feBlend
-            mode="normal"
-            in2="BackgroundImageFix"
-            result="effect1_dropShadow_28219_256799"
-          />
-          <feBlend
-            mode="normal"
-            in="SourceGraphic"
-            in2="effect1_dropShadow_28219_256799"
-            result="shape"
-          />
-        </filter>
-      </defs>
-    </svg>
-  );
-};
+      <path
+        d="M20.9775 15H7.02254C6.45736 15 6 14.5527 6 14C6 13.4473 6.45736 13 7.02254 13H20.9775C21.5426 13 22 13.4473 22 14C22 14.5527 21.5426 15 20.9775 15Z"
+        fill="white"
+      />
+      <path
+        d="M20.9775 20H7.02254C6.45736 20 6 19.5527 6 19C6 18.4473 6.45736 18 7.02254 18H20.9775C21.5426 18 22 18.4473 22 19C22 19.5527 21.5426 20 20.9775 20Z"
+        fill="white"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip0_28324_258933">
+        <rect width="16" height="12" fill="white" transform="translate(6 8)" />
+      </clipPath>
+    </defs>
+  </svg>
+);
