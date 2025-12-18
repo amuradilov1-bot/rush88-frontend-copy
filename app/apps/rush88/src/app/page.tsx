@@ -1,5 +1,4 @@
 import { Button } from '@rush88/ui';
-
 import { getTranslation } from '@/libs/i18n/getTranslation';
 
 export default async function Index() {
