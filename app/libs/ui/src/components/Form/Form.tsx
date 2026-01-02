@@ -1,6 +1,6 @@
 'use client';
 
-import { Input, Form as Provider, Submit } from './components';
+import { Input, Form as Provider, Submit, Select } from './components';
 import { useForm } from './hooks';
 
 export const Form = {
@@ -8,4 +8,5 @@ export const Form = {
   useForm,
   Input,
   Submit,
+  Select,
 };
