@@ -5,6 +5,8 @@ export const inputVariants = cva(
   clsx(
     'border-1 border-tertiary-700 rounded-sm bg-tertiary-700 text-white px-4 py-3 font-medium',
     'hover:border-tertiary-300 focus-within:border-primary-600 focus-within:hover:border-primary-600',
+    'focus-within:shadow-input-focus focus-within:outline-none',
+    'flex flex-nowrap',
   ),
   {
     variants: {

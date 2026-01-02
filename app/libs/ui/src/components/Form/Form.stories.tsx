@@ -7,18 +7,29 @@ import { Meta, StoryObj } from '@storybook/react';
 const schema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
+  country: z.string().min(1, 'Please select a country'),
 });
+
+const options = [
+  { label: 'Poland', value: 'PL' },
+  { label: 'Germany', value: 'DE' },
+  { label: 'USA', value: 'US' },
+];
 
 const FormComponent = ({
   emailDescription,
   emailError,
   passwordDescription,
   passwordError,
+  countryDescription,
+  countryError,
 }: {
   passwordDescription?: string;
   emailDescription?: string;
+  countryDescription?: string;
   emailError?: string;
   passwordError?: string;
+  countryError?: string;
 }) => {
   const form = Form.useForm<z.infer<typeof schema>>({
     zodSchema: schema,
@@ -42,11 +53,19 @@ const FormComponent = ({
     }
   }, [clearErrors, passwordError, setError]);
 
+  useEffect(() => {
+    if (countryError) {
+      setError('country', { type: 'custom', message: countryError });
+    } else {
+      clearErrors('country');
+    }
+  }, [clearErrors, countryError, setError]);
+
   return (
-    <div className="">
+    <div>
       <Form.Provider
-        onSubmit={() => {
-          return;
+        onSubmit={data => {
+          console.log(data);
         }}
         form={form}
       >
@@ -62,6 +81,16 @@ const FormComponent = ({
           type={Input.Password}
           label="Password"
           description={passwordDescription}
+        />
+
+        <Form.Select
+          name="country"
+          label="Country"
+          description={countryDescription}
+          selectProps={{
+            options,
+            placeholder: 'Select a country',
+          }}
         />
 
         <Form.Submit>Sign in</Form.Submit>
@@ -83,7 +112,9 @@ export const Default: Story = {
   args: {
     passwordDescription: '',
     emailDescription: '',
+    countryDescription: '',
     passwordError: '',
     emailError: '',
+    countryError: '',
   },
 };
