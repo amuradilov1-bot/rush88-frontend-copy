@@ -18,3 +18,5 @@ export * from './PasswordHidden.icon';
 export * from './Close';
 export * from './SideMenuLeft';
 export * from './SideMenuRight';
+export * from './CalendarIcon';
+export * from './CalendarChevron';
