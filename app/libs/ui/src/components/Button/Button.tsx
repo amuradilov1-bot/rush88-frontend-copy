@@ -13,6 +13,7 @@ import {
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
   ButtonVariantsProps & {
     asChild?: boolean;
+    ref?: React.Ref<HTMLButtonElement>;
   };
 
 export const Button = ({
