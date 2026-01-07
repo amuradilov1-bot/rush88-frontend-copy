@@ -20,3 +20,4 @@ export * from './SideMenuLeft';
 export * from './SideMenuRight';
 export * from './CalendarIcon';
 export * from './CalendarChevron';
+export * from './Popular';

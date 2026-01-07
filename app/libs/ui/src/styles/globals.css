@@ -15,6 +15,10 @@
   font-size: --value(--text-h-*);
 }
 
+@utility no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
 @keyframes progress-bar-stripes {
   from {
     background-position: 0 0;
