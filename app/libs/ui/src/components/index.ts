@@ -11,3 +11,4 @@ export * from './Modal';
 export * from './MobileMenu';
 export * from './Header';
 export * from './Select';
+export * from './Tabs';
