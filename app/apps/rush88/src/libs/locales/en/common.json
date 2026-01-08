@@ -2,5 +2,10 @@
   "welcome": {
     "subtitle": "T: welcome.subtitle",
     "title": "Hello there."
+  },
+  "infiniteList": {
+    "loadingMore": "Loading more...",
+    "loadMore": "Load more",
+    "nothingMore": "Nothing more to load"
   }
 }
