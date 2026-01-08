@@ -10,5 +10,6 @@ export * from './ProgressBar';
 export * from './Modal';
 export * from './MobileMenu';
 export * from './Header';
+export * from './InfiniteList';
 export * from './Select';
 export * from './Tabs';
