@@ -13,3 +13,6 @@ export * from './Header';
 export * from './InfiniteList';
 export * from './Select';
 export * from './Tabs';
+export * from './Popover';
+export * from './Combobox';
+export * from './Checkbox';
