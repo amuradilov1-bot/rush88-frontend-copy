@@ -18,6 +18,8 @@ export * from './PasswordHidden.icon';
 export * from './Close';
 export * from './SideMenuLeft';
 export * from './SideMenuRight';
+export * from './Checked';
+export * from './Search';
 export * from './CalendarIcon';
 export * from './CalendarChevron';
 export * from './Popular';

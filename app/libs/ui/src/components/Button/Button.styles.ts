@@ -3,29 +3,22 @@ import { clsx } from 'clsx';
 
 export const buttonVariants = cva(
   clsx(
-    'flex items-center justify-center shrink-0 transition-all text-white',
+    'flex items-center justify-center shrink-0 transition-all text-white rounded-sm',
     'disabled:pointer-events-none',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
   ),
   {
     variants: {
       variant: {
-        primary: clsx(
-          'bg-gradient-primary-100 rounded-sm',
-          'active:bg-gradient-primary-200',
-          'hover:bg-gradient-primary-300',
-        ),
-        secondary: clsx(
-          'bg-gradient-secondary-100 rounded-sm',
-          'active:bg-gradient-secondary-200',
-          'hover:bg-gradient-secondary-300',
-        ),
-        tertiary: clsx(
-          'bg-tertiary-100 rounded-sm',
-          'active:bg-tertiary-200',
-          'hover:bg-tertiary-300',
-        ),
-        disabled: clsx('bg-gradient-disabled-100 rounded-sm'),
+        primary:
+          'bg-gradient-primary-100 active:bg-gradient-primary-200 hover:bg-gradient-primary-300',
+        secondary:
+          'bg-gradient-secondary-100 active:bg-gradient-secondary-200 hover:bg-gradient-secondary-300',
+        tertiary:
+          'bg-tertiary-100 active:bg-tertiary-200 hover:bg-tertiary-300',
+        disabled: 'bg-gradient-disabled-100',
+        ghost:
+          'bg-transparent border-1 border-tertiary-100 [&_svg]:text-tertiary-100 text-white',
       },
       size: {
         sm: 'py-2 px-2.5 text-sm',

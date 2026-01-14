@@ -8,12 +8,22 @@ const schema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   country: z.string().min(1, 'Please select a country'),
+  interests: z.array(z.string()).min(1, 'Please select at least one interest'),
+  terms: z.boolean().refine(val => val === true, 'You must accept terms'),
 });
 
 const options = [
   { label: 'Poland', value: 'PL' },
   { label: 'Germany', value: 'DE' },
   { label: 'USA', value: 'US' },
+];
+
+const interestOptions = [
+  { label: 'Sports', value: 'sports' },
+  { label: 'Music', value: 'music' },
+  { label: 'Movies', value: 'movies' },
+  { label: 'Technology', value: 'tech' },
+  { label: 'Cooking', value: 'cooking' },
 ];
 
 const FormComponent = ({
@@ -23,16 +33,28 @@ const FormComponent = ({
   passwordError,
   countryDescription,
   countryError,
+  interestsDescription,
+  interestsError,
+  termsDescription,
+  termsError,
 }: {
   passwordDescription?: string;
   emailDescription?: string;
   countryDescription?: string;
+  interestsDescription?: string;
+  termsDescription?: string;
   emailError?: string;
   passwordError?: string;
   countryError?: string;
+  interestsError?: string;
+  termsError?: string;
 }) => {
   const form = Form.useForm<z.infer<typeof schema>>({
     zodSchema: schema,
+    defaultValues: {
+      interests: [],
+      terms: false,
+    },
   });
 
   const { setError, clearErrors } = form;
@@ -60,6 +82,22 @@ const FormComponent = ({
       clearErrors('country');
     }
   }, [clearErrors, countryError, setError]);
+
+  useEffect(() => {
+    if (interestsError) {
+      setError('interests', { type: 'custom', message: interestsError });
+    } else {
+      clearErrors('interests');
+    }
+  }, [clearErrors, interestsError, setError]);
+
+  useEffect(() => {
+    if (termsError) {
+      setError('terms', { type: 'custom', message: termsError });
+    } else {
+      clearErrors('terms');
+    }
+  }, [clearErrors, termsError, setError]);
 
   return (
     <div>
@@ -93,6 +131,24 @@ const FormComponent = ({
           }}
         />
 
+        <Form.Combobox
+          name="interests"
+          label="Interests"
+          description={interestsDescription}
+          comboboxProps={{
+            options: interestOptions,
+            placeholder: 'Select interests',
+            emptyListLabel: 'No interests found',
+            selectedItemsLabel: 'Interests selected',
+          }}
+        />
+
+        <Form.Checkbox
+          name="terms"
+          label="Accept terms and conditions"
+          description={termsDescription}
+        />
+
         <Form.Submit>Sign in</Form.Submit>
       </Form.Provider>
     </div>
@@ -113,8 +169,12 @@ export const Default: Story = {
     passwordDescription: '',
     emailDescription: '',
     countryDescription: '',
+    interestsDescription: '',
+    termsDescription: '',
     passwordError: '',
     emailError: '',
     countryError: '',
+    interestsError: '',
+    termsError: '',
   },
 };
