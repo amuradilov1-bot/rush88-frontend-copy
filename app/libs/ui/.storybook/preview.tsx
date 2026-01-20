@@ -1,8 +1,22 @@
 import type { Preview, Decorator } from '@storybook/react';
+import { themes } from '@storybook/theming';
 import '../src/styles/globals.css';
 
 const preview: Preview = {
+  initialGlobals: {
+    backgrounds: { value: '#333333' },
+  },
   parameters: {
+    docs: {
+      theme: themes.dark,
+    },
+    backgrounds: {
+      default: 'dark',
+      values: [
+        { name: 'dark', value: '#333333' },
+        { name: 'light', value: '#ffffff' },
+      ],
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -102,6 +116,10 @@ const setBrand = async (brand: string): Promise<void> => {
 const withBrand: Decorator = (Story, context) => {
   const brand = (context.globals as { brand?: string }).brand || 'rush88';
   void setBrand(brand);
+
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.add('dark');
+  }
   return <Story />;
 };
 

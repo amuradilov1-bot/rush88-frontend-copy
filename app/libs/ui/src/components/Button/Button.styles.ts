@@ -19,10 +19,11 @@ export const buttonVariants = cva(
         disabled: 'bg-gradient-disabled-100',
         ghost:
           'bg-transparent border-1 border-tertiary-100 [&_svg]:text-tertiary-100 text-white',
+        transparent: 'bg-transparent border-none',
       },
       size: {
         sm: 'py-2 px-2.5 text-sm',
-        md: 'py-3 px-6 text-lg',
+        md: 'py-3 px-6 text-md',
         lg: 'py-4 px-6 text-lg',
       },
       fit: {
