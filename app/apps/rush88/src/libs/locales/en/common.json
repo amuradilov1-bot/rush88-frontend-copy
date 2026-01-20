@@ -7,5 +7,10 @@
     "loadingMore": "Loading more...",
     "loadMore": "Load more",
     "nothingMore": "Nothing more to load"
+  },
+  "countryCodePicker": {
+    "code": "Сode",
+    "search": "Search",
+    "number": "Phone number"
   }
 }

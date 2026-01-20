@@ -1,0 +1,183 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { Input, Popover, Command, Button } from '../../components';
+import ReactCountryFlag from 'react-country-flag';
+import { useTranslation } from 'react-i18next';
+
+import metadataRaw from 'libphonenumber-js/metadata.max.json';
+
+const metadata = metadataRaw as {
+  countries: Record<string, unknown[]>;
+};
+
+type CountryCode = keyof typeof metadata.countries;
+
+type PhoneCountry = {
+  code: CountryCode;
+  callingCode: string;
+  name: string | null;
+  maxLength: number;
+  minLength: number;
+};
+
+const SORTED_COUNTRIES: readonly PhoneCountry[] = Object.entries(
+  metadata.countries,
+)
+  .map(([code, data]) => {
+    const callingCode = String(data[0] ?? '');
+    const possibleLengthsRaw = data[3];
+    const possibleLengths = Array.isArray(possibleLengthsRaw)
+      ? (possibleLengthsRaw.filter(n => typeof n === 'number') as number[])
+      : [];
+
+    if (possibleLengths.length === 0) return null;
+
+    const maxL = Math.max(...possibleLengths);
+    const minL = Math.min(...possibleLengths);
+
+    const name =
+      new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || null;
+
+    return {
+      code: code as CountryCode,
+      callingCode,
+      name,
+      maxLength: maxL,
+      minLength: minL,
+    } satisfies PhoneCountry;
+  })
+  .filter((c): c is PhoneCountry => c !== null)
+  .sort((a, b) => (a.name ?? a.code).localeCompare(b.name ?? b.code));
+
+type PhoneNumberInputProps = {
+  value: string | null;
+  countryCode: CountryCode | null;
+  placeholder?: string;
+  onInputChange: (newValue: string) => void;
+  onCountryCodeChange: (newCountryCode: CountryCode | null) => void;
+};
+
+export const PhoneNumberInput = ({
+  value,
+  countryCode,
+  placeholder,
+  onInputChange,
+  onCountryCodeChange,
+}: PhoneNumberInputProps) => {
+  const [isPopoverVisible, setIsPopoverVisible] = useState(false);
+  const { t } = useTranslation('common');
+
+  const selectedCountry = useMemo(
+    () => SORTED_COUNTRIES.find(c => c.code === countryCode) ?? null,
+    [countryCode],
+  );
+
+  const [localNumber, setLocalNumber] = useState('');
+
+  useEffect(() => {
+    if (!selectedCountry) {
+      setLocalNumber('');
+      return;
+    }
+
+    const prefix = `+${selectedCountry.callingCode}`;
+    if (value?.startsWith(prefix)) {
+      const nationalPart = value.slice(prefix.length);
+      setLocalNumber(nationalPart);
+    } else {
+      setLocalNumber('');
+    }
+  }, [value, selectedCountry]);
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!selectedCountry) return;
+
+    const digits = e.target.value.replace(/\D/g, '');
+
+    if (digits.length > selectedCountry.maxLength) return;
+
+    setLocalNumber(digits);
+
+    const fullNumber = digits ? `+${selectedCountry.callingCode}${digits}` : '';
+    onInputChange(fullNumber);
+  };
+
+  const handleCountrySelect = (country: PhoneCountry) => {
+    onCountryCodeChange(country.code);
+
+    setLocalNumber('');
+    onInputChange('');
+  };
+
+  const renderLabel = (country: PhoneCountry) => (
+    <div className="flex items-center gap-2 text-sm font-medium">
+      <ReactCountryFlag
+        countryCode={country.code}
+        svg
+        className="w-6! h-4! rounded-xs object-cover"
+      />
+      <span>+{country.callingCode}</span>
+      <span>{country.name ?? country.code}</span>
+    </div>
+  );
+
+  return (
+    <div className="relative z-10 flex items-stretch w-fit gap-3">
+      <Popover.Root open={isPopoverVisible} onOpenChange={setIsPopoverVisible}>
+        <Popover.Trigger asChild>
+          <Button
+            variant="tertiary"
+            className="max-w-26 w-26 items-center hover:bg-tertiary-700 text-white flex justify-between text-sm font-medium bg-tertiary-700 py-2.5 px-4 rounded-sm"
+          >
+            {selectedCountry ? (
+              <>
+                <span>+{selectedCountry.callingCode}</span>
+                <ReactCountryFlag
+                  countryCode={selectedCountry.code}
+                  svg
+                  className="w-4.5! h-3.5! object-cover rounded-xs"
+                />
+              </>
+            ) : (
+              <span>{t('countryCodePicker.code')}</span>
+            )}
+          </Button>
+        </Popover.Trigger>
+
+        <Popover.Content className="bg-tertiary-550 rounded-sm p-0 w-80 max-h-96 overflow-hidden">
+          <Command.Root>
+            <Command.Input
+              className="text-white border-0 m-0 p-3 h-auto w-full bg-transparent placeholder:text-gray-400 focus:outline-none"
+              placeholder={t('countryCodePicker.search')}
+            />
+
+            <Command.List className="max-h-80 overflow-y-auto border-none">
+              {SORTED_COUNTRIES.map(country => (
+                <Command.Item
+                  key={country.code}
+                  value={`${country.callingCode} ${country.name ?? country.code}`}
+                  className="border-none px-3 py-2 cursor-pointer data-[selected=true]:bg-tertiary-340"
+                  onSelect={() => {
+                    handleCountrySelect(country);
+                    setIsPopoverVisible(false);
+                  }}
+                >
+                  {renderLabel(country)}
+                </Command.Item>
+              ))}
+            </Command.List>
+          </Command.Root>
+        </Popover.Content>
+      </Popover.Root>
+
+      <Input.Text
+        placeholder={placeholder || t('countryCodePicker.number')}
+        value={localNumber}
+        onChange={handlePhoneChange}
+        className="w-full text-sm text-white font-medium bg-tertiary-700 rounded-sm"
+        disabled={!selectedCountry}
+      />
+    </div>
+  );
+};
