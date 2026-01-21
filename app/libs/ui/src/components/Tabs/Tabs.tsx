@@ -6,29 +6,32 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { cn } from '../../utils';
 import { tabsListStyles, tabsTriggerStyles } from './Tabs.styles';
 
-type TabsVariants = 'default' | 'image';
+type TabsVariants = 'default' | 'image' | 'dark';
+type TabsDirection = 'horizontal' | 'vertical';
 
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
   defaultValue: string;
   variant: TabsVariants;
+  direction?: TabsDirection;
 };
 
-const TabsContext = React.createContext<TabsVariants>('default');
+const TabsContext = React.createContext<{
+  variant: TabsVariants;
+  direction: TabsDirection;
+}>({
+  variant: 'default',
+  direction: 'horizontal',
+});
 
-const useTabsVariant = () => {
-  const variant = React.useContext(TabsContext);
-  if (!variant) {
-    throw new Error('Tabs components must be used within <Tabs />');
-  }
-  return variant;
-};
+const useTabsVariant = () => React.useContext(TabsContext);
 
 const Tabs = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Root>,
   TabsProps
->(({ variant, className, ...props }, ref) => (
-  <TabsContext.Provider value={variant}>
+>(({ variant, direction = 'horizontal', className, ...props }, ref) => (
+  <TabsContext.Provider value={{ variant, direction }}>
     <TabsPrimitive.Root
+      orientation={direction}
       ref={ref}
       data-variant={variant}
       className={cn(className)}
@@ -43,12 +46,12 @@ const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
 >(({ className, ...props }, ref) => {
-  const variant = useTabsVariant();
+  const { variant, direction } = useTabsVariant();
 
   return (
     <TabsPrimitive.List
       ref={ref}
-      className={cn(tabsListStyles({ variant }), className)}
+      className={cn(tabsListStyles({ variant, direction }), className)}
       {...props}
     />
   );
@@ -59,7 +62,7 @@ const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
 >(({ className, ...props }, ref) => {
-  const variant = useTabsVariant();
+  const { variant } = useTabsVariant();
 
   return (
     <TabsPrimitive.Trigger
