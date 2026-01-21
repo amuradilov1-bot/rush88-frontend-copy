@@ -12,5 +12,11 @@
     "code": "Code",
     "search": "Zoekopdracht",
     "number": "Telefoonnummer"
+  },
+  "chat": {
+    "rules": "Chatregels",
+    "send": "Verzenden",
+    "typeMessage": "Typ een bericht...",
+    "reply": "Antwoord"
   }
 }

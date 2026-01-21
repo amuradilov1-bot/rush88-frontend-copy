@@ -27,3 +27,30 @@
     background-position: 21px 0;
   }
 }
+
+@layer utilities {
+  .thin-green-scrollbar {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-side-menu-400) var(--color-tertiary-380);
+  }
+
+  /* Chrome, Edge, Safari */
+  .thin-green-scrollbar::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  .thin-green-scrollbar::-webkit-scrollbar-track {
+    background-color: var(--color-side-menu-400);
+  }
+
+  .thin-green-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-side-menu-400);
+    border-radius: 1px;
+  }
+
+  .thin-green-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-side-menu-400);
+  }
+}

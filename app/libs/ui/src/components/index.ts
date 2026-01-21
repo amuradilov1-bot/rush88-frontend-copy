@@ -19,3 +19,4 @@ export * from './Checkbox';
 export * from './DataTable';
 export * from './Command';
 export * from './PhoneNumberInput';
+export * from './Chat';
