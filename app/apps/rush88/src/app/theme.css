@@ -18,10 +18,12 @@
   --color-primary-1000: rgb(3, 69, 37);
   --color-primary-1100: rgb(9, 41, 8);
   --color-primary-1200: rgba(13, 45, 49);
+  --color-primary-1300: rgb(31, 67, 81);
 
   --color-side-menu-100: rgb(95, 233, 62);
   --color-side-menu-200: rgb(22, 179, 8, 1);
   --color-side-menu-300: rgb(9, 117, 33);
+  --color-side-menu-400: rgb(16, 144, 42);
 
   --color-progress-bar-primary-200: rgb(41, 208, 13);
   --color-progress-bar-primary-100: rgb(37, 180, 13);
@@ -30,16 +32,26 @@
   --color-secondary-200: rgb(213, 183, 5);
   --color-secondary-300: rgb(195, 159, 0);
   --color-secondary-400: rgb(253, 81, 7);
+  --color-secondary-450: rgb(235, 67, 67);
   --color-secondary-500: rgb(245, 23, 3);
   --color-secondary-600: rgb(179, 24, 10);
+  --color-secondary-700: rgb(146, 51, 58);
+  --color-secondary-800: rgb(94, 35, 35);
 
   --color-tertiary-100: rgb(97, 119, 158);
   --color-tertiary-300: rgb(58, 76, 107);
+  --color-tertiary-310: rgb(52, 79, 122);
   --color-tertiary-320: rgb(41, 52, 89);
   --color-tertiary-330: rgb(29, 39, 71);
   --color-tertiary-340: rgb(33, 59, 103);
   --color-tertiary-350: rgb(41, 68, 112);
+  --color-tertiary-380: rgb(31, 50, 81);
+  --color-tertiary-390: rgb(25, 42, 71);
   --color-tertiary-400: rgb(27, 42, 67);
+  --color-tertiary-410: rgb(27, 34, 59);
+  --color-tertiary-420: rgb(34, 56, 94);
+  --color-tertiary-430: rgb(23, 45, 82);
+  --color-tertiary-450: rgb(22, 37, 62);
   --color-tertiary-500: rgb(20, 33, 55);
   --color-tertiary-550: rgb(18, 34, 60);
   --color-tertiary-600: rgb(15, 27, 46);
@@ -51,10 +63,12 @@
   --color-neutral-500: rgb(128, 128, 128);
   --color-neutral-900: rgb(0, 0, 0);
 
+  --color-danger-400: rgb(255, 80, 80);
   --color-danger-500: rgb(244, 43, 43);
 
   --color-disabled-100: rgb(97, 110, 154);
   --color-disabled-150: rgb(65, 95, 145);
+  --color-disabled-180: rgb(51, 87, 146);
   --color-disabled-200: rgb(63, 77, 125);
   --color-disabled-300: rgb(63, 69, 82);
   --color-disabled-400: rgb(25, 42, 71);
@@ -126,6 +140,12 @@
     180deg,
     var(--color-dark-green-500) 0%,
     var(--color-tertiary-400) 50.95%
+  );
+
+  --background-image-gradient-backdrop: linear-gradient(
+    0deg,
+    var(--color-tertiary-700) 0%,
+    transparent 100%
   );
 
   --shadow-inset-bottom-tertiary: inset 0 -8px 0 -6px var(--color-tertiary-350);

@@ -12,5 +12,11 @@
     "code": "Сode",
     "search": "Search",
     "number": "Phone number"
+  },
+  "chat": {
+    "rules": "Chat rules",
+    "send": "Send",
+    "typeMessage": "Type a message...",
+    "reply": "Reply"
   }
 }
