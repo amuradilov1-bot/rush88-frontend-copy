@@ -37,24 +37,24 @@ export const Footer = ({
   ...props
 }: FooterProps) => {
   return (
-    <footer className="w-full bg-disabled-300 text-white" {...props}>
-      <div className="mx-auto px-8 sm:px-6 lg:px-16 py-10">
-        <div className="flex justify-center md:justify-start mb-8">
-          <div className="md:hidden text-2xl font-black tracking-wider text-primary-300 italic">
+    <footer className="bg-disabled-300 w-full text-white" {...props}>
+      <div className="mx-auto px-8 py-10 sm:px-6 lg:px-16">
+        <div className="mb-8 flex justify-center md:justify-start">
+          <div className="text-primary-300 text-2xl font-black tracking-wider italic md:hidden">
             {mobileLogo}
           </div>
-          <div className="hidden md:block text-2xl font-black tracking-wider text-primary-300 italic">
+          <div className="text-primary-300 hidden text-2xl font-black tracking-wider italic md:block">
             {logo}
           </div>
         </div>
 
-        <div className="md:hidden flex flex-col items-center gap-8">
-          <nav className="flex flex-col gap-4 items-center">
+        <div className="flex flex-col items-center gap-8 md:hidden">
+          <nav className="flex flex-col items-center gap-4">
             {links.map(link => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-white hover:text-primary-300 transition-colors text-md"
+                className="hover:text-primary-300 text-md text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -64,13 +64,13 @@ export const Footer = ({
           <Button
             variant="primary"
             size="md"
-            className="bg-gradient-primary-100 hover:opacity-80 text-white font-semibold rounded-md w-full max-w-sm"
+            className="bg-gradient-primary-100 w-full max-w-sm rounded-md font-semibold text-white hover:opacity-80"
             onClick={onSupportClick}
           >
             {supportButtonText}
           </Button>
 
-          <div className="flex flex-col gap-6 items-center text-center">
+          <div className="flex flex-col items-center gap-6 text-center">
             {contacts.map((contact, index) => (
               <div key={index} className="flex flex-col gap-1">
                 <span className="text-primary-300 text-md">
@@ -79,26 +79,26 @@ export const Footer = ({
                 {contact.href ? (
                   <a
                     href={contact.href}
-                    className="text-white hover:text-white transition-colors text-md"
+                    className="text-md text-white transition-colors hover:text-white"
                   >
                     {contact.value}
                   </a>
                 ) : (
-                  <span className="text-white text-md">{contact.value}</span>
+                  <span className="text-md text-white">{contact.value}</span>
                 )}
               </div>
             ))}
           </div>
         </div>
 
-        <div className="hidden md:grid grid-cols-3 gap-8">
+        <div className="hidden grid-cols-3 gap-8 md:grid">
           <div className="flex flex-col gap-6">
             <nav className="flex flex-col gap-4">
               {links.map(link => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-white hover:text-primary-300 transition-colors text-md"
+                  className="hover:text-primary-300 text-md text-white transition-colors"
                 >
                   {link.label}
                 </a>
@@ -115,12 +115,12 @@ export const Footer = ({
                 {contact.href ? (
                   <a
                     href={contact.href}
-                    className="text-white hover:text-white transition-colors text-md"
+                    className="text-md text-white transition-colors hover:text-white"
                   >
                     {contact.value}
                   </a>
                 ) : (
-                  <span className="text-white text-md">{contact.value}</span>
+                  <span className="text-md text-white">{contact.value}</span>
                 )}
               </div>
             ))}
@@ -130,7 +130,7 @@ export const Footer = ({
             <Button
               variant="primary"
               size="md"
-              className="bg-gradient-primary-100 hover:opacity-80 text-white font-semibold rounded-md"
+              className="bg-gradient-primary-100 rounded-md font-semibold text-white hover:opacity-80"
               onClick={onSupportClick}
             >
               {supportButtonText}
@@ -138,7 +138,7 @@ export const Footer = ({
           </div>
         </div>
 
-        <div className="md:hidden mt-8 pt-6">
+        <div className="mt-8 pt-6 md:hidden">
           <div className="flex flex-col items-center gap-6">
             {badges[2] && (
               <div className="flex items-center justify-center">
@@ -163,11 +163,11 @@ export const Footer = ({
           </div>
         </div>
 
-        <div className="hidden md:flex items-center justify-between mt-8 pt-8">
+        <div className="mt-8 hidden items-center justify-between pt-8 md:flex">
           {badges.map((badge, index) => (
             <div
               key={index}
-              className="flex items-center gap-2 text-gray-400 text-sm"
+              className="flex items-center gap-2 text-sm text-gray-400"
             >
               {badge.icon}
             </div>

@@ -1,9 +1,27 @@
 @import '@rush88/ui/styles/globals.css';
-@source "../../../../libs/ui";
+@source '../../../../libs/ui';
 
 @theme {
   --color-white: rgb(255, 255, 255);
   --color-black: rgb(0, 0, 0);
+
+  --color-backdrop-100: rgba(11, 10, 22, 0.88);
+
+  /*Form brand colors*/
+  --color-brand-form-green-100: rgba(20, 78, 65, 1);
+  --color-brand-form-blue-100: rgba(33, 42, 72, 1);
+
+  /*Text brand colors*/
+  --color-brand-text-100: rgba(97, 119, 158, 1);
+
+  /*Border brand colors*/
+  --color-brand-border-100: rgba(56, 79, 118, 1);
+
+  /*Background brand colors*/
+  --color-brand-background-100: rgba(35, 61, 104, 1);
+
+  /*Text colors*/
+  --color-secondary: rgba(255, 255, 255, 0.67);
 
   --color-primary-100: rgb(68, 247, 42);
   --color-primary-200: rgb(60, 214, 35);
@@ -87,7 +105,8 @@
   );
 
   --background-image-gradient-primary-120: linear-gradient(
-    180deg, transparent 0%,
+    180deg,
+    transparent 0%,
     var(--color-primary-350) 100%
   );
 
@@ -149,6 +168,39 @@
     180deg,
     var(--color-dark-green-500) 0%,
     var(--color-tertiary-400) 50.95%
+  );
+
+  /*Form background colors*/
+  --background-image-gradient-form-100: linear-gradient(
+    180deg,
+    var(--color-brand-form-green-100) 10%,
+    var(--color-brand-form-blue-100) 50%
+  );
+  --background-image-gradient-form-200: linear-gradient(
+    180deg,
+    #a0a8c5 0%,
+    #424b69 39.42%,
+    #030b24 100%
+  );
+
+  /*Form dividers colors*/
+  --background-image-gradient-form-divider-100: linear-gradient(
+    90deg,
+    rgba(25, 65, 67, 0.8) 0%,
+    #2bff09 51.92%,
+    rgba(25, 65, 67, 0.8) 100%
+  );
+  --background-image-gradient-form-divider-200: linear-gradient(
+    90deg,
+    #194143 0%,
+    #25b40d 99.77%,
+    #194143 100%
+  );
+  --background-image-gradient-form-divider-300: linear-gradient(
+    90deg,
+    #194143 0%,
+    #25b40d 0.03%,
+    #194143 100%
   );
 
   --background-image-gradient-backdrop: linear-gradient(

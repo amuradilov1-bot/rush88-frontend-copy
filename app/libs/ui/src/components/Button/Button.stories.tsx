@@ -33,7 +33,7 @@ type Story = StoryObj<typeof Button>;
 export const AllButtons: Story = {
   render: args => (
     <div className="flex flex-col gap-3">
-      <div className="flex w-80 border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+      <div className="flex w-80 flex-wrap items-center gap-3 border border-dashed border-gray-300 p-3">
         <Button {...args} variant="primary" size="sm">
           Small
         </Button>
@@ -45,7 +45,7 @@ export const AllButtons: Story = {
         </Button>
       </div>
 
-      <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
+      <div className="grid w-80 gap-2 border border-dashed border-gray-300 p-3">
         <Button {...args} fit={false}>
           Full width parent (fit = false)
         </Button>
@@ -54,7 +54,7 @@ export const AllButtons: Story = {
         </Button>
       </div>
 
-      <div className="w-80 border border-dashed border-gray-300 p-3 grid gap-2">
+      <div className="grid w-80 gap-2 border border-dashed border-gray-300 p-3">
         <Button {...args} asChild={true}>
           <a
             href="about:blank"
@@ -67,7 +67,7 @@ export const AllButtons: Story = {
         </Button>
       </div>
 
-      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+      <div className="flex w-fit flex-wrap items-center gap-3 border border-dashed border-gray-300 p-3">
         <Button {...args} variant="primary" size="sm" icon iconPosition="left">
           <Search /> Search
         </Button>
@@ -100,7 +100,7 @@ export const AllButtons: Story = {
         </Button>
       </div>
 
-      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+      <div className="flex w-fit flex-wrap items-center gap-3 border border-dashed border-gray-300 p-3">
         <Button {...args} variant="primary" size="sm" icon iconPosition="left">
           <Search />
         </Button>
@@ -133,7 +133,7 @@ export const AllButtons: Story = {
         </Button>
       </div>
 
-      <div className="flex w-fit border border-dashed border-gray-300 p-3  gap-3 items-center flex-wrap">
+      <div className="flex w-fit flex-wrap items-center gap-3 border border-dashed border-gray-300 p-3">
         <Button {...args} variant="primary" size="md" vector>
           Sign In
         </Button>

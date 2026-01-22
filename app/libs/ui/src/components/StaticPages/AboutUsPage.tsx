@@ -1,7 +1,7 @@
 export const AboutUsPage = () => {
   return (
-    <div className="bg-gradient-tertiary-100 p-7 text-body-sm text-white/67 rounded-lg">
-      <h2 className="text-white font-semibold text-body-lg mb-3">
+    <div className="bg-gradient-tertiary-100 text-body-sm rounded-lg p-7 text-white/67">
+      <h2 className="text-body-lg mb-3 font-semibold text-white">
         About Rush88
       </h2>
       <p>Race the Wasteland, Rule the Game</p>
@@ -33,7 +33,7 @@ export const AboutUsPage = () => {
         part of a gritty, cinematic experience where you you battle fate rubber
         for riches.
       </p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Ultimate VIP System
       </h2>
       <p>
@@ -47,7 +47,7 @@ export const AboutUsPage = () => {
         <li>Access to the Radiation Vault — exclusive only to the elite</li>
       </ul>
       <p>You don’t climb a ladder — you shift gears into power.</p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Refer & Rule
       </h2>
       <p>
@@ -61,7 +61,7 @@ export const AboutUsPage = () => {
         <li>Access to Referral-Only Missions</li>
       </ul>
       <p>The more you bring, the stronger your tribe.</p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Live Wire System
       </h2>
       <p>
@@ -75,7 +75,7 @@ export const AboutUsPage = () => {
         <li>Surprise Boosts tied to your activity, not just deposits</li>
       </ul>
       <p>No waiting. No cooldown. Just pure voltage.</p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Rush Coins
       </h2>
       <p>The Wasteland Currency</p>
@@ -93,7 +93,7 @@ export const AboutUsPage = () => {
         </li>
       </ul>
       <p>Earned, not bought. Prove your grit — get rewarded.</p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Bonus Store
       </h2>
       <p>The Last Trader’s Market</p>
@@ -131,7 +131,7 @@ export const AboutUsPage = () => {
       <p>
         Log in and play during Desert Rain to collect before the storm passes.
       </p>
-      <h2 className="text-white font-semibold text-body-lg mb-3 mt-6">
+      <h2 className="text-body-lg mt-6 mb-3 font-semibold text-white">
         Radiation Exposure
       </h2>
       <p>

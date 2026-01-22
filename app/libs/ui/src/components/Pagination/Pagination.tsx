@@ -47,7 +47,7 @@ const Link = ({
         size,
       }),
       isActive && 'text-primary-300',
-      'hover:bg-primary-300 hover:text-white transition-colors',
+      'hover:bg-primary-300 transition-colors hover:text-white',
       className,
     )}
     {...props}

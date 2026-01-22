@@ -29,7 +29,7 @@ type Story = StoryObj<typeof ProgressBar>;
 
 export const Default: Story = {
   render: args => (
-    <div className="w-[700px] p-4 bg-tertiary-700">
+    <div className="bg-tertiary-700 w-[700px] p-4">
       <ProgressBar {...args} />
     </div>
   ),

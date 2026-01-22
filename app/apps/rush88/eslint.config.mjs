@@ -1,3 +1,5 @@
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
 import { FlatCompat } from '@eslint/eslintrc';
 import i18next from 'eslint-plugin-i18next';
 import { dirname } from 'path';
@@ -22,12 +24,11 @@ const eslintConfig = [
       'next-env.d.ts',
     ],
   },
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   ...compat.config({
-    extends: [
-      'next/core-web-vitals',
-      'next/typescript',
-      'plugin:prettier/recommended',
-    ],
+    extends: ['plugin:prettier/recommended'],
+
     rules: {
       'import/order': 'off',
       'import/no-cycle': [

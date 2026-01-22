@@ -16,6 +16,9 @@ export type ToggleProps = ToggleContainerVariantsProps & {
   value: string;
   onChange: (value: string) => void;
   className?: string;
+  optionClassName?: string;
+  activeOptionClassName?: string;
+  disableNativeActiveStyles?: boolean;
 };
 
 export const Toggle = ({
@@ -23,8 +26,11 @@ export const Toggle = ({
   value,
   onChange,
   className,
+  optionClassName,
+  activeOptionClassName,
   variant = 'primary',
   size = 'md',
+  disableNativeActiveStyles = false,
 }: ToggleProps) => {
   return (
     <div className={cn(toggleContainerVariants({ variant }), className)}>
@@ -36,13 +42,15 @@ export const Toggle = ({
             key={option.value}
             className={cn(
               toggleItemVariants({ variant, size, active: isActive }),
+              optionClassName,
+              isActive && activeOptionClassName,
             )}
             onClick={() => onChange(option.value)}
           >
-            {isActive && (
+            {isActive && !disableNativeActiveStyles && (
               <>
-                <PrimaryVectorTop className="absolute top-0 left-0 w-full h-auto pointer-events-none" />
-                <PrimaryVectorBottom className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-auto pointer-events-none" />
+                <PrimaryVectorTop className="pointer-events-none absolute top-0 left-0 h-auto w-full" />
+                <PrimaryVectorBottom className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[60%] -translate-x-1/2" />
               </>
             )}
             {option.label}

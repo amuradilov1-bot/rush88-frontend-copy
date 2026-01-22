@@ -6,7 +6,7 @@ export const Caption = ({ className, ...props }: ComponentProps<'caption'>) => {
   return (
     <caption
       data-slot="table-caption"
-      className={cn('text-neutral-700 mt-4 text-sm', className)}
+      className={cn('mt-4 text-sm text-neutral-700', className)}
       {...props}
     />
   );

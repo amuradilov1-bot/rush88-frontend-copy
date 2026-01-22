@@ -7,7 +7,7 @@ export const Head = ({ className, ...props }: ComponentProps<'th'>) => {
     <th
       data-slot="table-head"
       className={cn(
-        'h-10 whitespace-nowrap px-4 py-3 text-left align-middle font-semibold text-tertiary-300 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
+        'text-tertiary-300 h-10 px-4 py-3 text-left align-middle font-semibold whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
         className,
       )}
       {...props}

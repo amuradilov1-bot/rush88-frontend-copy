@@ -7,7 +7,7 @@ export const Footer = ({ className, ...props }: ComponentProps<'tfoot'>) => {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        'bg-tertiary-400 border-t border-tertiary-300 font-medium [&>tr]:last:border-b-0',
+        'bg-tertiary-400 border-tertiary-300 border-t font-medium [&>tr]:last:border-b-0',
         className,
       )}
       {...props}

@@ -77,6 +77,7 @@ export const PhoneNumberInput = ({
 
   useEffect(() => {
     if (!selectedCountry) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLocalNumber('');
       return;
     }
@@ -115,7 +116,7 @@ export const PhoneNumberInput = ({
       <ReactCountryFlag
         countryCode={country.code}
         svg
-        className="w-6! h-4! rounded-xs object-cover"
+        className="h-4! w-6! rounded-xs object-cover"
       />
       <span>+{country.callingCode}</span>
       <span>{country.name ?? country.code}</span>
@@ -123,12 +124,12 @@ export const PhoneNumberInput = ({
   );
 
   return (
-    <div className="relative z-10 flex items-stretch w-fit gap-3">
+    <div className="relative z-10 flex w-fit items-stretch gap-3">
       <Popover.Root open={isPopoverVisible} onOpenChange={setIsPopoverVisible}>
         <Popover.Trigger asChild>
           <Button
             variant="tertiary"
-            className="max-w-26 w-26 items-center hover:bg-tertiary-700 text-white flex justify-between text-sm font-medium bg-tertiary-700 py-2.5 px-4 rounded-sm"
+            className="hover:bg-tertiary-700 bg-tertiary-700 flex w-26 max-w-26 items-center justify-between rounded-sm px-4 py-2.5 text-sm font-medium text-white"
           >
             {selectedCountry ? (
               <>
@@ -136,7 +137,7 @@ export const PhoneNumberInput = ({
                 <ReactCountryFlag
                   countryCode={selectedCountry.code}
                   svg
-                  className="w-4.5! h-3.5! object-cover rounded-xs"
+                  className="h-3.5! w-4.5! rounded-xs object-cover"
                 />
               </>
             ) : (
@@ -145,10 +146,10 @@ export const PhoneNumberInput = ({
           </Button>
         </Popover.Trigger>
 
-        <Popover.Content className="bg-tertiary-550 rounded-sm p-0 w-80 max-h-96 overflow-hidden">
+        <Popover.Content className="bg-tertiary-550 max-h-96 w-80 overflow-hidden rounded-sm p-0">
           <Command.Root>
             <Command.Input
-              className="text-white border-0 m-0 p-3 h-auto w-full bg-transparent placeholder:text-gray-400 focus:outline-none"
+              className="m-0 h-auto w-full border-0 bg-transparent p-3 text-white placeholder:text-gray-400 focus:outline-none"
               placeholder={t('countryCodePicker.search')}
             />
 
@@ -157,7 +158,7 @@ export const PhoneNumberInput = ({
                 <Command.Item
                   key={country.code}
                   value={`${country.callingCode} ${country.name ?? country.code}`}
-                  className="border-none px-3 py-2 cursor-pointer data-[selected=true]:bg-tertiary-340"
+                  className="data-[selected=true]:bg-tertiary-340 cursor-pointer border-none px-3 py-2"
                   onSelect={() => {
                     handleCountrySelect(country);
                     setIsPopoverVisible(false);
@@ -175,7 +176,7 @@ export const PhoneNumberInput = ({
         placeholder={placeholder || t('countryCodePicker.number')}
         value={localNumber}
         onChange={handlePhoneChange}
-        className="w-full text-sm text-white font-medium bg-tertiary-700 rounded-sm"
+        className="bg-tertiary-700 w-full rounded-sm text-sm font-medium text-white"
         disabled={!selectedCountry}
       />
     </div>

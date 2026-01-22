@@ -56,7 +56,7 @@ export const Button = ({
     return (
       <div className="relative inline-flex flex-col">
         {TopVector && (
-          <TopVector className="absolute top-0 left-0 w-full h-auto pointer-events-none" />
+          <TopVector className="pointer-events-none absolute top-0 left-0 h-auto w-full" />
         )}
         <Component
           data-slot="button"
@@ -76,7 +76,7 @@ export const Button = ({
           {children}
         </Component>
         {BottomVector && (
-          <BottomVector className="absolute bottom-0 left-0 w-full h-auto pointer-events-none px-5" />
+          <BottomVector className="pointer-events-none absolute bottom-0 left-0 h-auto w-full px-5" />
         )}
       </div>
     );

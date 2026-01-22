@@ -121,6 +121,8 @@ const FormComponent = ({
           description={passwordDescription}
         />
 
+        <Form.Divider label="or" />
+
         <Form.Select
           name="country"
           label="Country"

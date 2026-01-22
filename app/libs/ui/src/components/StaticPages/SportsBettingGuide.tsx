@@ -1,7 +1,10 @@
+// TODO: Provide proper characters escaping
+/* eslint-disable react/no-unescaped-entities */
+
 export const SportsBettingGuide = () => {
   return (
-    <div className="bg-gradient-tertiary-100 p-7 text-body-sm text-white/67 rounded-lg">
-      <h2 className="font-semibold text-body-lg text-white mb-3">
+    <div className="bg-gradient-tertiary-100 text-body-sm rounded-lg p-7 text-white/67">
+      <h2 className="text-body-lg mb-3 font-semibold text-white">
         Sports Betting Guide – How to Bet on Sports with Rush88
       </h2>
       <p>Sports with Rush88</p>
@@ -11,14 +14,14 @@ export const SportsBettingGuide = () => {
         through how to place bets, understand odds, and manage your balance like
         a pro.
       </p>
-      <h3 className="text-body-sm text-white mt-4">1. Getting Started</h3>
+      <h3 className="text-body-sm mt-4 text-white">1. Getting Started</h3>
       <p>Before placing any bets:</p>
       <ul className="list-disc pl-7">
         <li>Ensure your account is registered and verified</li>
         <li>Make a deposit using your preferred payment method</li>
         <li>Navigate to the Sports or Live Betting section</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">2. Types of Bets</h3>
+      <h3 className="text-body-sm mt-4 text-white">2. Types of Bets</h3>
       <p className="text-white">
         <span role="img" aria-label="img">
           🥇
@@ -50,7 +53,7 @@ export const SportsBettingGuide = () => {
         <li>A combination of multiple accumulators.</li>
         <li>You don’t need to win all selections to receive a payout</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">3. Understanding Odds</h3>
+      <h3 className="text-body-sm mt-4 text-white">3. Understanding Odds</h3>
       <p>Odds reflect how much you can win and are usually shown in:</p>
       <ul className="list-disc pl-7">
         <li>Decimal (2.00) – most common, especially in Europe</li>
@@ -59,19 +62,19 @@ export const SportsBettingGuide = () => {
       </ul>
       <p>Example:</p>
       <p>Betting $10 at odds of 2.50 = $25 return ($15 profit + $10 stake)</p>
-      <h3 className="text-body-sm text-white mt-4">4. Live Betting</h3>
+      <h3 className="text-body-sm mt-4 text-white">4. Live Betting</h3>
       <ul className="list-disc pl-7">
         <li>Bet on events while they’re in progress</li>
         <li>Odds change dynamically based on live game action</li>
         <li>Quick decisions = quick wins (or losses)</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">5. Cash Out Feature</h3>
+      <h3 className="text-body-sm mt-4 text-white">5. Cash Out Feature</h3>
       <ul className="list-disc pl-7">
         <li>Available on select events</li>
         <li>Allows you to settle your bet early for a partial win or loss</li>
         <li>Useful to lock in profits or reduce risk</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">
+      <h3 className="text-body-sm mt-4 text-white">
         6. Popular Betting Markets
       </h3>
       <ul className="list-disc pl-7">
@@ -83,7 +86,7 @@ export const SportsBettingGuide = () => {
         <li>First Goal Scorer</li>
         <li>Live Events (corners, cards, goals)</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">
+      <h3 className="text-body-sm mt-4 text-white">
         7. Responsible Betting Tips
       </h3>
       <ul className="list-disc pl-7">
@@ -92,21 +95,21 @@ export const SportsBettingGuide = () => {
         <li>Take breaks between sessions</li>
         <li>Use tools like betting limits or cool-down periods if needed</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">8. Common Terms</h3>
+      <h3 className="text-body-sm mt-4 text-white">8. Common Terms</h3>
       <ul className="list-disc pl-7">
         <li>Stake: Amount you bet</li>
         <li>Payout: Total potential return</li>
         <li>Void: Bet canceled; stake returned</li>
         <li>Push: A tie; no win/loss</li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">9. Sports Bonus</h3>
+      <h3 className="text-body-sm mt-4 text-white">9. Sports Bonus</h3>
       <ul className="list-disc pl-7">
         <li>
           Check the Promotions section for sportsbook-specific offers like: Free
           Bets Risk-Free First Bets Cashback on losses Odds Boosts
         </li>
       </ul>
-      <h3 className="text-body-sm text-white mt-4">10. Need Help?</h3>
+      <h3 className="text-body-sm mt-4 text-white">10. Need Help?</h3>
       <p>
         Our support team is available 24/7. Contact us via live chat or visit
         the Help Center for more tutorials and betting tips.

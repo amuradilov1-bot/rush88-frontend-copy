@@ -30,10 +30,10 @@ const MobileMenuItemInternal = ({
         <span className="group-hover:hidden">{icon}</span>
         <span className="hidden group-hover:inline">{hoverIcon}</span>
         {badge && (
-          <span className="absolute top-1 right-1 flex items-center justify-center w-2 h-2 px-1 rounded-full bg-green-500 text-white text-xs font-medium" />
+          <span className="absolute top-1 right-1 flex h-2 w-2 items-center justify-center rounded-full bg-green-500 px-1 text-xs font-medium text-white" />
         )}
       </div>
-      <span className="text-xs mt-1 whitespace-nowrap">{label}</span>
+      <span className="mt-1 text-xs whitespace-nowrap">{label}</span>
     </button>
   );
 };

@@ -48,7 +48,7 @@ export const DecoratedAccordion: Story = {
     <Accordion
       variant={args.variant}
       type="single"
-      className="gap-2 flex flex-col"
+      className="flex flex-col gap-2"
       collapsible
     >
       <AccordionItem value="item-1">

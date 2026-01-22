@@ -23,4 +23,8 @@ export * from './Search';
 export * from './CalendarIcon';
 export * from './CalendarChevron';
 export * from './Popular';
+export * from './Inbox';
+export * from './ArrowRight';
+export * from './LockPassword';
+export * from './Email';
 export * from './Reply';

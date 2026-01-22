@@ -1,3 +1,5 @@
+// TODO: Provide proper characters escaping
+/* eslint-disable react/no-unescaped-entities */
 'use client';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../Tabs';
@@ -12,9 +14,9 @@ export const PrivacyPolicyPage = () => {
         variant="dark"
         defaultValue={'t1'}
         direction="vertical"
-        className="flex justify-between items-start gap-1 w-full"
+        className="flex w-full items-start justify-between gap-1"
       >
-        <TabsList className="max-w-80 bg-gradient-tertiary-100 py-2 rounded-lg sm:mr-20 mr-5">
+        <TabsList className="bg-gradient-tertiary-100 mr-5 max-w-80 rounded-lg py-2 sm:mr-20">
           <TabsTrigger value="t1" className="items-start text-left">
             <span>{t('Privacy Policy and Cookies Policy')}</span>
           </TabsTrigger>
@@ -34,9 +36,9 @@ export const PrivacyPolicyPage = () => {
             <span>{t('Anti-Money Laundering')}</span>
           </TabsTrigger>
         </TabsList>
-        <div className="bg-gradient-tertiary-100 w-full text-body-sm font-semibold rounded-lg p-7 text-white/67">
-          <TabsContent value={'t1'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">
+        <div className="bg-gradient-tertiary-100 text-body-sm w-full rounded-lg p-7 font-semibold text-white/67">
+          <TabsContent value={'t1'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">
               {t('Privacy Policy and Cookies Policy')}
             </h2>
             <p>
@@ -198,8 +200,8 @@ export const PrivacyPolicyPage = () => {
               </li>
             </ol>
           </TabsContent>
-          <TabsContent value={'t2'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">
+          <TabsContent value={'t2'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">
               {t('Sportsbook Policies And Guidelines')}
             </h2>
             <p>
@@ -361,8 +363,8 @@ export const PrivacyPolicyPage = () => {
               </li>
             </ol>
           </TabsContent>
-          <TabsContent value={'t3'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">
+          <TabsContent value={'t3'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">
               {t('Rush88 Race Betting Policy')}
             </h2>
             <p>
@@ -524,8 +526,8 @@ export const PrivacyPolicyPage = () => {
               </li>
             </ol>
           </TabsContent>
-          <TabsContent value={'t4'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">
+          <TabsContent value={'t4'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">
               {t('Know your Customer')}
             </h2>
             <p>
@@ -687,8 +689,8 @@ export const PrivacyPolicyPage = () => {
               </li>
             </ol>
           </TabsContent>
-          <TabsContent value={'t5'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">{t('Coin Mixing')}</h2>
+          <TabsContent value={'t5'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">{t('Coin Mixing')}</h2>
             <p>
               This is the privacy and cookies policy (the “Policy”) of Nine
               Interactive Ltda (owner and operator of Rush88.com, “Rush88.com”),
@@ -848,8 +850,8 @@ export const PrivacyPolicyPage = () => {
               </li>
             </ol>
           </TabsContent>
-          <TabsContent value={'t6'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3">
+          <TabsContent value={'t6'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white">
               {t('Anti-Money Laundering')}
             </h2>
             <p>

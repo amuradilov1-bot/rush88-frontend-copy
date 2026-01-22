@@ -3,19 +3,19 @@ import { Footer } from './Footer';
 
 // Placeholder components for Storybook - actual icons are provided by the consuming app
 const PlaceholderLogo = () => (
-  <div className="text-2xl font-black tracking-wider text-primary-1000 italic">
+  <div className="text-primary-1000 text-2xl font-black tracking-wider italic">
     RUSH88
   </div>
 );
 
 const PlaceholderMobileLogo = () => (
-  <div className="text-xl font-black tracking-wider text-primary-1000 italic">
+  <div className="text-primary-1000 text-xl font-black tracking-wider italic">
     R88
   </div>
 );
 
 const PlaceholderBadge = ({ text }: { text: string }) => (
-  <div className="flex items-center justify-center w-16 h-8 bg-gray-700 rounded text-xs text-gray-300">
+  <div className="flex h-8 w-16 items-center justify-center rounded bg-gray-700 text-xs text-gray-300">
     {text}
   </div>
 );

@@ -1,7 +1,7 @@
 'use client';
 
 import { createInstance, i18n } from 'i18next';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
 import initTranslations from '../i18n';
@@ -15,20 +15,18 @@ export const TranslationsProvider = ({
   locale: string;
   namespaces: string[];
 }) => {
-  const i18nRef = useRef<i18n | null>(null);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [i18nRef, setI18nRef] = useState<i18n | null>(null);
 
   useEffect(() => {
     const instance = createInstance();
     initTranslations(locale, namespaces, instance).then(() => {
-      i18nRef.current = instance;
-      setIsInitialized(true);
+      setI18nRef(instance);
     });
   }, [locale, namespaces]);
 
-  if (!isInitialized || !i18nRef.current) {
+  if (!i18nRef) {
     return null;
   }
 
-  return <I18nextProvider i18n={i18nRef.current}>{children}</I18nextProvider>;
+  return <I18nextProvider i18n={i18nRef}>{children}</I18nextProvider>;
 };

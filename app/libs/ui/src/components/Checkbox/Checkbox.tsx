@@ -20,10 +20,10 @@ export const Checkbox = ({
         id={id}
         data-slot="checkbox"
         className={cn(
-          'peer size-4 shrink-0 rounded-[4px] outline-none border shadow-xs transition-shadow',
+          'peer size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none',
           'disabled:cursor-not-allowed disabled:opacity-50',
           'bg-tertiary-300 border-tertiary-300 text-white',
-          'data-[state=checked]:bg-primary-300 data-[state=checked]:text-white data-[state=checked]:border-primary-300',
+          'data-[state=checked]:bg-primary-300 data-[state=checked]:border-primary-300 data-[state=checked]:text-white',
           'focus-visible:border-tertiary-100 focus-visible:ring-tertiary-100/50 focus-visible:ring-[3px]',
           'aria-invalid:ring-danger-500/20 aria-invalid:border-danger-500',
           className,
