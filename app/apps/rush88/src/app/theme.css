@@ -18,6 +18,7 @@
   --color-primary-1000: rgb(3, 69, 37);
   --color-primary-1100: rgb(9, 41, 8);
   --color-primary-1200: rgba(13, 45, 49);
+  --color-primary-1250: rgb(47, 93, 95);
   --color-primary-1300: rgb(31, 67, 81);
 
   --color-side-menu-100: rgb(95, 233, 62);
@@ -185,4 +186,7 @@
   --text-h-xl: 2rem;
 
   --scrollbar-display: none;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
 }
