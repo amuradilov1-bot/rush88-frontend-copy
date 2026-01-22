@@ -22,7 +22,7 @@ export const ErrorMessage = ({
     <Text
       variant="bodyXs"
       className={cn(
-        'bg-danger-500 w-full rounded-b-sm text-center text-neutral-0 p-1',
+        'bg-danger-500 text-neutral-0 w-full rounded-b-sm p-1 text-center',
         className,
       )}
       id={id}

@@ -114,12 +114,12 @@ function Calendar({
           );
         },
         Chevron: ({
-          className: chevronClassName,
+          className: _chevronClassName,
           orientation,
-          ...chevronProps
+          ..._chevronProps
         }) => {
           if (orientation === 'left') {
-            return <CalendarChevron className="transform scale-x-[-1]" />;
+            return <CalendarChevron className="scale-x-[-1] transform" />;
           }
 
           if (orientation === 'right') {

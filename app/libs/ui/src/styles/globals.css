@@ -72,3 +72,7 @@
     background-color: var(--color-side-menu-400);
   }
 }
+
+@theme {
+  --color-black-700: rgba(13, 24, 42, 1);
+}

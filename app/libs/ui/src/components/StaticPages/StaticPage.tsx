@@ -8,7 +8,7 @@ type StaticPageProps = {
 export const StaticPage = ({ title, children }: StaticPageProps) => {
   return (
     <div>
-      <h1 className="mb-5 font-semibold text-body-lg uppercase text-white">
+      <h1 className="text-body-lg mb-5 font-semibold text-white uppercase">
         {title}
       </h1>
       {children}

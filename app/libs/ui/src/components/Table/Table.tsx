@@ -16,7 +16,7 @@ export const Root = ({ className, striped = true, ...props }: RootProps) => {
       <table
         data-slot="table"
         className={cn(
-          'w-full caption-bottom text-sm text-white [&_tbody]:bg-tertiary-500 [&_tfoot]:bg-tertiary-500',
+          '[&_tbody]:bg-tertiary-500 [&_tfoot]:bg-tertiary-500 w-full caption-bottom text-sm text-white',
           striped &&
             '[&_tbody_tr:nth-child(even):not(:hover):not([data-state=selected])]:bg-tertiary-400',
           className,

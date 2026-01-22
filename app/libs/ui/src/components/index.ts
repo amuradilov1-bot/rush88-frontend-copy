@@ -16,6 +16,7 @@ export * from './Tabs';
 export * from './Popover';
 export * from './Combobox';
 export * from './Checkbox';
+export * from './InputGroup';
 export * from './DataTable';
 export * from './Command';
 export * from './PhoneNumberInput';

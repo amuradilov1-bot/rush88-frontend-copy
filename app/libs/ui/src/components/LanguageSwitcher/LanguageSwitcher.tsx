@@ -69,7 +69,7 @@ export default function LanguageSwitcher({
     <select
       onChange={handleChange}
       value={currentLocale}
-      className="px-3 py-2 border rounded-md"
+      className="rounded-md border px-3 py-2"
     >
       {i18nConfig.locales.map(locale => (
         <option key={locale} value={locale}>

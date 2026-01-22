@@ -127,7 +127,7 @@ export const Chat = ({
               onDecline={() => setReplyTo(null)}
             />
           )}
-          <p className="text-tertiary-100 text-right text-body-xs flex justify-between">
+          <p className="text-tertiary-100 text-body-xs flex justify-between text-right">
             {errors.message && (
               <span className="text-red-500">{errors.message.message}</span>
             )}
@@ -138,13 +138,13 @@ export const Chat = ({
           <div className="relative">
             <Input.Text
               {...register('message')}
-              className="font-normal w-full mr-5"
+              className="mr-5 w-full font-normal"
               placeholder={t('chat.typeMessage')}
             />
             <div className="absolute top-2.5 right-2.5">
               {isEmojisVisible && (
                 <div
-                  className="bottom-full absolute z-1 right-0"
+                  className="absolute right-0 bottom-full z-1"
                   ref={emojiModalRef}
                 >
                   <EmojiPicker onEmojiClick={addEmoji} theme={Theme.DARK} />
@@ -159,12 +159,12 @@ export const Chat = ({
               </Button>
             </div>
           </div>
-          <div className="flex justify-between items-center mt-2">
+          <div className="mt-2 flex items-center justify-between">
             <Button
               type="button"
               onClick={() => setIsRulesVisible(true)}
               variant="primary"
-              className="font-bold text-sm text-progress-bar-primary-100 p-0 bg-transparent hover:bg-transparent hover:opacity-70"
+              className="text-progress-bar-primary-100 bg-transparent p-0 text-sm font-bold hover:bg-transparent hover:opacity-70"
             >
               {t('chat.rules')}
             </Button>
@@ -173,7 +173,7 @@ export const Chat = ({
               <Button
                 type="submit"
                 variant="primary"
-                className="text-sm font-bold py-2.5 px-4.5"
+                className="px-4.5 py-2.5 text-sm font-bold"
               >
                 {t('chat.send')}
               </Button>

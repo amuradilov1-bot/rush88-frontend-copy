@@ -9,13 +9,25 @@ import {
 } from 'react';
 
 import { cn } from '../../../utils';
-import { inputVariants } from './Input.styles';
+import {
+  inputElementVariants,
+  inputContainerVariants,
+  inputPrefixVariants,
+  inputVariants,
+} from './Input.styles';
 
 type InternalInputProps<TElement extends ElementType> = {
   as?: TElement;
   acceptOnlyNumber?: boolean;
+  variant?: 'default' | 'auth';
   suffixElement?: ReactNode;
+  prefixElement?: ReactNode;
   dataSlot?: string;
+  containerClassName?: string;
+  inputContainerClassName?: string;
+  inputClassName?: string;
+  prefixClassName?: string;
+  suffixClassName?: string;
 };
 
 export type InputProps<TElement extends ElementType = 'input'> =
@@ -29,9 +41,16 @@ export const Input = <TElement extends ElementType = 'input'>(
     as,
     onChange,
     dataSlot,
+    variant = 'default',
     suffixElement,
+    prefixElement,
     disabled,
     acceptOnlyNumber,
+    containerClassName,
+    inputContainerClassName,
+    inputClassName,
+    prefixClassName,
+    suffixClassName,
     ...restProps
   } = props;
 
@@ -42,6 +61,11 @@ export const Input = <TElement extends ElementType = 'input'>(
 
   const displayedSuffix = (() => {
     if (suffixElement) return suffixElement;
+    return undefined;
+  })();
+
+  const displayedPrefix = (() => {
+    if (prefixElement) return prefixElement;
     return undefined;
   })();
 
@@ -57,26 +81,35 @@ export const Input = <TElement extends ElementType = 'input'>(
   );
 
   return (
-    <div
-      className={cn(
-        'relative w-full',
-        inputVariants({ error: !!props['aria-invalid'], disabled }),
-      )}
-    >
-      <Component
-        data-slot={dataSlot ?? 'input'}
+    <div className={cn(inputContainerVariants(), containerClassName)}>
+      <div
         className={cn(
-          'w-full',
-          'focus-within:outline-none',
-          'disabled:pointer-events-none',
-          !!displayedSuffix && 'pr-6',
+          inputVariants({ variant, error: !!props['aria-invalid'], disabled }),
+          inputContainerClassName,
         )}
-        disabled={disabled}
-        onChange={handleChange}
-        {...restProps}
-      />
+      >
+        {displayedPrefix && (
+          <div
+            className={cn(
+              inputPrefixVariants({ variant }),
+              prefixClassName ?? '',
+            )}
+          >
+            {displayedPrefix}
+          </div>
+        )}
 
-      {displayedSuffix}
+        <Component
+          data-slot={dataSlot ?? 'input'}
+          className={cn(inputElementVariants({ variant }), inputClassName)}
+          disabled={disabled}
+          onChange={handleChange}
+          {...restProps}
+        />
+      </div>
+      {displayedSuffix && (
+        <div className={cn(suffixClassName ?? '')}>{displayedSuffix}</div>
+      )}
     </div>
   );
 };

@@ -14,8 +14,12 @@ const nextConfig = {
   async rewrites() {
     return [
       {
+        source: '/account',
+        destination: 'http://localhost:3001/account',
+      },
+      {
         source: '/account/:path*',
-        destination: 'http://localhost:3001/:path*', // Proxy to Account app
+        destination: 'http://localhost:3001/account/:path*', // Proxy to Account app zone
       },
     ];
   },

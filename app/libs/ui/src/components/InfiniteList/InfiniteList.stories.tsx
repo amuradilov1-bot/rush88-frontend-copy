@@ -57,7 +57,7 @@ const BasicInfiniteListExample = (args: Partial<InfiniteListProps>) => {
   }, [items.length, isFetchingNextPage]);
 
   return (
-    <div className="h-[400px] w-[600px] border rounded-lg">
+    <div className="h-[400px] w-[600px] rounded-lg border">
       <InfiniteList
         {...args}
         totalCount={items.length}
@@ -70,10 +70,10 @@ const BasicInfiniteListExample = (args: Partial<InfiniteListProps>) => {
           if (!item) return null;
 
           return (
-            <div className="p-4 border-b hover:bg-gray-50 transition-colors">
-              <h3 className="font-semibold text-lg">{item.title}</h3>
-              <p className="text-gray-600 mt-1">{item.description}</p>
-              <span className="inline-block mt-2 px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs">
+            <div className="border-b p-4 transition-colors hover:bg-gray-50">
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-1 text-gray-600">{item.description}</p>
+              <span className="mt-2 inline-block rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">
                 {item.category}
               </span>
             </div>

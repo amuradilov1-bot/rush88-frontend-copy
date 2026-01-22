@@ -1,27 +1,63 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 
-export const inputVariants = cva(
-  clsx(
-    'border-1 border-tertiary-700 rounded-sm bg-tertiary-700 text-white px-4 py-3 font-medium',
-    'hover:border-tertiary-300 focus-within:border-primary-600 focus-within:hover:border-primary-600',
-    'focus-within:shadow-input-focus focus-within:outline-none',
-    'flex flex-nowrap',
-  ),
-  {
-    variants: {
-      error: {
-        true: 'border-danger-500 hover:border-danger-500 rounded-b-none',
-        false: null,
-      },
-      disabled: {
-        true: 'bg-tertiary-500 border-tertiary-500 hover:border-tertiary-500 text-tertiary-100 cursor-not-allowed',
-        false: null,
-      },
+const baseInputStyles = clsx(
+  'border-1 border-tertiary-700 rounded-sm bg-tertiary-700 text-white px-4 py-3 font-medium',
+  'hover:border-tertiary-300 focus-within:border-primary-600 focus-within:hover:border-primary-600',
+  'focus-within:shadow-input-focus focus-within:outline-none',
+  'flex flex-nowrap',
+  'relative w-full',
+);
+
+export const inputContainerVariants = cva('flex w-full');
+
+export const inputVariants = cva('', {
+  variants: {
+    variant: {
+      default: baseInputStyles,
+      auth: clsx(baseInputStyles, 'bg-black-700 items-center justify-start'),
     },
-    defaultVariants: {
-      error: false,
-      disabled: false,
+    error: {
+      true: 'border-danger-500 hover:border-danger-500 rounded-b-none',
+      false: null,
+    },
+    disabled: {
+      true: 'bg-tertiary-500 border-tertiary-500 hover:border-tertiary-500 text-tertiary-100 cursor-not-allowed',
+      false: null,
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+    error: false,
+    disabled: false,
+  },
+});
+
+export const inputElementVariants = cva('', {
+  variants: {
+    variant: {
+      default: 'w-full focus-within:outline-none disabled:pointer-events-none',
+      auth: clsx(
+        'w-full focus-within:outline-none disabled:pointer-events-none',
+        'flex-1 bg-transparent',
+        'focus:outline-none focus-visible:outline-none',
+        'text-neutral-0 placeholder:text-brand-text-100 outline-none',
+      ),
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});
+
+export const inputPrefixVariants = cva('', {
+  variants: {
+    variant: {
+      default: 'flex items-center',
+      auth: 'flex items-center mr-2',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});

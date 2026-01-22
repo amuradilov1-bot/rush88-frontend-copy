@@ -1,3 +1,6 @@
+import next from 'eslint-config-next';
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
 import nx from '@nx/eslint-plugin';
 import { FlatCompat } from '@eslint/eslintrc';
 import { dirname } from 'path';
@@ -10,12 +13,15 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-export default [
+const config = [
+  ...next,
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/test-output'],
+    ignores: ['**/dist', '**/test-output', '**/node_modules', '**/out-tsc'],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
@@ -63,3 +69,5 @@ export default [
     extends: ['plugin:prettier/recommended'],
   }),
 ];
+
+export default config;

@@ -65,7 +65,7 @@ export function SwipeReplyWrapper({
     <div className="relative overflow-hidden">
       <div
         className={clsx(
-          'absolute z-10 right-4 top-1/2 -translate-y-1/2 pointer-events-none',
+          'pointer-events-none absolute top-1/2 right-4 z-10 -translate-y-1/2',
           isDragging
             ? 'transition-none'
             : 'transition-opacity duration-150 ease-out',
@@ -76,7 +76,7 @@ export function SwipeReplyWrapper({
       >
         <div
           className={clsx(
-            'h-8 w-full flex items-center justify-between rounded-full',
+            'flex h-8 w-full items-center justify-between rounded-full',
             showText ? 'bg-tertiary-430' : 'bg-tertiary-450',
             isDragging
               ? 'transition-none'
@@ -84,12 +84,12 @@ export function SwipeReplyWrapper({
           )}
           style={{ width }}
         >
-          <div className="flex items-center justify-between overflow-hidden w-full">
+          <div className="flex w-full items-center justify-between overflow-hidden">
             <span
               className={clsx(
-                'w-8 h-8 p-2 rounded-full min-w-8 block',
+                'block h-8 w-8 min-w-8 rounded-full p-2',
                 showText
-                  ? 'text-white bg-disabled-180'
+                  ? 'bg-disabled-180 text-white'
                   : 'text-tertiary-100 bg-tertiary-380',
               )}
             >
@@ -98,11 +98,11 @@ export function SwipeReplyWrapper({
 
             <span
               className={clsx(
-                'flex grow justify-center whitespace-nowrap text-xs text-white',
+                'flex grow justify-center text-xs whitespace-nowrap text-white',
                 'transition-all duration-200 ease-out',
                 showText
-                  ? 'opacity-100 translate-x-0'
-                  : 'opacity-0 -translate-x-3',
+                  ? 'translate-x-0 opacity-100'
+                  : '-translate-x-3 opacity-0',
               )}
             >
               Reply

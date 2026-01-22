@@ -7,9 +7,9 @@ export const TermsAndConditions = () => {
         variant="dark"
         defaultValue={'t1'}
         direction="vertical"
-        className="flex justify-between items-start gap-1 w-full"
+        className="flex w-full items-start justify-between gap-1"
       >
-        <TabsList className="max-w-80 bg-gradient-tertiary-100 py-2 rounded-lg sm:mr-20 mr-5">
+        <TabsList className="bg-gradient-tertiary-100 mr-5 max-w-80 rounded-lg py-2 sm:mr-20">
           <TabsTrigger value="t1" className="items-start text-left">
             <span>Terms of Service</span>
           </TabsTrigger>
@@ -62,9 +62,9 @@ export const TermsAndConditions = () => {
             <span>Promo Cage</span>
           </TabsTrigger>
         </TabsList>
-        <div className="bg-gradient-tertiary-100 w-full text-body-sm font-medium rounded-lg p-7 text-white/67">
-          <TabsContent value={'t1'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white font-semibold mb-3 uppercase">
+        <div className="bg-gradient-tertiary-100 text-body-sm w-full rounded-lg p-7 font-medium text-white/67">
+          <TabsContent value={'t1'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 font-semibold text-white uppercase">
               1. Rush88.COM
             </h2>
             <p>
@@ -77,7 +77,7 @@ export const TermsAndConditions = () => {
               and/or its affiliate payment agents are responsible for processing
               certain payments.
             </p>
-            <h2 className="text-body-lg text-white font-semibold mb-3 mt-7 uppercase">
+            <h2 className="text-body-lg mt-7 mb-3 font-semibold text-white uppercase">
               2. IMPORTANT NOTICE
             </h2>
             <p>
@@ -100,7 +100,7 @@ export const TermsAndConditions = () => {
               including but not limited to sub-domains, source code, and/or
               website APIs, if You do not agree to these terms and conditions.
             </p>
-            <h2 className="text-body-lg text-white font-semibold mb-3 mt-7 uppercase">
+            <h2 className="text-body-lg mt-7 mb-3 font-semibold text-white uppercase">
               3. STATUS OF AGREEMENT
             </h2>
             <p>
@@ -132,8 +132,8 @@ export const TermsAndConditions = () => {
               foun
             </p>
           </TabsContent>
-          <TabsContent value={'t2'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3 uppercase">
+          <TabsContent value={'t2'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white uppercase">
               2. IMPORTANT NOTICE
             </h2>
             <p>
@@ -157,8 +157,8 @@ export const TermsAndConditions = () => {
               website APIs, if You do not agree to these terms and conditions.
             </p>
           </TabsContent>
-          <TabsContent value={'t3'} className="overflow-auto max-h-[80vh]">
-            <h2 className="text-body-lg text-white mb-3 uppercase">
+          <TabsContent value={'t3'} className="max-h-[80vh] overflow-auto">
+            <h2 className="text-body-lg mb-3 text-white uppercase">
               3. STATUS OF AGREEMENT
             </h2>
             <p>

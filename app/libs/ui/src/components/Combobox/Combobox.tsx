@@ -93,7 +93,7 @@ export const Combobox = ({
 
             <ChevronDown
               aria-hidden="true"
-              className="h-4 w-4 text-tertiary-300 shrink-0"
+              className="text-tertiary-300 h-4 w-4 shrink-0"
             />
           </Button>
         </Popover.Trigger>

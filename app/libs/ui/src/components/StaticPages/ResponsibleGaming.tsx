@@ -1,10 +1,10 @@
 export const ResponsibleGaming = () => {
   return (
-    <div className="bg-gradient-tertiary-100 p-7 text-body-sm text-white/67 rounded-lg">
-      <p className="text-white text-body-lg font-medium">
+    <div className="bg-gradient-tertiary-100 text-body-sm rounded-lg p-7 text-white/67">
+      <p className="text-body-lg font-medium text-white">
         Play Responsibly. Play Smart.
       </p>
-      <p className="text-white text-body-lg font-medium mb-5">
+      <p className="text-body-lg mb-5 font-medium text-white">
         At Rush88, we believe gambling should always remain a form of
         entertainment, not a source of stress or harm. We are committed to
         supporting responsible gaming practices and providing tools that help

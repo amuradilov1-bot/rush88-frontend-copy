@@ -35,7 +35,7 @@ const SelectTrigger = ({
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 text-tertiary-300" />
+      <ChevronDown className="text-tertiary-300 h-4 w-4" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 );
@@ -49,7 +49,7 @@ const SelectContent = ({
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       className={cn(
-        'rounded-sm rounded-t-none border-none border-tertiary-700 bg-tertiary-700',
+        'border-tertiary-700 bg-tertiary-700 rounded-sm rounded-t-none border-none',
         'relative z-50 max-h-[--radix-select-content-available-height] min-w-full origin-[--radix-select-content-transform-origin] overflow-x-hidden overflow-y-auto',
         'data-[side=bottom]:translate-y-0 data-[side=left]:-translate-x-0 data-[side=right]:translate-x-0 data-[side=top]:-translate-y-0',
         className,
@@ -73,7 +73,7 @@ const SelectItem = ({
     data-slot="select-item"
     className={cn(
       textVariants({ variant: 'bodySm' }),
-      'text-neutral-500 relative flex w-full cursor-default items-center px-4 py-2 outline-none select-none',
+      'relative flex w-full cursor-default items-center px-4 py-2 text-neutral-500 outline-none select-none',
       'focus:bg-tertiary-500 active:bg-tertiary-400 focus:text-neutral-0',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className,

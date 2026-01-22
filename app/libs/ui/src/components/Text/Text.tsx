@@ -41,6 +41,8 @@ export const Text = <
     return variantToHTMLElement(variant);
   })();
   return (
+    // TODO: refactor the component to avoid recreting on every render
+    // eslint-disable-next-line react-hooks/static-components
     <Component
       className={cn(textVariants({ variant, weight, className }))}
       {...props}

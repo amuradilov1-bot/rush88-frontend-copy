@@ -7,7 +7,7 @@ export const Row = ({ className, ...props }: ComponentProps<'tr'>) => {
     <tr
       data-slot="table-row"
       className={cn(
-        'border-none transition-colors hover:bg-tertiary-300 data-[state=selected]:bg-tertiary-300',
+        'hover:bg-tertiary-300 data-[state=selected]:bg-tertiary-300 border-none transition-colors',
         className,
       )}
       {...props}

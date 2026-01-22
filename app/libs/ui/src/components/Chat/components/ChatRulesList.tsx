@@ -21,7 +21,7 @@ export const ChatRulesList = ({ isActive, onClose }: RulesProps) => {
   return (
     <div
       className={cn(
-        'w-full h-full top-0 left-full p-3 pr-2 flex flex-col bg-tertiary-450 transition-all duration-300 absolute z-5',
+        'bg-tertiary-450 absolute top-0 left-full z-5 flex h-full w-full flex-col p-3 pr-2 transition-all duration-300',
         {
           'left-0': isActive,
         },
@@ -29,20 +29,20 @@ export const ChatRulesList = ({ isActive, onClose }: RulesProps) => {
     >
       <Button
         variant="tertiary"
-        className="self-end p-2 w-5 h-5 bg-tertiary-380"
+        className="bg-tertiary-380 h-5 w-5 self-end p-2"
         onClick={onClose}
       >
         <Close />
       </Button>
-      <div className="w-full p-2 pt-0 pb-0 mt-3 flex flex-col overflow-y-auto grow-1 thin-green-scrollbar pr-2 gap-4">
-        {CHAT_RULES_EXAMPLE.map((rule: Rule, index: number) => {
+      <div className="thin-green-scrollbar mt-3 flex w-full grow-1 flex-col gap-4 overflow-y-auto p-2 pt-0 pr-2 pb-0">
+        {CHAT_RULES_EXAMPLE.map((rule: Rule) => {
           const Icon = rule.image && rule.image;
 
           return (
             <div key={rule.title} className="text-body-sm">
               <div className="flex items-center">
                 {Icon && (typeof Icon === 'function' ? <Icon /> : Icon)}
-                <span className="font-bold ml-1.5 text-white uppercase">
+                <span className="ml-1.5 font-bold text-white uppercase">
                   {rule.title}
                 </span>
               </div>

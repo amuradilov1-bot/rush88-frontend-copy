@@ -8,7 +8,7 @@ export const Title = ({
 }: ComponentProps<typeof DialogPrimitive.Title>) => (
   <DialogPrimitive.Title
     data-slot="dialog-title"
-    className={cn('leading-none font-semibold text-lg', className)}
+    className={cn('text-lg leading-none font-semibold', className)}
     {...props}
   />
 );

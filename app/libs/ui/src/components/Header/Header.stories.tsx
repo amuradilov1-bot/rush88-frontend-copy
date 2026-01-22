@@ -38,7 +38,7 @@ export const FullFeatured: Story = {
   args: {
     logo: <span className="text-xl font-bold text-white">Rush88</span>,
     leftContent: (
-      <span className="hidden md:flex items-center gap-4">Left Content</span>
+      <span className="hidden items-center gap-4 md:flex">Left Content</span>
     ),
     rightContent: <div className="flex items-center gap-3">Right Content</div>,
   },

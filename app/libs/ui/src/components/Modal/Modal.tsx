@@ -53,7 +53,7 @@ export const Modal = ({
           <Close />
         </Button>
         {title && (
-          <div className={cn(modalTitle(), !children && 'sm:mb-0 mb-0')}>
+          <div className={cn(modalTitle(), !children && 'mb-0 sm:mb-0')}>
             {title}
           </div>
         )}
