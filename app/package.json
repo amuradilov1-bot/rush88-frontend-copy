@@ -12,7 +12,8 @@
     "format": "nx format:write",
     "format:check": "nx format:check",
     "i18n-parse": "cd apps/rush88 && i18next 'src/**/*.{ts,tsx}' 'src/app/**/*.{ts,tsx}' -c i18next-parser.config.js && node src/libs/locales/scripts/generateLocaleBarrel.js",
-    "storybook": "npx nx storybook ui"
+    "storybook": "npx nx storybook ui",
+    "clean": "rimraf --glob '**/node_modules' '**/.*next' '**/dist' '**/.*nx' && npm install"
   },
   "private": true,
   "dependencies": {
@@ -110,6 +111,7 @@
     "postcss": "^8.4.38",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.7.2",
+    "rimraf": "^6.1.2",
     "sass": "^1.94.2",
     "shadcn": "^3.7.0",
     "storybook": "^8.6.14",
