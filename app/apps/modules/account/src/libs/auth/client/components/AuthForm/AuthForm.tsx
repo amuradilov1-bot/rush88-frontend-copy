@@ -139,7 +139,6 @@ export const AuthForm = ({
           theme={{
             fieldLabelClassName: theme.fieldLabelClassName ?? '',
             fieldSeparatorClassName: theme.fieldSeparatorClassName ?? '',
-            suffixButtonClassName: theme.suffixButtonClassName ?? '',
           }}
         />
 

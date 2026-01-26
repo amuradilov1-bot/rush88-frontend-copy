@@ -3,18 +3,19 @@ import { clsx } from 'clsx';
 
 export const modalContainer = cva(
   clsx(
-    'fixed w-full h-full flex items-center justify-center left-0 top-0 transition-opacity duration-300 z-50',
-    'data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto ',
+    'absolute w-full min-h-full flex items-center justify-center left-0 top-0 transition-opacity duration-300 z-50 py-2',
+    'data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto',
+    'overflow-y-auto',
   ),
 );
 
 export const modalOverlay = cva(
-  'absolute left-0 right-0 w-full h-full bg-dark-500',
+  'absolute left-0 right-0 w-full min-h-full bg-dark-500',
 );
 
 export const modalWindow = cva(
   clsx(
-    'rounded-lg bg-gradient-modal p-4 sm:p-6 text-white max-w-xl relative mx-4 duration-300',
+    'rounded-lg bg-gradient-modal p-4 sm:p-6 text-white max-w-xl relative mx-4 duration-300 max-sm:w-full',
     'data-[state=closed]:scale-75 data-[state=open]:scale-100',
   ),
 );

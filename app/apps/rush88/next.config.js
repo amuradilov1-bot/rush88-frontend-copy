@@ -3,33 +3,58 @@
 const { composePlugins, withNx } = require('@nx/next');
 
 /**
- * @type {import('@nx/next/plugins/with-nx').WithNxOptions}
- **/
-const nextConfig = {
-  // Use this to set Nx-specific options
-  // See: https://nx.dev/recipes/next/next-config-setup
-  nx: {},
-  // Transpile workspace packages
-  transpilePackages: ['@rush88/ui'],
-  async rewrites() {
+ * Account module configuration and rewrites.
+ * @see app/apps/modules/account/next.config.js for reference when making changes.
+ */
+const ACCOUNT_APP_URL = process.env.ACCOUNT_APP_URL || 'http://localhost:3001';
+const AccountModule = {
+  /** Maps user-friendly auth URLs to the account module's basePath routes. */
+  authPageRewrites: [
+    { source: '/login', destination: `${ACCOUNT_APP_URL}/account/login` },
+    {
+      source: '/register',
+      destination: `${ACCOUNT_APP_URL}/account/register`,
+    },
+  ],
+
+  /** Proxies all /account/* requests to the account module. */
+  routeRewrites: [
+    { source: '/account', destination: `${ACCOUNT_APP_URL}/account` },
+    {
+      source: '/account/:path*',
+      destination: `${ACCOUNT_APP_URL}/account/:path*`,
+    },
+  ],
+
+  /** Proxies static assets (CSS, JS, images) using the module's assetPrefix. */
+  assetRewrites: [
+    {
+      source: '/account-static/_next/:path*',
+      destination: `${ACCOUNT_APP_URL}/account-static/_next/:path*`,
+    },
+  ],
+
+  /** Returns all rewrites for this module. */
+  getAllRewrites() {
     return [
-      {
-        source: '/account',
-        destination: 'http://localhost:3001/account',
-      },
-      {
-        source: '/account/:path*',
-        destination: 'http://localhost:3001/account/:path*', // Proxy to Account app zone
-      },
+      ...this.authPageRewrites,
+      ...this.routeRewrites,
+      ...this.assetRewrites,
     ];
   },
 };
 
-const plugins = [
-  // Add more Next.js plugins to this list if needed.
-  withNx,
-];
+/**
+ * @type {import('@nx/next/plugins/with-nx').WithNxOptions}
+ **/
+const nextConfig = {
+  nx: {},
+  transpilePackages: ['@rush88/ui'],
+  async rewrites() {
+    return [...AccountModule.getAllRewrites()];
+  },
+};
 
-const config = composePlugins(...plugins)(nextConfig);
+const plugins = [withNx];
 
-module.exports = config;
+module.exports = composePlugins(...plugins)(nextConfig);

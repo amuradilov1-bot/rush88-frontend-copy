@@ -67,8 +67,6 @@ export type AuthFormTheme = {
   legalLinkClassName: string;
   fieldLabelClassName: string;
   fieldSeparatorClassName: string;
-  errorBannerClassName: string;
-  suffixButtonClassName: string;
   toggleClassName: string;
   toggleOptionClassName: string;
   toggleActiveOptionClassName: string;
