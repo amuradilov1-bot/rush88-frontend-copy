@@ -2,10 +2,11 @@
 const { createGlobPatternsForDependencies } = require('@nx/next/tailwind');
 const { join } = require('path');
 
-const uiConfig = require('../../libs/ui/tailwind.config.js');
+const uiPreset = require('../../libs/ui/tailwind.preset.js');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  presets: [uiPreset],
   content: [
     join(
       __dirname,
@@ -13,5 +14,4 @@ module.exports = {
     ),
     ...createGlobPatternsForDependencies(__dirname),
   ],
-  plugins: [...(uiConfig.plugins || [])],
 };

@@ -17,7 +17,6 @@ export type FieldInputProps = {
   canSubmit: boolean;
   suffixAriaLabel?: string;
   type?: typeof BaseInput.Password;
-  suffixButtonClassName: string;
   className?: string;
   inputProps?: InputGroupInputProps;
   buttonProps?: ComponentProps<typeof Button>;
@@ -31,7 +30,6 @@ export const FieldInput = ({
   canSubmit,
   suffixAriaLabel,
   type,
-  suffixButtonClassName,
   className,
   inputProps,
   buttonProps,
@@ -43,8 +41,7 @@ export const FieldInput = ({
     <Field className={cn('mb-0', className)} name={name}>
       {fieldProps => (
         <InputGroup.Root>
-          {/* TODO: Find out why the styles are not applied correctly when used this component in some other app */}
-          <InputGroup.Addon className="ml-4">{prefixElement}</InputGroup.Addon>
+          <InputGroup.Addon>{prefixElement}</InputGroup.Addon>
           <InputGroup.Input
             {...register(name)}
             type={inputType}
@@ -60,8 +57,7 @@ export const FieldInput = ({
                 type="submit"
                 aria-label={suffixAriaLabel}
                 className={cn(
-                  'h-full w-[50px] rounded-l-none bg-[#233D68] px-0 py-0',
-                  suffixButtonClassName,
+                  'bg-brand-background-100 hover:bg-brand-background-100-hover h-full w-[50px] rounded-l-none px-0 py-0',
                 )}
                 {...buttonProps}
               >

@@ -1,5 +1,4 @@
-import { cn, Email, Input, LockPassword, Text } from '@rush88/ui';
-import { FieldInput } from './FieldInput';
+import { cn, Email, Form, Input, LockPassword, Text } from '@rush88/ui';
 import {
   AuthLoginMethod,
   AuthSigningProcessMethod,
@@ -38,7 +37,6 @@ export type FieldsProps = {
   theme: {
     fieldLabelClassName: string;
     fieldSeparatorClassName: string;
-    suffixButtonClassName: string;
   };
 };
 
@@ -95,22 +93,18 @@ export const Fields = ({
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-col">
-          <FieldInput
-            {...identityField}
-            suffixButtonClassName={theme.suffixButtonClassName}
-          />
+          <Form.FieldInput {...identityField} />
         </div>
 
         {showPasswordField && (
           <div className="flex flex-col">
-            <FieldInput
+            <Form.FieldInput
               name="password"
               type={Input.Password}
               placeholder={placeholders.password}
               autoComplete="current-password"
               prefixElement={<LockPassword className="-mt-1 size-6" />}
               canSubmit={canSubmitPassword}
-              suffixButtonClassName={theme.suffixButtonClassName}
             />
           </div>
         )}

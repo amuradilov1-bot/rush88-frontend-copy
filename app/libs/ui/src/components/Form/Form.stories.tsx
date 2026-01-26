@@ -121,6 +121,17 @@ const FormComponent = ({
           description={passwordDescription}
         />
 
+        <span className="font-bold text-white">FieldInput</span>
+
+        <Form.FieldInput
+          name="password"
+          type={Input.Password}
+          placeholder="Enter your password"
+          autoComplete="current-password"
+          prefixElement={<button>Prefix</button>}
+          canSubmit
+        />
+
         <Form.Divider label="or" />
 
         <Form.Select

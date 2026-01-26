@@ -1,23 +1,19 @@
-// const { createGlobPatternsForDependencies } = require('@nx/next/tailwind');
+/* eslint-disable @typescript-eslint/no-var-requires */
+const { join } = require('path');
 
-// The above utility import will not work if you are using Next.js' --turbo.
-// Instead you will have to manually add the dependent paths to be included.
-// For example
-// ../libs/buttons/**/*.{ts,tsx,js,jsx,html}',                 <--- Adding a shared lib
-// !../libs/buttons/**/*.{stories,spec}.{ts,tsx,js,jsx,html}', <--- Skip adding spec/stories files from shared lib
+const uiPreset = require('../../../libs/ui/tailwind.preset.js');
 
-// If you are **not** using `--turbo` you can uncomment both lines 1 & 19.
-// A discussion of the issue can be found: https://github.com/nrwl/nx/issues/26510
+/*
+ * Note: createGlobPatternsForDependencies from @nx/next/tailwind doesn't work with --turbo.
+ * Instead, we manually include the shared lib paths below.
+ * See: https://github.com/nrwl/nx/issues/26510
+ */
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  presets: [uiPreset],
   content: [
-    './{src,pages,components,app}/**/*.{ts,tsx,js,jsx,html}',
-    '!./{src,pages,components,app}/**/*.{stories,spec}.{ts,tsx,js,jsx,html}',
-    //     ...createGlobPatternsForDependencies(__dirname)
+    join(__dirname, '{src,pages,components,app}/**/*.{ts,tsx,js,jsx,html}'),
+    join(__dirname, '../../../libs/ui/src/**/*.{ts,tsx,js,jsx,html}'),
   ],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
 };

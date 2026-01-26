@@ -69,3 +69,34 @@ export const ConfirmVariant: Story = {
     </Modal>
   ),
 };
+
+export const ShowOnlyChildren: Story = {
+  render: args => (
+    <Modal
+      showOnlyChildren={true}
+      isVisible={true}
+      onClose={() => {
+        return;
+      }}
+      variant="default"
+    >
+      {args.children}
+    </Modal>
+  ),
+};
+
+export const CloseOnOverlayClickDisabled: Story = {
+  render: args => (
+    <Modal
+      closeOnOverlayClick={false}
+      isVisible={true}
+      onClose={() => {
+        alert('Modal closed');
+        return;
+      }}
+      variant="default"
+    >
+      {args.children}
+    </Modal>
+  ),
+};

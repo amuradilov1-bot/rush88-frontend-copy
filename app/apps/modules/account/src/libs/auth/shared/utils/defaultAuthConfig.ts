@@ -41,13 +41,12 @@ export const defaultAuthFormConfig: AuthFormConfig = {
     privacyUrl: '#',
   },
   theme: {
-    containerClassName:
-      'bg-gradient-form-100 flex w-full max-w-[505px] flex-col gap-7.5 rounded-xl px-4 py-3 sm:px-8 sm:py-6',
+    containerClassName: 'flex w-full flex-col gap-7.5 sm:w-[505px]',
     headerTitleClassName:
       'text-brand-text-100 text-sm font-semibold sm:text-xl',
     closeButtonClassName: 'bg-black-700 h-6 w-6 rounded-sm sm:h-10 sm:w-10',
     socialButtonClassName:
-      'border-brand-border-100 flex h-11 w-11 items-center justify-center rounded-sm border shadow-[0_0_0_1px_rgba(0,255,255,0.12)] sm:h-17.5 sm:w-17.5',
+      'border-brand-border-100 p-0 bg-transparent hover:bg-transparent flex h-11 w-11 items-center justify-center rounded-sm border shadow-[0_0_0_1px_rgba(0,255,255,0.12)] sm:h-17.5 sm:w-17.5',
     walletContainerClassName: 'bg-black-700 flex flex-col gap-1 rounded-sm p-2',
     walletButtonClassName:
       'flex w-full items-center gap-2 rounded-md text-left',
@@ -66,13 +65,9 @@ export const defaultAuthFormConfig: AuthFormConfig = {
     fieldLabelClassName: 'text-[15px] font-semibold text-white',
     fieldSeparatorClassName:
       'bg-gradient-form-divider-100 mt-2 mb-4 block h-0.5 w-full rounded-full opacity-50',
-    errorBannerClassName:
-      'bg-danger-500 text-neutral-0 w-full rounded-b-sm px-2 py-1 text-center text-xs font-semibold sm:text-base',
-    suffixButtonClassName:
-      'h-full w-[50px] rounded-l-none bg-[#233D68] px-0 py-0',
     toggleClassName: 'bg-black-700 mt-4 h-7.5 w-full rounded-md sm:h-10',
     toggleOptionClassName:
       'text-brand-text-100 text-xs sm:text-[15px] w-full cursor-pointer h-full flex items-center justify-center border-none outline-none',
-    toggleActiveOptionClassName: 'text-white bg-dfb',
+    toggleActiveOptionClassName: 'text-white bg-dfb hover:bg-dfb-hover',
   },
 };
