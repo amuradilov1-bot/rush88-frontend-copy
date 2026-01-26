@@ -1,1 +1,8 @@
-export { default as LanguageSwitcher } from './LanguageSwitcher';
+export { LanguageSwitcher } from './LanguageSwitcher';
+export {
+  LANGUAGES,
+  getLanguageByCode,
+  getLanguageCodes,
+  getLanguageFlag,
+  type Language,
+} from './languageData';

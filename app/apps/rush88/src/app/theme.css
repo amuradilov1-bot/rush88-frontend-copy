@@ -98,6 +98,10 @@
 
   --color-dark-500: rgb(11, 10, 22, 0.88);
 
+  --color-dark-green-300: rgb(18, 103, 48);
+
+  --color-bluebarry-300: rgb(49, 74, 106);
+
   --background-image-gradient-primary-100: linear-gradient(
     180deg,
     var(--color-primary-300) 0%,

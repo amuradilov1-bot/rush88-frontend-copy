@@ -1,81 +1,195 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { usePathname } from 'next/navigation';
+import { useState, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChangeEvent } from 'react';
+import { cn } from '../../utils';
+import { useOnClickOutside, useOnEscapeKey } from '../../hooks';
+import {
+  languageSwitcherVariants,
+  dropdownButtonVariants,
+  languageListVariants,
+  languageItemVariants,
+  LanguageSwitcherVariantsProps,
+} from './LanguageSwitcher.styles';
+import { ChevronDown } from '../../icons';
+import {
+  LANGUAGES,
+  Language,
+  getLanguageByCode,
+  getLanguageFlag,
+} from './languageData';
 
-// Import i18nConfig from your app's language config
-export type LanguageSwitcherProps = {
-  i18nConfig: {
-    locales: readonly string[];
-    defaultLocale: string;
-    prefixDefault: boolean;
-  };
+export type LanguageSwitcherProps = LanguageSwitcherVariantsProps & {
+  value: string;
+  onChange?: (languageCode: string) => void;
+  className?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  onNavigate?: (languageCode: string) => void;
+  cookieName?: string;
 };
 
-export default function LanguageSwitcher({
-  i18nConfig,
-}: LanguageSwitcherProps) {
-  const { i18n, ready } = useTranslation();
-  const router = useRouter();
-  const currentPathname = usePathname();
+/**
+ * Side-effect boundary for cookie writing
+ * (Nx + functional ESLint compliant)
+ */
+const setCookie = (name: string, value: string) => {
+  if (typeof document === 'undefined') return;
 
-  // Get current locale from URL if i18n is not ready
-  const getCurrentLocale = () => {
-    if (ready && i18n.language) {
-      return i18n.language;
+  document.cookie = `${name}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+};
+
+export const LanguageSwitcher = ({
+  value,
+  onChange,
+  size = 'lg',
+  className,
+  placeholder = 'Select language',
+  disabled = false,
+  cookieName,
+  onNavigate,
+}: LanguageSwitcherProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const selectedLanguage = getLanguageByCode(value);
+
+  const { t, ready } = useTranslation('common', { useSuspense: false });
+
+  const getDisplayText = () => {
+    if (!ready || !t) return placeholder;
+
+    try {
+      const translated = t('selectLanguage');
+      return translated && translated !== 'selectLanguage'
+        ? translated
+        : placeholder;
+    } catch {
+      return placeholder;
     }
-    // Fallback: extract from pathname
-    const segments = currentPathname?.split('/') || [];
-    return segments[1] || i18nConfig.defaultLocale;
   };
 
-  const currentLocale = getCurrentLocale();
+  const displayText = getDisplayText();
 
-  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const newLocale = e.target.value;
+  const handleClickOutside = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
-    if (newLocale === currentLocale) return;
+  useOnClickOutside(dropdownRef, handleClickOutside, isOpen);
 
-    // set cookie for next-i18n-router
-    const days = 30;
-    const date = new Date();
-    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-    document.cookie = `NEXT_LOCALE=${newLocale};expires=${date.toUTCString()};path=/`;
+  const handleEscapeKey = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
-    // redirect to the new locale path
-    if (!currentPathname) return;
+  useOnEscapeKey(handleEscapeKey, isOpen);
 
-    if (
-      currentLocale === i18nConfig.defaultLocale &&
-      !i18nConfig.prefixDefault
-    ) {
-      router.push('/' + newLocale + currentPathname);
-    } else {
-      router.push(
-        currentPathname.replace(`/${currentLocale}`, `/${newLocale}`),
-      );
+  const handleLanguageSelect = useCallback(
+    (language: Language) => {
+      if (cookieName) {
+        setCookie(cookieName, language.code);
+      }
+
+      onChange?.(language.code);
+      onNavigate?.(language.code);
+      setIsOpen(false);
+    },
+    [cookieName, onChange, onNavigate],
+  );
+
+  const toggleDropdown = () => {
+    if (!disabled) {
+      setIsOpen(prev => !prev);
     }
-
-    router.refresh();
   };
-
-  if (!currentPathname) {
-    return null;
-  }
 
   return (
-    <select
-      onChange={handleChange}
-      value={currentLocale}
-      className="rounded-md border px-3 py-2"
+    <div
+      ref={dropdownRef}
+      className={cn(
+        languageSwitcherVariants({ size, open: isOpen }),
+        className,
+      )}
     >
-      {i18nConfig.locales.map(locale => (
-        <option key={locale} value={locale}>
-          {locale.toUpperCase()}
-        </option>
-      ))}
-    </select>
+      <button
+        type="button"
+        className={cn(
+          dropdownButtonVariants({ size }),
+          disabled && 'cursor-not-allowed opacity-50',
+        )}
+        onClick={toggleDropdown}
+        disabled={disabled}
+        aria-expanded={isOpen}
+        aria-controls="language-listbox"
+        aria-haspopup="listbox"
+        role="combobox"
+      >
+        <div className="flex items-center gap-3">
+          {selectedLanguage ? (
+            <>
+              <div
+                className="flex items-center justify-center rounded-md text-xl"
+                role="img"
+                aria-label={`${selectedLanguage.label} flag`}
+              >
+                {getLanguageFlag(selectedLanguage)}
+              </div>
+              <span className="text-body-sm font-bold">
+                {selectedLanguage.label}
+              </span>
+            </>
+          ) : (
+            <span className="text-gray-400">{displayText}</span>
+          )}
+        </div>
+
+        <ChevronDown
+          className={cn(
+            'h-4 w-4 transition-transform duration-300',
+            isOpen && 'rotate-180 transform',
+          )}
+        />
+      </button>
+
+      <div
+        id="language-listbox"
+        className={cn(languageListVariants({ open: isOpen }))}
+        role="listbox"
+      >
+        {LANGUAGES.map(language => {
+          const isSelected = language.code === selectedLanguage?.code;
+
+          if (isSelected) return null;
+
+          return (
+            <div
+              key={language.code}
+              className={cn(languageItemVariants({ size }))}
+              onClick={() => handleLanguageSelect(language)}
+              role="option"
+              aria-selected={false}
+              tabIndex={0}
+              onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleLanguageSelect(language);
+                }
+              }}
+            >
+              <div className="flex w-full items-center gap-3">
+                <span
+                  className="flex items-center justify-center text-xl"
+                  role="img"
+                  aria-label={`${language.label} flag`}
+                >
+                  {getLanguageFlag(language)}
+                </span>
+                <span className="text-body-sm font-bold">{language.label}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
-}
+};
+
+export default LanguageSwitcher;
