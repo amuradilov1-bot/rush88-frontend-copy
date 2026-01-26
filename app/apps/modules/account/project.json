@@ -3,8 +3,8 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/modules/account/src",
   "projectType": "application",
-  "tags": ["type:app"],
   "postcssConfig": "apps/modules/account/postcss.config.js",
+  "tags": ["type:app"],
   "targets": {
     "typecheck": {
       "executor": "nx:run-commands",
