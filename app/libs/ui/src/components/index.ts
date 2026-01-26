@@ -23,3 +23,4 @@ export * from './PhoneNumberInput';
 export * from './Chat';
 export * from './Accordion';
 export * from './StaticPages';
+export * from './ErrorPage';

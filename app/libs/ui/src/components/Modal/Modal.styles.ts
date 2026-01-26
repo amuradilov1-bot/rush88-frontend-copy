@@ -25,7 +25,7 @@ export const modalTitle = cva(
 );
 
 export const modalCloseButton = cva(
-  'p-1 bg-tertiary-700 ml-auto absolute sm:top-6 sm:right-6 -top-8 right-0',
+  'p-1 bg-tertiary-700 ml-auto absolute sm:top-6 sm:right-6 -top-8 right-0 text-brand-text-100',
   {
     variants: {
       variant: {
