@@ -1,4 +1,4 @@
-import { Button } from '@rush88/ui';
+import { Button, FAQ, StaticPage } from '@rush88/ui';
 import { getTranslation } from '@/libs/i18n/getTranslation';
 
 export default async function Index() {
@@ -12,6 +12,9 @@ export default async function Index() {
       <Button variant="secondary" size="md" fit>
         {t('welcome.subtitle')}
       </Button>
+      <StaticPage title="Frequently Asked Questions">
+        <FAQ />
+      </StaticPage>
     </div>
   );
 }
