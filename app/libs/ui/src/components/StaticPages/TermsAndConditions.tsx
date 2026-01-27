@@ -9,7 +9,7 @@ export const TermsAndConditions = () => {
         direction="vertical"
         className="flex w-full items-start justify-between gap-1"
       >
-        <TabsList className="bg-gradient-tertiary-100 mr-5 max-w-80 rounded-lg py-2 sm:mr-20">
+        <TabsList className="bg-gradient-tertiary-100 mr-8 max-w-80 rounded-lg py-2">
           <TabsTrigger value="t1" className="items-start text-left">
             <span>Terms of Service</span>
           </TabsTrigger>
