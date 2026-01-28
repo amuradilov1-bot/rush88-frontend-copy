@@ -1,0 +1,67 @@
+'use client';
+
+import { Controller, useFormContext } from 'react-hook-form';
+import { Field } from './Field';
+import { PhoneNumberInput as Base } from '../../PhoneNumberInput';
+import { InputGroup } from '../../InputGroup';
+import { InlineSubmitButton } from './InlineSubmitButton';
+
+type PhoneNumberInputProps = {
+  name: string;
+  countryCodeName: string;
+  placeholder?: string;
+  suffixAriaLabel?: string;
+  submitButtonProps?: React.ComponentProps<
+    typeof InlineSubmitButton
+  >['buttonProps'];
+};
+
+export const PhoneNumberInput = ({
+  name,
+  countryCodeName,
+  placeholder,
+  suffixAriaLabel,
+  submitButtonProps,
+}: PhoneNumberInputProps) => {
+  const { control, watch, formState } = useFormContext();
+
+  const canSubmit = Boolean(
+    watch(name) && watch(countryCodeName) && !formState.errors[name]?.message,
+  );
+
+  return (
+    <Field name={name} className="mb-0">
+      {() => (
+        <InputGroup.Root>
+          <Controller
+            name={name}
+            control={control}
+            render={({ field: phoneField }) => (
+              <Controller
+                name={countryCodeName}
+                control={control}
+                render={({ field: countryField }) => (
+                  <Base
+                    value={phoneField.value}
+                    countryCode={countryField.value || null}
+                    placeholder={placeholder}
+                    onInputChange={phoneField.onChange}
+                    onCountryCodeChange={code =>
+                      countryField.onChange(code ?? '')
+                    }
+                  />
+                )}
+              />
+            )}
+          />
+          {canSubmit && (
+            <InlineSubmitButton
+              ariaLabel={suffixAriaLabel}
+              buttonProps={submitButtonProps}
+            />
+          )}
+        </InputGroup.Root>
+      )}
+    </Field>
+  );
+};

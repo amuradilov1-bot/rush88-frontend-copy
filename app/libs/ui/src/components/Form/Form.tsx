@@ -9,6 +9,7 @@ import {
   Combobox,
   Checkbox,
   Divider,
+  PhoneNumberInput,
 } from './components';
 import { Field } from './components/Field';
 import { useForm } from './hooks';
@@ -24,4 +25,5 @@ export const Form = {
   Checkbox,
   Divider,
   Field,
+  PhoneNumberInput,
 };

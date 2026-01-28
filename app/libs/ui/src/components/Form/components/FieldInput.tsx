@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { ArrowRight } from '../../../icons';
 import { cn } from '../../../utils';
 import { Button } from '../../Button';
 import { Input as BaseInput } from '../../Input';
 import { InputGroup } from '../../InputGroup';
 import { Field } from './Field';
+import { InlineSubmitButton } from './InlineSubmitButton';
 
 type InputGroupInputProps = ComponentProps<typeof InputGroup.Input>;
 
@@ -14,7 +14,6 @@ export type FieldInputProps = {
   placeholder: string;
   autoComplete: string;
   prefixElement: ReactNode;
-  canSubmit: boolean;
   suffixAriaLabel?: string;
   type?: typeof BaseInput.Password;
   className?: string;
@@ -27,15 +26,16 @@ export const FieldInput = ({
   placeholder,
   autoComplete,
   prefixElement,
-  canSubmit,
   suffixAriaLabel,
   type,
   className,
   inputProps,
   buttonProps,
 }: FieldInputProps) => {
-  const { register } = useFormContext();
+  const { register, watch, formState } = useFormContext();
   const inputType = type === BaseInput.Password ? 'password' : undefined;
+
+  const canSubmit = Boolean(watch(name) && !formState.errors[name]?.message);
 
   return (
     <Field className={cn('mb-0', className)} name={name}>
@@ -52,18 +52,10 @@ export const FieldInput = ({
             {...inputProps}
           />
           {canSubmit && (
-            <InputGroup.Addon align="inline-end">
-              <Button
-                type="submit"
-                aria-label={suffixAriaLabel}
-                className={cn(
-                  'bg-brand-background-100 hover:bg-brand-background-100-hover h-full w-[50px] rounded-l-none px-0 py-0',
-                )}
-                {...buttonProps}
-              >
-                <ArrowRight className="size-10" />
-              </Button>
-            </InputGroup.Addon>
+            <InlineSubmitButton
+              ariaLabel={suffixAriaLabel}
+              buttonProps={buttonProps}
+            />
           )}
         </InputGroup.Root>
       )}

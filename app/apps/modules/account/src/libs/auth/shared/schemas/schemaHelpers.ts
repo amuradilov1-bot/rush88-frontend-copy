@@ -5,13 +5,16 @@ import {
   getRequiredPhoneValidator,
   getRequiredPasswordValidator,
 } from '../../../common/shared/utils';
+import { DEFAULT_VALIDATION_MESSAGES } from './validationMessages';
 
 export const getPasswordSchema = (
   messages?: Partial<AuthFormValidationMessages>,
 ) =>
   getRequiredPasswordValidator({
-    required: messages?.passwordRequired ?? 'Password is required',
-    minLength: messages?.passwordMin ?? 'Use at least 8 characters',
+    required:
+      messages?.passwordRequired ??
+      DEFAULT_VALIDATION_MESSAGES.passwordRequired,
+    minLength: messages?.passwordMin ?? DEFAULT_VALIDATION_MESSAGES.passwordMin,
   });
 
 export const getOptionalPasswordSchema = (
@@ -22,31 +25,49 @@ export const getEmailSchema = (
   messages?: Partial<AuthFormValidationMessages>,
 ) =>
   getRequiredEmailValidator({
-    required: messages?.emailRequired ?? 'Email address is required',
-    invalid: messages?.emailInvalid ?? 'Enter a valid email address',
+    required:
+      messages?.emailRequired ?? DEFAULT_VALIDATION_MESSAGES.emailRequired,
+    invalid: messages?.emailInvalid ?? DEFAULT_VALIDATION_MESSAGES.emailInvalid,
   });
 
-export const getPhoneSchema = () => getRequiredPhoneValidator();
+export const getPhoneSchema = (
+  messages?: Partial<AuthFormValidationMessages>,
+) =>
+  getRequiredPhoneValidator({
+    required:
+      messages?.phoneRequired ?? DEFAULT_VALIDATION_MESSAGES.phoneRequired,
+    invalid: messages?.phoneInvalid ?? DEFAULT_VALIDATION_MESSAGES.phoneInvalid,
+  });
 
 export const getAuthObjectSchemaByLoginMethod = ({
   loginMethod,
   emailSchema,
   phoneSchema,
   passwordSchema,
+  messages,
 }: {
   loginMethod: AuthLoginMethod;
   emailSchema: z.ZodTypeAny;
   phoneSchema: z.ZodTypeAny;
   passwordSchema: z.ZodTypeAny;
+  messages?: Partial<AuthFormValidationMessages>;
 }) =>
   loginMethod === AuthLoginMethod.email
     ? z.object({
         email: emailSchema,
         phone: z.string().optional(),
+        countryCode: z.string().optional(),
         password: passwordSchema,
       })
     : z.object({
         phone: phoneSchema,
         email: z.string().optional(),
+        countryCode: z
+          .string()
+          .min(
+            2,
+            messages?.countryCodeRequired ??
+              DEFAULT_VALIDATION_MESSAGES.countryCodeRequired,
+          ),
         password: passwordSchema,
       });

@@ -16,13 +16,14 @@ export const signUpSchema = ({
 }) => {
   const passwordSchema = getPasswordSchema(messages);
   const emailSchema = getEmailSchema(messages);
-  const phoneSchema = getPhoneSchema();
+  const phoneSchema = getPhoneSchema(messages);
 
   return getAuthObjectSchemaByLoginMethod({
     loginMethod,
     emailSchema,
     phoneSchema,
     passwordSchema,
+    messages,
   });
 };
 

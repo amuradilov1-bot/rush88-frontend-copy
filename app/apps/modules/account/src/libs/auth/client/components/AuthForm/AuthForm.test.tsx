@@ -1,0 +1,349 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import '@testing-library/jest-dom';
+import { AuthForm, AuthFormProps } from './AuthForm';
+import { AuthMode } from '../../../shared/types';
+
+jest.mock('@rush88/utils', () => ({
+  getDefaultCountryCode: jest.fn(() => 'US'),
+}));
+
+jest.mock('libphonenumber-js', () => ({
+  isValidPhoneNumber: jest.fn((value: string) => value === '+1234567890'),
+}));
+
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => key,
+  }),
+}));
+
+const defaultProps: AuthFormProps = {
+  onSubmit: jest.fn(),
+  onClose: jest.fn(),
+};
+
+describe('AuthForm', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe('Render with default props', () => {
+    it('uses default mode (signUp)', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            texts: {
+              signinPasswordLabel: 'Password',
+              signinOtpLabel: 'OTP',
+              toggleEmailLabel: 'Email',
+              togglePhoneLabel: 'Phone',
+            },
+          }}
+        />,
+      );
+
+      // In signUp mode, password/OTP toggle should NOT be present
+      expect(screen.queryByText('Password')).not.toBeInTheDocument();
+      expect(screen.queryByText('OTP')).not.toBeInTheDocument();
+
+      // But email/phone toggle should be present
+      expect(screen.getByText('Email')).toBeInTheDocument();
+      expect(screen.getByText('Phone')).toBeInTheDocument();
+    });
+
+    it('renders header with close button', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{ texts: { closeButtonAriaLabel: 'Close dialog' } }}
+        />,
+      );
+
+      const closeButton = screen.getByRole('button', { name: 'Close dialog' });
+      expect(closeButton).toBeInTheDocument();
+    });
+
+    it('renders social login grid section', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            socialLogins: [
+              {
+                label: 'Google',
+                badge: <span data-testid="google-badge">G</span>,
+              },
+            ],
+          }}
+        />,
+      );
+
+      expect(screen.getByTestId('google-badge')).toBeInTheDocument();
+    });
+
+    it('renders wallet options section', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            walletOptions: [
+              {
+                label: 'MetaMask',
+                badge: <span data-testid="metamask-badge">M</span>,
+              },
+            ],
+          }}
+        />,
+      );
+
+      expect(screen.getByTestId('metamask-badge')).toBeInTheDocument();
+    });
+
+    it('renders legal notice section', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            texts: {
+              termsLabel: 'Terms',
+              privacyLabel: 'Privacy',
+            },
+            links: {
+              termsUrl: '/terms',
+              privacyUrl: '/privacy',
+            },
+          }}
+        />,
+      );
+
+      expect(screen.getByRole('link', { name: 'Terms' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Privacy' })).toBeInTheDocument();
+    });
+  });
+
+  describe('SignUp/SignIn modes', () => {
+    it('signIn mode shows password/OTP toggle', () => {
+      render(
+        <AuthForm
+          {...defaultProps}
+          mode={AuthMode.signIn}
+          brandConfig={{
+            texts: {
+              signinPasswordLabel: 'Password',
+              signinOtpLabel: 'OTP',
+              toggleEmailLabel: 'Email',
+              togglePhoneLabel: 'Phone',
+            },
+          }}
+        />,
+      );
+
+      // Password/OTP toggle should be present
+      expect(screen.getByText('Password')).toBeInTheDocument();
+      expect(screen.getByText('OTP')).toBeInTheDocument();
+
+      // Email/Phone toggle should also be present
+      expect(screen.getByText('Email')).toBeInTheDocument();
+      expect(screen.getByText('Phone')).toBeInTheDocument();
+    });
+
+    describe('Toggle interactions', () => {
+      it('renders email/phone toggle that can be interacted with', async () => {
+        const user = userEvent.setup();
+
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              texts: {
+                toggleEmailLabel: 'Email',
+                togglePhoneLabel: 'Phone',
+              },
+            }}
+          />,
+        );
+
+        const phoneToggle = screen.getByText('Phone');
+        expect(phoneToggle).toBeInTheDocument();
+
+        // Click phone toggle
+        await user.click(phoneToggle);
+
+        // Phone toggle is still visible after click
+        expect(screen.getByText('Phone')).toBeInTheDocument();
+      });
+
+      it('renders password/OTP toggle in signIn mode that can be interacted with', async () => {
+        const user = userEvent.setup();
+
+        render(
+          <AuthForm
+            {...defaultProps}
+            mode={AuthMode.signIn}
+            brandConfig={{
+              texts: {
+                signinPasswordLabel: 'Password',
+                signinOtpLabel: 'OTP',
+                toggleEmailLabel: 'Email',
+                togglePhoneLabel: 'Phone',
+              },
+            }}
+          />,
+        );
+
+        const otpToggle = screen.getByText('OTP');
+        expect(otpToggle).toBeInTheDocument();
+
+        // Click OTP toggle
+        await user.click(otpToggle);
+
+        // OTP toggle is still visible after click
+        expect(screen.getByText('OTP')).toBeInTheDocument();
+      });
+    });
+
+    describe('onSubmit/onClose callbacks', () => {
+      it('calls onClose when header close button clicked', async () => {
+        const user = userEvent.setup();
+        const onClose = jest.fn();
+
+        render(
+          <AuthForm
+            {...defaultProps}
+            onClose={onClose}
+            brandConfig={{ texts: { closeButtonAriaLabel: 'Close dialog' } }}
+          />,
+        );
+
+        const closeButton = screen.getByRole('button', {
+          name: 'Close dialog',
+        });
+        await user.click(closeButton);
+
+        expect(onClose).toHaveBeenCalledTimes(1);
+      });
+
+      it('does not throw when onClose is undefined', async () => {
+        const user = userEvent.setup();
+
+        render(
+          <AuthForm
+            mode={AuthMode.signUp}
+            brandConfig={{ texts: { closeButtonAriaLabel: 'Close dialog' } }}
+          />,
+        );
+
+        const closeButton = screen.getByRole('button', {
+          name: 'Close dialog',
+        });
+
+        await expect(user.click(closeButton)).resolves.not.toThrow();
+      });
+    });
+
+    describe('Config merge', () => {
+      it('uses custom title when brandConfig.title provided', () => {
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              title: 'Custom Sign Up',
+            }}
+          />,
+        );
+
+        expect(screen.getByText('Custom Sign Up')).toBeInTheDocument();
+      });
+
+      it('uses custom texts when brandConfig.texts provided', () => {
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              texts: {
+                termsLabel: 'Custom Terms',
+                privacyLabel: 'Custom Privacy',
+                toggleEmailLabel: 'Custom Email',
+                togglePhoneLabel: 'Custom Phone',
+              },
+              links: {
+                termsUrl: '/custom-terms',
+                privacyUrl: '/custom-privacy',
+              },
+            }}
+          />,
+        );
+
+        expect(
+          screen.getByRole('link', { name: 'Custom Terms' }),
+        ).toBeInTheDocument();
+        expect(
+          screen.getByRole('link', { name: 'Custom Privacy' }),
+        ).toBeInTheDocument();
+        expect(screen.getByText('Custom Email')).toBeInTheDocument();
+        expect(screen.getByText('Custom Phone')).toBeInTheDocument();
+      });
+
+      it('uses custom socialLogins array when provided', () => {
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              socialLogins: [
+                {
+                  label: 'Facebook',
+                  badge: <span data-testid="facebook-badge">F</span>,
+                },
+                {
+                  label: 'Twitter',
+                  badge: <span data-testid="twitter-badge">T</span>,
+                },
+              ],
+            }}
+          />,
+        );
+
+        expect(screen.getByTestId('facebook-badge')).toBeInTheDocument();
+        expect(screen.getByTestId('twitter-badge')).toBeInTheDocument();
+      });
+
+      it('uses custom walletOptions array when provided', () => {
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              walletOptions: [
+                {
+                  label: 'Coinbase',
+                  badge: <span data-testid="coinbase-badge">C</span>,
+                },
+                {
+                  label: 'WalletConnect',
+                  badge: <span data-testid="walletconnect-badge">W</span>,
+                },
+              ],
+            }}
+          />,
+        );
+
+        expect(screen.getByTestId('coinbase-badge')).toBeInTheDocument();
+        expect(screen.getByTestId('walletconnect-badge')).toBeInTheDocument();
+      });
+
+      it('uses custom brandLogo when provided', () => {
+        render(
+          <AuthForm
+            {...defaultProps}
+            brandConfig={{
+              brandLogo: <img data-testid="custom-logo" alt="Logo" />,
+            }}
+          />,
+        );
+
+        expect(screen.getByTestId('custom-logo')).toBeInTheDocument();
+      });
+    });
+  });
+});
