@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas';
 
 type EmailValidationMessages = {
   required: string;
@@ -7,8 +8,8 @@ type EmailValidationMessages = {
 
 export function getRequiredEmailValidator(
   messages: EmailValidationMessages = {
-    required: 'Email address is required',
-    invalid: 'Enter a valid email address',
+    required: DEFAULT_VALIDATION_MESSAGES.emailRequired,
+    invalid: DEFAULT_VALIDATION_MESSAGES.emailInvalid,
   },
 ) {
   return z

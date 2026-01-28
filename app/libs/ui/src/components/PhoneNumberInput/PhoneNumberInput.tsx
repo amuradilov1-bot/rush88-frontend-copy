@@ -124,21 +124,21 @@ export const PhoneNumberInput = ({
   );
 
   return (
-    <div className="relative z-10 flex w-fit items-stretch gap-3">
+    <div className="relative z-10 flex h-12.5 w-full items-stretch gap-3">
       <Popover.Root open={isPopoverVisible} onOpenChange={setIsPopoverVisible}>
         <Popover.Trigger asChild>
           <Button
             variant="tertiary"
-            className="hover:bg-tertiary-700 bg-tertiary-700 flex w-26 max-w-26 items-center justify-between rounded-sm px-4 py-2.5 text-sm font-medium text-white"
+            className="hover:bg-tertiary-700 bg-tertiary-700 flex max-w-26 items-center justify-center rounded-sm px-1 py-2.5 pl-4 text-sm font-medium text-white"
           >
             {selectedCountry ? (
               <>
-                <span>+{selectedCountry.callingCode}</span>
                 <ReactCountryFlag
                   countryCode={selectedCountry.code}
                   svg
                   className="h-3.5! w-4.5! rounded-xs object-cover"
                 />
+                <span className="ml-2">+{selectedCountry.callingCode}</span>
               </>
             ) : (
               <span>{t('countryCodePicker.code')}</span>

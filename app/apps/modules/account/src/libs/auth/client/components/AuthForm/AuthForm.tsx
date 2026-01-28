@@ -1,6 +1,7 @@
 'use client';
 
 import { Form, Toggle, cn } from '@rush88/ui';
+import { getDefaultCountryCode } from '@rush88/utils';
 
 import { AuthFormHeader } from './AuthFormHeader';
 import { Fields } from './Fields';
@@ -70,22 +71,9 @@ export const AuthForm = ({
       email: '',
       phone: '',
       password: '',
+      countryCode: getDefaultCountryCode(),
     },
   });
-
-  const { formState, watch } = form;
-
-  const emailValue = watch('email') ?? '';
-  const passwordValue = watch('password') ?? '';
-
-  const emailError =
-    loginMethod === AuthLoginMethod.email
-      ? formState.errors.email?.message
-      : undefined;
-  const passwordError =
-    signingProcessMethod === AuthSigningProcessMethod.password
-      ? formState.errors.password?.message
-      : undefined;
 
   const handleSubmit = async (values: AuthSchema) => {
     await onSubmit?.(values);
@@ -118,10 +106,6 @@ export const AuthForm = ({
         <Fields
           signingProcessMethod={signingProcessMethod}
           loginMethod={loginMethod}
-          emailValue={emailValue}
-          passwordValue={passwordValue}
-          emailError={emailError}
-          passwordError={passwordError}
           labels={{
             email: texts.emailLabel ?? '',
             phone: texts.phoneLabel ?? '',

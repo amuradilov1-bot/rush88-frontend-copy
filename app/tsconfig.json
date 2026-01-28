@@ -17,6 +17,9 @@
     },
     {
       "path": "./apps/modules/account"
+    },
+    {
+      "path": "./libs/utils"
     }
   ],
   "ts-node": {
