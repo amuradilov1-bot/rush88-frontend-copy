@@ -1,9 +1,24 @@
-name: 'rush88-frontend'
+name: "rush88-frontend"
 
 services:
+  traefik:
+    image: traefik:v3
+    container_name: rush88-traefik
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8080:8080" # Traefik dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - rush88-network
+
   app:
     container_name: rush88-frontend
-    network_mode: host
     build:
       dockerfile: ./docker/app/Dockerfile
       target: dev
@@ -14,9 +29,70 @@ services:
       - npmcache:/home/app/.npm
     env_file:
       - .env
+    expose:
+      - "3000"
+      - "3001"
+    labels:
+      - "traefik.enable=true"
+
+      # Login app routes (assets with strip)
+      - "traefik.http.routers.login-assets.rule=PathPrefix(`/login/_next`) || PathPrefix(`/login/api`) || PathPrefix(`/login-static`)"
+      - "traefik.http.routers.login-assets.entrypoints=web"
+      - "traefik.http.routers.login-assets.service=account"
+      - "traefik.http.routers.login-assets.priority=100"
+      - "traefik.http.routers.login-assets.middlewares=login-assets-stripprefix"
+      - "traefik.http.middlewares.login-assets-stripprefix.stripprefix.prefixes=/login"
+
+      # Login app pages (NO strip - forward as /login)
+      - "traefik.http.routers.login.rule=PathPrefix(`/login`)"
+      - "traefik.http.routers.login.entrypoints=web"
+      - "traefik.http.routers.login.service=account"
+      - "traefik.http.routers.login.priority=50"
+
+      # Register app routes (assets with strip)
+      - "traefik.http.routers.register-assets.rule=PathPrefix(`/register/_next`) || PathPrefix(`/register/api`) || PathPrefix(`/register-static`)"
+      - "traefik.http.routers.register-assets.entrypoints=web"
+      - "traefik.http.routers.register-assets.service=account"
+      - "traefik.http.routers.register-assets.priority=100"
+      - "traefik.http.routers.register-assets.middlewares=register-assets-stripprefix"
+      - "traefik.http.middlewares.register-assets-stripprefix.stripprefix.prefixes=/register"
+
+      # Register app pages (NO strip - forward as /register)
+      - "traefik.http.routers.register.rule=PathPrefix(`/register`)"
+      - "traefik.http.routers.register.entrypoints=web"
+      - "traefik.http.routers.register.service=account"
+      - "traefik.http.routers.register.priority=50"
+
+      # Account app routes (assets)
+      - "traefik.http.routers.account-assets.rule=PathPrefix(`/account/_next`) || PathPrefix(`/account/api`) || PathPrefix(`/account-static`)"
+      - "traefik.http.routers.account-assets.entrypoints=web"
+      - "traefik.http.routers.account-assets.service=account"
+      - "traefik.http.routers.account-assets.priority=100"
+      - "traefik.http.routers.account-assets.middlewares=account-assets-stripprefix"
+      - "traefik.http.middlewares.account-assets-stripprefix.stripprefix.prefixes=/account"
+
+      # Account app pages
+      - "traefik.http.routers.account.rule=PathPrefix(`/account`)"
+      - "traefik.http.routers.account.entrypoints=web"
+      - "traefik.http.routers.account.service=account"
+      - "traefik.http.routers.account.priority=50"
+      - "traefik.http.routers.account.middlewares=account-stripprefix"
+      - "traefik.http.middlewares.account-stripprefix.stripprefix.prefixes=/account"
+
+      # Account service definition
+      - "traefik.http.services.account.loadbalancer.server.port=3001"
+
+      # Main app (lowest priority)
+      - "traefik.http.routers.main.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.main.entrypoints=web"
+      - "traefik.http.routers.main.service=main"
+      - "traefik.http.routers.main.priority=1"
+      - "traefik.http.services.main.loadbalancer.server.port=3000"
+    networks:
+      - rush88-network
+    entrypoint: /bin/sh -c "tail -F /dev/null"
 
   playwright:
-    network_mode: host
     build:
       dockerfile: ./docker/playwright/Dockerfile
       target: dev
@@ -29,6 +105,12 @@ services:
     volumes:
       - ./app:/e2e
       - ~/.Xauthority:/root/.Xauthority:ro
+    networks:
+      - rush88-network
 
 volumes:
-  npmcache: { }
+  npmcache: {}
+
+networks:
+  rush88-network:
+    driver: bridge

@@ -1,9 +1,12 @@
 ## Project Setup
 
-1. Copy [.env.dist](.env.dist.dev) file to `.env` - `cp .env.dist .env`
-2. Copy [rush88/.env.dist](app/apps/rush88/.env.dist) file to `app/apps/rush88/.env` - `cp app/apps/rush88/.env.dist app/apps/rush88/.env`
-3. Run project `docker compose up -d`
-4. Go to `http://localhost:3000/`
+1. Add `rush88.com` to `/etc/hosts`
+2. Copy [.env.dist](.env.dist.dev) file to `.env` - `cp .env.dist .env`
+3. Copy [rush88/.env.dist](app/apps/rush88/.env.dist) file to `app/apps/rush88/.env` - `cp app/apps/rush88/.env.dist app/apps/rush88/.env`
+4. Run project `docker compose up -d`
+5. Run `bin/nx run-many --target=dev --all`
+   **Note**: If the command exited silently go to docs/docker-compose-not-running.md and follow the troubleshooting steps.
+6. Visit `localhost` or `rush88.com`
 
 ## Commands
 
