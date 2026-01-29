@@ -1,4 +1,4 @@
-import './theme.css';
+import '@rush88/theme/rush88/theme.css';
 
 export const metadata = {
   title: 'Welcome to ',

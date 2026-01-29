@@ -1,15 +1,18 @@
 import Image from 'next/image';
-import { AuthModal, AuthMode } from '../../libs';
+import { AuthModal, AuthMode } from '../../../../libs';
+import { getTranslation } from '../../../../libs/i18n/getTranslation';
 
-import RushLogo from '../../libs/images/rush88.avif';
-import RushLogoFallback from '../../libs/images/rush88Fallback.png';
+import RushLogo from '../../../../libs/images/rush88.avif';
+import RushLogoFallback from '../../../../libs/images/rush88Fallback.png';
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const { t } = await getTranslation(['common']);
+
   return (
     <AuthModal
       mode={AuthMode.signUp}
       brandConfig={{
-        title: 'Sign Up',
+        title: t('account.register'),
         brandLogo: (
           <picture>
             <source srcSet={RushLogo.src} type="image/avif" />

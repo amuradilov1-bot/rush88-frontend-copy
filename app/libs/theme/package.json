@@ -1,0 +1,17 @@
+{
+  "name": "@rush88/theme",
+  "version": "0.0.1",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./rush88/theme.css": "./src/styles/rush88/theme.css",
+    "./themeB/theme.css":  "./src/styles/themeB/theme.css",
+    "./styles/shared.css": "./src/styles/shared.css",
+    "./package.json": "./package.json"
+  }
+}
