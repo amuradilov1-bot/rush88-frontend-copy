@@ -26,6 +26,12 @@
     },
     {
       "path": "./libs/hooks"
+    },
+    {
+      "path": "./apps/modules/profile-e2e"
+    },
+    {
+      "path": "./apps/modules/profile"
     }
   ],
   "ts-node": {

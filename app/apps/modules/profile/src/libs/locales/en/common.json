@@ -1,0 +1,15 @@
+{
+  "profile": {
+    "tabs": {
+      "dashboard": "Dashboard",
+      "wallet": "Wallet",
+      "info": "User Info",
+      "avatar": "Avatar",
+      "settings": "Settings",
+      "kyc": "KYC",
+      "referral": "Refer-a-Friend",
+      "bonus": "Bonus Info",
+      "history": "Game history"
+    }
+  }
+}
