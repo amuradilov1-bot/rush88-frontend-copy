@@ -17,9 +17,10 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "baseUrl": ".",
     "customConditions": ["@rush88/source"],
     "paths": {
+      "@rush88/hooks": ["libs/hooks/src/index.ts"],
+      "@rush88/hooks/*": ["libs/hooks/src/*"],
       "@rush88/ui": ["libs/ui/src/index.ts"],
       "@rush88/ui/*": ["libs/ui/src/*"],
       "@rush88/utils": ["libs/utils/src/index.ts"],

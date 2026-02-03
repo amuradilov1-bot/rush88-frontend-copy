@@ -1,9 +1,5 @@
 import '@rush88/theme/themeB/theme.css';
 
-export default function LocaleLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
-}
+// TODO: Remove themeB layout and all places where we use "themeB" as it is static just for presentation
+
+export { default } from '../_base/layout';

@@ -1,1 +1,1 @@
-export { getDefaultCountryCode } from './lib/phoneNumber';
+export * from './lib/phoneNumber';

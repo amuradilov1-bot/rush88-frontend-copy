@@ -5,15 +5,26 @@ import { SocialLoginGrid } from './SocialLoginGrid';
 import { SocialLogin } from './types';
 
 const mockItems: SocialLogin[] = [
-  { label: 'Google', badge: <span data-testid="badge-google">G</span> },
-  { label: 'Facebook', badge: <span data-testid="badge-facebook">F</span> },
-  { label: 'Apple', badge: <span data-testid="badge-apple">A</span> },
+  {
+    label: 'Google',
+    badge: <span data-testid="badge-google">G</span>,
+    ariaLabel: 'Sign in with Google',
+  },
+  {
+    label: 'Facebook',
+    badge: <span data-testid="badge-facebook">F</span>,
+    ariaLabel: 'Sign in with Facebook',
+  },
+  {
+    label: 'Apple',
+    badge: <span data-testid="badge-apple">A</span>,
+    ariaLabel: 'Sign in with Apple',
+  },
 ];
 
 const defaultProps = {
   items: mockItems,
   buttonClassName: 'button-class',
-  ariaLabelTemplate: (label: string) => `Sign in with ${label}`,
 };
 
 describe('SocialLoginGrid', () => {

@@ -1,11 +1,33 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { AuthForm, AuthFormProps } from './AuthForm';
 import { AuthMode } from '../../../shared/types';
 
+// Mock DOM APIs for input-otp
+global.ResizeObserver = jest.fn().mockImplementation(() => ({
+  observe: jest.fn(),
+  unobserve: jest.fn(),
+  disconnect: jest.fn(),
+}));
+
+Object.defineProperty(document, 'elementFromPoint', {
+  value: jest.fn(() => null),
+  writable: true,
+});
+
 jest.mock('@rush88/utils', () => ({
   getDefaultCountryCode: jest.fn(() => 'US'),
+  isValidPhoneNumber: jest.fn(() => false),
+  parsePhoneNumber: jest.fn(() => null),
+}));
+
+jest.mock('@rush88/hooks', () => ({
+  useCountdown: jest.fn(() => ({
+    seconds: 59,
+    isFinished: false,
+    restart: jest.fn(),
+  })),
 }));
 
 jest.mock('libphonenumber-js', () => ({
@@ -18,6 +40,21 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
+const mockPush = jest.fn();
+let mockSearchParamsValue = '';
+
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: mockPush,
+    replace: jest.fn(),
+    prefetch: jest.fn(),
+    back: jest.fn(),
+    forward: jest.fn(),
+    refresh: jest.fn(),
+  }),
+  useSearchParams: () => new URLSearchParams(mockSearchParamsValue),
+}));
+
 const defaultProps: AuthFormProps = {
   onSubmit: jest.fn(),
   onClose: jest.fn(),
@@ -26,6 +63,7 @@ const defaultProps: AuthFormProps = {
 describe('AuthForm', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockSearchParamsValue = '';
   });
 
   describe('Render with default props', () => {
@@ -344,6 +382,78 @@ describe('AuthForm', () => {
 
         expect(screen.getByTestId('custom-logo')).toBeInTheDocument();
       });
+    });
+  });
+
+  describe('Flow states', () => {
+    it('shows VerificationCodeScreen when confirmationCodeSentTo param is set', () => {
+      mockSearchParamsValue = 'confirmationCodeSentTo=test%40example.com';
+
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            texts: {
+              verificationInstruction: 'Enter verification code',
+              verifyButton: 'Verify',
+              resendCountdown: (seconds: number) => `Resend in ${seconds}s`,
+            },
+          }}
+        />,
+      );
+
+      expect(screen.getByText('test@example.com')).toBeInTheDocument();
+      expect(screen.getByText('Enter verification code')).toBeInTheDocument();
+    });
+
+    it('shows VerificationCodeScreen with phone number when confirmationCodeSentTo is phone', () => {
+      mockSearchParamsValue = 'confirmationCodeSentTo=%2B12345678900';
+
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            texts: {
+              verificationInstruction: 'Enter verification code',
+              verifyButton: 'Verify',
+              resendCountdown: (seconds: number) => `Resend in ${seconds}s`,
+            },
+          }}
+        />,
+      );
+
+      expect(screen.getByText('Enter verification code')).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: 'Verify' }),
+      ).toBeInTheDocument();
+    });
+
+    it('VerificationCodeScreen back button clears param and returns to form', async () => {
+      const user = userEvent.setup();
+      mockSearchParamsValue = 'confirmationCodeSentTo=test%40example.com';
+
+      render(
+        <AuthForm
+          {...defaultProps}
+          brandConfig={{
+            texts: {
+              verificationInstruction: 'Enter verification code',
+              verifyButton: 'Verify',
+              backAriaLabel: 'Go back',
+              toggleEmailLabel: 'Email',
+              togglePhoneLabel: 'Phone',
+              resendCountdown: (seconds: number) => `Resend in ${seconds}s`,
+            },
+          }}
+        />,
+      );
+
+      expect(screen.getByText('Enter verification code')).toBeInTheDocument();
+
+      const backButton = screen.getByRole('button', { name: 'Go back' });
+      await user.click(backButton);
+
+      expect(mockPush).toHaveBeenCalled();
     });
   });
 });

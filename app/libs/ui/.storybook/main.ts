@@ -26,7 +26,7 @@ const config: StorybookConfig = {
           '@rush88/ui': join(__dirname, '../src'),
           'virtual:brand-rush88.css': join(
             __dirname,
-            '../../../apps/rush88/src/app/theme.css',
+            '../../../libs/ui/src/styles/globals.css',
           ),
           /*          'virtual:brand-other.css': join(
             __dirname,

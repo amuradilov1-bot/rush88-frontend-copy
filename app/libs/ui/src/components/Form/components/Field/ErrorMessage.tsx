@@ -1,15 +1,19 @@
 import { ComponentProps } from 'react';
+import { VariantProps } from 'class-variance-authority';
 import { Text } from '../../../Text';
 import { cn } from '../../../../utils';
+import { errorMessageVariants } from './ErrorMessage.styles';
 
-export type ErrorMessageProps = ComponentProps<'p'> & {
-  id: string;
-  message?: string;
-};
+export type ErrorMessageProps = ComponentProps<'p'> &
+  VariantProps<typeof errorMessageVariants> & {
+    id: string;
+    message?: string;
+  };
 
 export const ErrorMessage = ({
   id,
   message,
+  variant = 'default',
   children,
   className,
   ...props
@@ -21,10 +25,7 @@ export const ErrorMessage = ({
   return (
     <Text
       variant="bodySm"
-      className={cn(
-        'bg-danger-500 text-neutral-0 w-full rounded-b-sm p-1 text-center font-bold',
-        className,
-      )}
+      className={cn(errorMessageVariants({ variant }), className)}
       id={id}
       {...props}
     >

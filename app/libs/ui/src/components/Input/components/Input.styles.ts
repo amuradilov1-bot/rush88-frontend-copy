@@ -2,11 +2,14 @@ import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 
 const baseInputStyles = clsx(
-  'border-1 border-tertiary-700 rounded-sm bg-tertiary-700 text-white px-4 py-3 font-medium',
-  'hover:border-tertiary-300 focus-within:border-primary-600 focus-within:hover:border-primary-600',
+  'border-1 border-tertiary-700 rounded-sm bg-tertiary-700 text-white font-medium',
+  '[&:has([data-slot=input-group-control])]:pl-1',
+  '[&:not(:has([data-slot=input-group-control]))]:px-4',
+  '[&:not(:has([data-slot=input-group-control]))]:py-3',
+  'hover:border-tertiary-300 focus-within:transparent focus-within:hover:transparent',
   'focus-within:shadow-input-focus focus-within:outline-none',
   'flex flex-nowrap',
-  'relative w-full',
+  'relative w-full h-9 sm:h-10.5 ',
 );
 
 export const inputContainerVariants = cva('flex w-full');

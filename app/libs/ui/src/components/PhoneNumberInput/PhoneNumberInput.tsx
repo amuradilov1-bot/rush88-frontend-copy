@@ -112,7 +112,7 @@ export const PhoneNumberInput = ({
   };
 
   const renderLabel = (country: PhoneCountry) => (
-    <div className="flex items-center gap-2 text-sm font-medium">
+    <div className="flex items-center gap-2 text-base font-medium">
       <ReactCountryFlag
         countryCode={country.code}
         svg
@@ -124,12 +124,12 @@ export const PhoneNumberInput = ({
   );
 
   return (
-    <div className="relative z-10 flex h-12.5 w-full items-stretch gap-3">
+    <div className="relative z-10 flex h-9 w-full items-stretch gap-3 sm:h-10.5">
       <Popover.Root open={isPopoverVisible} onOpenChange={setIsPopoverVisible}>
         <Popover.Trigger asChild>
           <Button
             variant="tertiary"
-            className="hover:bg-tertiary-700 bg-tertiary-700 flex max-w-26 items-center justify-center rounded-sm px-1 py-2.5 pl-4 text-sm font-medium text-white"
+            className="hover:bg-tertiary-700 bg-tertiary-700 flex max-w-26 items-center justify-center rounded-sm px-1 py-2.5 pl-4 text-base font-medium text-white"
           >
             {selectedCountry ? (
               <>
@@ -149,7 +149,7 @@ export const PhoneNumberInput = ({
         <Popover.Content className="bg-tertiary-550 max-h-96 w-80 overflow-hidden rounded-sm p-0">
           <Command.Root>
             <Command.Input
-              className="m-0 h-auto w-full border-0 bg-transparent p-3 text-white placeholder:text-gray-400 focus:outline-none"
+              className="placeholder:text-brand-text-100 m-0 h-auto w-full border-0 bg-transparent p-3 text-white focus:outline-none"
               placeholder={t('countryCodePicker.search')}
             />
 
@@ -176,7 +176,7 @@ export const PhoneNumberInput = ({
         placeholder={placeholder || t('countryCodePicker.number')}
         value={localNumber}
         onChange={handlePhoneChange}
-        className="bg-tertiary-700 w-full rounded-sm text-sm font-medium text-white"
+        className="bg-tertiary-700 placeholder:text-brand-text-100 w-full rounded-sm font-medium text-white"
         disabled={!selectedCountry}
       />
     </div>

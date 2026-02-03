@@ -8,3 +8,4 @@ export * from './Checkbox';
 export * from './Divider';
 export * from './PhoneNumberInput';
 export * from './InlineSubmitButton';
+export * from './AuthCodeInput';

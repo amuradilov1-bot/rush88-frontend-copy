@@ -7,7 +7,6 @@ type WalletOptionsProps = {
   buttonClassName: string;
   badgeContainerClassName: string;
   labelClassName: string;
-  ariaLabelTemplate: (label: string) => string;
   onItemClick?: (option: WalletOption) => void;
 };
 
@@ -17,7 +16,6 @@ export const WalletOptions = ({
   buttonClassName,
   badgeContainerClassName,
   labelClassName,
-  ariaLabelTemplate,
   onItemClick,
 }: WalletOptionsProps) => (
   <section className={cn(containerClassName)}>
@@ -26,7 +24,7 @@ export const WalletOptions = ({
         key={option.label}
         type="button"
         className={cn(buttonClassName)}
-        aria-label={ariaLabelTemplate(option.label)}
+        aria-label={option.ariaLabel}
         onClick={() => onItemClick?.(option)}
       >
         <span className={cn(badgeContainerClassName)}>{option.badge}</span>
