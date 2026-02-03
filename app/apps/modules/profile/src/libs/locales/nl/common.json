@@ -1,0 +1,15 @@
+{
+  "profile": {
+    "tabs": {
+      "dashboard": "Dashboard",
+      "wallet": "Portemonnee",
+      "info": "Gebruikersinformatie",
+      "avatar": "Avatar",
+      "settings": "Instellingen",
+      "kyc": "KYC",
+      "referral": "Verwijs-een-vriend-door",
+      "bonus": "Bonusinformatie",
+      "history": "Spelgeschiedenis"
+    }
+  }
+}
