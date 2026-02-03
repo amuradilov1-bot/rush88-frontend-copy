@@ -49,10 +49,16 @@
   ],
   "references": [
     {
+      "path": "../../../libs/hooks"
+    },
+    {
       "path": "../../../libs/utils"
     },
     {
       "path": "../../../libs/ui"
+    },
+    {
+      "path": "../../../libs/theme"
     },
     {
       "path": "./tsconfig.spec.json"

@@ -10,6 +10,82 @@
   },
   "account": {
     "login": "Inloggen",
-    "register": "Schrijf je in"
+    "register": "Schrijf je in",
+    "brand": {
+      "logoAlt": "Rush88 Logo"
+    },
+    "form": {
+      "labels": {
+        "email": "E-Mail",
+        "phone": "Telefoonnummer",
+        "password": "Wachtwoord"
+      },
+      "placeholders": {
+        "email": "E-mailadres",
+        "phone": "Telefoonnummer",
+        "password": "Wachtwoord"
+      },
+      "toggle": {
+        "email": "E-mail",
+        "phone": "Telefoon",
+        "password": "Wachtwoord",
+        "otp": "OTP"
+      },
+      "divider": "OF",
+      "aria": {
+        "close": "Sluiten",
+        "submitEmail": "E-mail verzenden",
+        "submitPhone": "Telefoonnummer verzenden",
+        "continueWith": "Doorgaan met {{label}}"
+      }
+    },
+    "verification": {
+      "title": "Verifiëren",
+      "instruction": "Voer de verificatiecode in die is verzonden naar",
+      "button": "Verifiëren",
+      "resendCountdown": "Geen code? Opnieuw verzenden over {{seconds}} seconden",
+      "resendLink": "Opnieuw verzenden",
+      "backAria": "Ga terug"
+    },
+    "loading": {
+      "sendingCode": "Verificatiecode verzenden",
+      "signingUp": "Aanmelden",
+      "signingIn": "Inloggen"
+    },
+    "legal": {
+      "prefix": "Door verbinding te maken, ga je akkoord met de",
+      "terms": "Algemene voorwaarden",
+      "and": "&",
+      "privacy": "Privacybeleid"
+    },
+    "validation": {
+      "emailRequired": "E-mailadres is verplicht",
+      "emailInvalid": "Voer een geldig e-mailadres in",
+      "passwordRequired": "Wachtwoord is verplicht",
+      "passwordMin": "Gebruik minimaal 8 tekens",
+      "codeRequired": "Verificatiecode is verplicht",
+      "codeInvalid": "Voer een geldige 6-cijferige code in",
+      "phoneRequired": "Telefoonnummer is verplicht",
+      "phoneInvalid": "Voer een geldig telefoonnummer in",
+      "countryCodeRequired": "Land is verplicht"
+    },
+    "social": {
+      "google": "Google",
+      "discord": "Discord",
+      "telegram": "Telegram",
+      "twitch": "Twitch",
+      "steam": "Steam",
+      "apple": "Apple",
+      "snapchat": "Snapchat",
+      "instagram": "Instagram",
+      "x": "X",
+      "facebook": "Facebook"
+    },
+    "wallet": {
+      "metamask": "MetaMask",
+      "trustWallet": "Trust Wallet",
+      "coinbase": "Coinbase Wallet",
+      "allWallet": "All Wallet"
+    }
   }
 }

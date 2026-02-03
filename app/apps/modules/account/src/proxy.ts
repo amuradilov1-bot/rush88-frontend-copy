@@ -5,6 +5,7 @@ import { resolveTheme } from '@rush88/theme';
 export function proxy(request: NextRequest) {
   resolveTheme(request);
 
+  // TODO: keep this i18nROuter locales and defaultLocale in some shared config to avoid copy paste per app
   const res = i18nRouter(request, {
     locales: ['en', 'nl'],
     defaultLocale: 'en',

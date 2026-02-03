@@ -5,9 +5,21 @@ import { WalletOptions } from './WalletOptions';
 import { WalletOption } from './types';
 
 const mockOptions: WalletOption[] = [
-  { label: 'MetaMask', badge: <span data-testid="badge-metamask">MM</span> },
-  { label: 'TrustWallet', badge: <span data-testid="badge-trust">TW</span> },
-  { label: 'Coinbase', badge: <span data-testid="badge-coinbase">CB</span> },
+  {
+    label: 'MetaMask',
+    badge: <span data-testid="badge-metamask">MM</span>,
+    ariaLabel: 'Connect with MetaMask',
+  },
+  {
+    label: 'TrustWallet',
+    badge: <span data-testid="badge-trust">TW</span>,
+    ariaLabel: 'Connect with TrustWallet',
+  },
+  {
+    label: 'Coinbase',
+    badge: <span data-testid="badge-coinbase">CB</span>,
+    ariaLabel: 'Connect with Coinbase',
+  },
 ];
 
 const defaultProps = {
@@ -16,7 +28,6 @@ const defaultProps = {
   buttonClassName: 'button-class',
   badgeContainerClassName: 'badge-container-class',
   labelClassName: 'label-class',
-  ariaLabelTemplate: (label: string) => `Connect with ${label}`,
 };
 
 describe('WalletOptions', () => {

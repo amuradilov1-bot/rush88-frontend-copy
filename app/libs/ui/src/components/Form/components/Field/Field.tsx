@@ -3,7 +3,7 @@ import { cn } from '../../../../utils';
 import { Description } from './Description';
 import { useFormState } from 'react-hook-form';
 import { LabelProps, Label } from '../../../Label';
-import { ErrorMessage } from './ErrorMessage';
+import { ErrorMessage, ErrorMessageProps } from './ErrorMessage';
 
 export type FieldProps = Omit<ComponentProps<'div'>, 'children'> & {
   id?: string;
@@ -12,6 +12,7 @@ export type FieldProps = Omit<ComponentProps<'div'>, 'children'> & {
   labelProps?: LabelProps;
   labelBarProps?: ComponentProps<'div'>;
   description?: string;
+  errorVariant?: ErrorMessageProps['variant'];
   children: (fieldProps: {
     id: string;
     'aria-describedby': string;
@@ -27,6 +28,7 @@ export const Field = ({
   labelProps,
   labelBarProps,
   description,
+  errorVariant,
   children,
   ...props
 }: FieldProps) => {
@@ -69,7 +71,12 @@ export const Field = ({
 
       {children(fieldProps)}
 
-      <ErrorMessage className="mt-0" id={errorId} message={errorMessage} />
+      <ErrorMessage
+        className="mt-0"
+        id={errorId}
+        message={errorMessage}
+        variant={errorVariant}
+      />
 
       {description && (
         <div className="mt-1 flex justify-between">

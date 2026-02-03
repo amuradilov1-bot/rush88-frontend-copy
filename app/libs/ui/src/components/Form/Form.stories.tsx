@@ -129,10 +129,13 @@ const FormComponent = ({
           placeholder="Enter your password"
           autoComplete="current-password"
           prefixElement={<button>Prefix</button>}
-          canSubmit
         />
 
         <Form.Divider label="or" />
+
+        <span className="font-bold text-white">AuthCodeInput</span>
+
+        <Form.AuthCodeInput name="authCode" />
 
         <Form.Select
           name="country"

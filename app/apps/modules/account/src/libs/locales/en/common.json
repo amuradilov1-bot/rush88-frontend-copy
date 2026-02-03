@@ -10,6 +10,82 @@
   },
   "account": {
     "login": "Sign In",
-    "register": "Sign Up"
+    "register": "Sign Up",
+    "brand": {
+      "logoAlt": "Rush88 Logo"
+    },
+    "form": {
+      "labels": {
+        "email": "E-Mail",
+        "phone": "Phone number",
+        "password": "Password"
+      },
+      "placeholders": {
+        "email": "Email address",
+        "phone": "Phone number",
+        "password": "Password"
+      },
+      "toggle": {
+        "email": "Email",
+        "phone": "Phone",
+        "password": "Password",
+        "otp": "OTP"
+      },
+      "divider": "OR",
+      "aria": {
+        "close": "Close",
+        "submitEmail": "Submit email",
+        "submitPhone": "Submit phone number",
+        "continueWith": "Continue with {{label}}"
+      }
+    },
+    "verification": {
+      "title": "Verify",
+      "instruction": "Enter the verification code sent to",
+      "button": "Verify",
+      "resendCountdown": "No code? Resend in {{seconds}} seconds",
+      "resendLink": "Resend code",
+      "backAria": "Go back"
+    },
+    "loading": {
+      "sendingCode": "Sending verification code",
+      "signingUp": "Signing Up",
+      "signingIn": "Signing In"
+    },
+    "legal": {
+      "prefix": "By connecting, you agree to the",
+      "terms": "Terms & Conditions",
+      "and": "&",
+      "privacy": "Privacy Policy"
+    },
+    "validation": {
+      "emailRequired": "Email address is required",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordMin": "Use at least 8 characters",
+      "codeRequired": "Verification code is required",
+      "codeInvalid": "Enter a valid 6-digit code",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Enter a valid phone number",
+      "countryCodeRequired": "Country is required"
+    },
+    "social": {
+      "google": "Google",
+      "discord": "Discord",
+      "telegram": "Telegram",
+      "twitch": "Twitch",
+      "steam": "Steam",
+      "apple": "Apple",
+      "snapchat": "Snapchat",
+      "instagram": "Instagram",
+      "x": "X",
+      "facebook": "Facebook"
+    },
+    "wallet": {
+      "metamask": "MetaMask",
+      "trustWallet": "Trust Wallet",
+      "coinbase": "Coinbase Wallet",
+      "allWallet": "All Wallet"
+    }
   }
 }

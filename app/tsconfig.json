@@ -23,6 +23,9 @@
     },
     {
       "path": "./libs/theme"
+    },
+    {
+      "path": "./libs/hooks"
     }
   ],
   "ts-node": {

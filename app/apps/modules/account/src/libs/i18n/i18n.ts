@@ -6,6 +6,8 @@ import { defaultNS, languages } from './settings';
 
 const runsOnServerSide = typeof window === 'undefined';
 
+// TODO: unify the settings per app, no we do copy paste per account, rush88 etc. let's unify the settings in some shared package
+
 export default async function initTranslations(
   locale: string,
   namespaces = [defaultNS],

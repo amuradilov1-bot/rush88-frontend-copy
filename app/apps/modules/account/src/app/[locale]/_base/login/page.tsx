@@ -18,7 +18,7 @@ export default async function LoginPage() {
             <source srcSet={RushLogo.src} type="image/avif" />
             <Image
               src={RushLogoFallback}
-              alt="Rush88 Logo"
+              alt={t('account.brand.logoAlt')}
               className="h-10 w-35 object-contain"
             />
           </picture>

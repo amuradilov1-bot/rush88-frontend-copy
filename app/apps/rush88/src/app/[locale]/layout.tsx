@@ -1,5 +1,6 @@
 import { TranslationsProvider } from '@/libs/i18n/components/TranslationsProvider';
 
+// TODO: Change to Layout name
 export default async function LocaleLayout({
   children,
   params,

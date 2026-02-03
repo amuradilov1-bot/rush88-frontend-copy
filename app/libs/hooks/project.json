@@ -1,0 +1,12 @@
+{
+  "name": "hooks",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/hooks/src",
+  "projectType": "library",
+  "tags": ["type:hooks"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {}
+  }
+}

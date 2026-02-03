@@ -10,6 +10,7 @@ import {
   Checkbox,
   Divider,
   PhoneNumberInput,
+  AuthCodeInput,
 } from './components';
 import { Field } from './components/Field';
 import { useForm } from './hooks';
@@ -26,4 +27,5 @@ export const Form = {
   Divider,
   Field,
   PhoneNumberInput,
+  AuthCodeInput,
 };

@@ -11,11 +11,24 @@ export type ProviderBadge = ReactNode;
 export type SocialLogin = {
   label: string;
   badge: ProviderBadge;
+  ariaLabel: string;
 };
 
 export type WalletOption = {
   label: string;
   badge: ProviderBadge;
+  ariaLabel: string;
+};
+
+export type VerificationCodeTexts = {
+  verificationTitle: string;
+  verificationInstruction: string;
+  verifyButton: string;
+  resendCountdown: (seconds: number) => string;
+  resendLink: string;
+  backAriaLabel: string;
+  validationCodeRequired: string;
+  validationCodeInvalid: string;
 };
 
 export type AuthFormTexts = {
@@ -37,17 +50,32 @@ export type AuthFormTexts = {
   closeButtonAriaLabel: string;
   submitEmailAriaLabel: string;
   submitPhoneAriaLabel: string;
-  socialLoginAriaLabelTemplate: (label: string) => string;
-  walletAriaLabelTemplate: (label: string) => string;
   validationEmailRequired: string;
   validationEmailInvalid: string;
   validationPasswordRequired: string;
   validationPasswordMin: string;
-};
+  validationPhoneRequired: string;
+  validationPhoneInvalid: string;
+  validationCountryCodeRequired: string;
+  sendingVerificationCodeText: string;
+  signingUpText: string;
+  signingInText: string;
+} & VerificationCodeTexts;
 
 export type AuthFormLinks = {
   termsUrl: string;
   privacyUrl: string;
+};
+
+export type VerificationCodeTheme = {
+  verificationContainerClassName: string;
+  verificationInstructionClassName: string;
+  verificationContactClassName: string;
+  verificationButtonClassName: string;
+  verificationResendClassName: string;
+  verificationBackButtonClassName: string;
+  verificationHeaderClassName: string;
+  verificationTitleClassName: string;
 };
 
 export type AuthFormTheme = {
@@ -70,7 +98,7 @@ export type AuthFormTheme = {
   toggleClassName: string;
   toggleOptionClassName: string;
   toggleActiveOptionClassName: string;
-};
+} & VerificationCodeTheme;
 
 export type AuthFormLogos = {
   brand?: ReactNode;

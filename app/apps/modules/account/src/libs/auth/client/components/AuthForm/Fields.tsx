@@ -60,7 +60,7 @@ export const Fields = ({
               name={AuthLoginMethod.email}
               placeholder={placeholders.email}
               autoComplete="email"
-              prefixElement={<Email className="-mt-1 size-6" />}
+              prefixElement={<Email className="-mt-1 size-4 sm:size-6" />}
               suffixAriaLabel={ariaLabels.submitEmail}
             />
           ) : (
@@ -80,7 +80,9 @@ export const Fields = ({
               type={Input.Password}
               placeholder={placeholders.password}
               autoComplete="current-password"
-              prefixElement={<LockPassword className="-mt-1 size-6" />}
+              prefixElement={
+                <LockPassword className="-mt-1 size-4 sm:size-6" />
+              }
             />
           </div>
         )}

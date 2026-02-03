@@ -6,4 +6,6 @@ export const DEFAULT_VALIDATION_MESSAGES = {
   passwordRequired: 'Password is required',
   passwordMin: 'Use at least 8 characters',
   countryCodeRequired: 'Country is required',
+  codeRequired: 'Verification code is required',
+  codeInvalid: 'Enter a valid code',
 } as const;

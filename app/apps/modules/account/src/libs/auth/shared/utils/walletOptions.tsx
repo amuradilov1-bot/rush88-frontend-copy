@@ -10,53 +10,76 @@ import TrustwalletLogoFallback from '../../../images/wallets/trustwalletFallback
 import { WalletOption } from '../../client/components/AuthForm/types';
 import { Badge } from '../../client/components/AuthForm/Badge';
 
-export const walletOptions: WalletOption[] = [
-  {
-    label: 'Meta Mask',
-    badge: (
-      <Badge
-        avif={MetamaskLogo}
-        fallback={MetamaskLogoFallback}
-        alt="MetaMask"
-        width={30}
-        height={30}
-      />
-    ),
-  },
-  {
-    label: 'Trust Wallet',
-    badge: (
-      <Badge
-        avif={TrustwalletLogo}
-        fallback={TrustwalletLogoFallback}
-        alt="Trust Wallet"
-        width={20}
-        height={20}
-      />
-    ),
-  },
-  {
-    label: 'Coinbase Wallet',
-    badge: (
-      <Badge
-        avif={CoinbaseLogo}
-        fallback={CoinbaseLogoFallback}
-        alt="Coinbase Wallet"
-        width={20}
-        height={20}
-      />
-    ),
-  },
-  {
-    label: 'All Wallet',
-    badge: (
-      <Badge
-        avif={AllwalletLogo}
-        fallback={AllwalletLogoFallback}
-        alt="All Wallet"
-        width={20}
-        height={20}
-      />
-    ),
-  },
-];
+export type WalletLabels = {
+  metamask: string;
+  trustWallet: string;
+  coinbase: string;
+  allWallet: string;
+};
+
+export type WalletAriaLabels = {
+  metamask: string;
+  trustWallet: string;
+  coinbase: string;
+  allWallet: string;
+};
+
+export function createWalletOptions(
+  labels: WalletLabels,
+  ariaLabels: WalletAriaLabels,
+): WalletOption[] {
+  return [
+    {
+      label: labels.metamask,
+      ariaLabel: ariaLabels.metamask,
+      badge: (
+        <Badge
+          avif={MetamaskLogo}
+          fallback={MetamaskLogoFallback}
+          alt={labels.metamask}
+          width={30}
+          height={30}
+        />
+      ),
+    },
+    {
+      label: labels.trustWallet,
+      ariaLabel: ariaLabels.trustWallet,
+      badge: (
+        <Badge
+          avif={TrustwalletLogo}
+          fallback={TrustwalletLogoFallback}
+          alt={labels.trustWallet}
+          width={20}
+          height={20}
+        />
+      ),
+    },
+    {
+      label: labels.coinbase,
+      ariaLabel: ariaLabels.coinbase,
+      badge: (
+        <Badge
+          avif={CoinbaseLogo}
+          fallback={CoinbaseLogoFallback}
+          alt={labels.coinbase}
+          width={20}
+          height={20}
+        />
+      ),
+    },
+    {
+      label: labels.allWallet,
+      ariaLabel: ariaLabels.allWallet,
+      badge: (
+        <Badge
+          avif={AllwalletLogo}
+          fallback={AllwalletLogoFallback}
+          alt={labels.allWallet}
+          width={20}
+          height={20}
+        />
+      ),
+    },
+  ];
+}
