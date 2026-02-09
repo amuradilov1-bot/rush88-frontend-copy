@@ -1,11 +1,11 @@
-import AllwalletLogo from '../../../images/wallets/allwallet.avif';
-import AllwalletLogoFallback from '../../../images/wallets/allwalletFallback.png';
-import CoinbaseLogo from '../../../images/wallets/coinbase.avif';
-import CoinbaseLogoFallback from '../../../images/wallets/coinbaseFallback.png';
-import MetamaskLogo from '../../../images/wallets/metamask.avif';
-import MetamaskLogoFallback from '../../../images/wallets/metamaskFallback.png';
-import TrustwalletLogo from '../../../images/wallets/trustwallet.avif';
-import TrustwalletLogoFallback from '../../../images/wallets/trustwalletFallback.png';
+import AllwalletLogo from '@/libs/images/wallets/allwallet.avif';
+import AllwalletLogoFallback from '@/libs/images/wallets/allwalletFallback.png';
+import CoinbaseLogo from '@/libs/images/wallets/coinbase.avif';
+import CoinbaseLogoFallback from '@/libs/images/wallets/coinbaseFallback.png';
+import MetamaskLogo from '@/libs/images/wallets/metamask.avif';
+import MetamaskLogoFallback from '@/libs/images/wallets/metamaskFallback.png';
+import TrustwalletLogo from '@/libs/images/wallets/trustwallet.avif';
+import TrustwalletLogoFallback from '@/libs/images/wallets/trustwalletFallback.png';
 
 import { WalletOption } from '../../client/components/AuthForm/types';
 import { Badge } from '../../client/components/AuthForm/Badge';

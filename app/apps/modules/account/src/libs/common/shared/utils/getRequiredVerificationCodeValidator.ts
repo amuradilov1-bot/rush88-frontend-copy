@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas';
+import { DEFAULT_VALIDATION_MESSAGES } from '@/libs/auth/shared/schemas';
 
 type VerificationCodeMessages = {
   required: string;

@@ -6,7 +6,7 @@ import { isValidPhoneNumber, parsePhoneNumber } from '@rush88/utils';
 
 import { useCountdown } from '@rush88/hooks';
 import { AuthFormTexts, AuthFormTheme } from './types';
-import { getVerificationCodeSchema } from '../../../shared/schemas';
+import { getVerificationCodeSchema } from '@/libs/auth/shared/schemas';
 import { VerificationLayout } from './VerificationLayout';
 
 const CODE_LENGTH = 6;
@@ -64,8 +64,8 @@ export const VerificationCodeScreen = ({
   );
 
   const handleResend = async () => {
-    await onResend?.();
     restart();
+    await onResend?.();
   };
 
   const formatContact = () => {

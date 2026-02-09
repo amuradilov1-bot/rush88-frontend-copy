@@ -3,7 +3,11 @@
   "compilerOptions": {
     "outDir": "./out-tsc/jest",
     "jsx": "preserve",
-    "types": ["jest", "node"]
+    "types": ["jest", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": [
     "jest.config.ts",

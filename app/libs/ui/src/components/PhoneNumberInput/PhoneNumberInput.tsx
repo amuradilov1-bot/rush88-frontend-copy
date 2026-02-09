@@ -173,6 +173,7 @@ export const PhoneNumberInput = ({
       </Popover.Root>
 
       <Input.Text
+        dataSlot="input-group-control"
         placeholder={placeholder || t('countryCodePicker.number')}
         value={localNumber}
         onChange={handlePhoneChange}

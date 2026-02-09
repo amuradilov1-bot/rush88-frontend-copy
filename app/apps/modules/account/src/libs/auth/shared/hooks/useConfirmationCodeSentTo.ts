@@ -15,7 +15,8 @@ export const useConfirmationCodeSentTo = () => {
   }, [searchParams]);
 
   const setConfirmationCodeSentTo = useCallback(
-    (value: string) => {
+    (value: string | null | undefined) => {
+      if (!value) return;
       const params = new URLSearchParams(searchParams.toString());
       params.set(CONFIRMATION_CODE_SENT_TO_PARAM, encodeURIComponent(value));
       router.push(`?${params.toString()}`);
@@ -39,8 +40,8 @@ export const useConfirmationCodeSentTo = () => {
   );
 
   return {
-    confirmationCodeSentTo,
-    setConfirmationCodeSentTo,
-    clearConfirmationCodeSentTo,
+    sentTo: confirmationCodeSentTo,
+    setSentTo: setConfirmationCodeSentTo,
+    clearSentTo: clearConfirmationCodeSentTo,
   };
 };

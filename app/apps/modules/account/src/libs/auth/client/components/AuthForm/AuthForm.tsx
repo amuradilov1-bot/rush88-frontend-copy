@@ -1,7 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import { Form, Toggle, cn } from '@rush88/ui';
 import { getDefaultCountryCode } from '@rush88/utils';
+import { useTranslation } from 'react-i18next';
+import { AuthLoginMethod } from '@rush88/api';
 
 import { AuthFormHeader } from './AuthFormHeader';
 import { Fields } from './Fields';
@@ -14,28 +17,20 @@ import { AuthFormConfig } from './types';
 import {
   useConfirmationCodeSentTo,
   useMergeAuthFormConfig,
-} from '../../../shared/hooks';
-import { authSchema, AuthSchema } from '../../../shared/schemas/auth.schema';
-import { useState } from 'react';
+} from '@/libs/auth/shared/hooks';
+import { authSchema, AuthSchema } from '@/libs/auth/shared/schemas/auth.schema';
 import {
   AuthFormValidationMessages,
-  AuthLoginMethod,
   AuthMode,
   AuthSigningProcessMethod,
-} from '../../../shared/types';
-import { AUTH_ROUTES } from '../../../../common/shared/routes';
+} from '@/libs/auth/shared/types';
 import { SlideTransition } from '../SlideTransition';
-
-const FlowState = {
-  form: 'form',
-  sending_code: 'sending_code',
-  signing_in: 'signing_in',
-};
-
-type FlowState = (typeof FlowState)[keyof typeof FlowState];
-
-const mockSendCode = () => new Promise<void>(r => setTimeout(r, 2000));
-const mockVerifyAndAuth = () => new Promise<void>(r => setTimeout(r, 2000));
+import {
+  useAuthFlowState,
+  useAuthErrorHandler,
+  useAuthOperations,
+} from '@/libs/auth/shared/hooks';
+import { AuthFlowState } from '@/libs/auth/shared/types';
 
 export type AuthFormProps = {
   mode?: AuthMode;
@@ -50,18 +45,18 @@ export type AuthFormProps = {
 export const AuthForm = ({
   onSubmit,
   onClose,
-  onResend,
   mode = AuthMode.signUp,
   brandConfig,
 }: AuthFormProps) => {
+  const { t } = useTranslation(['common']);
   const config = useMergeAuthFormConfig(brandConfig);
-  const {
-    confirmationCodeSentTo,
-    setConfirmationCodeSentTo,
-    clearConfirmationCodeSentTo,
-  } = useConfirmationCodeSentTo();
+  const confirmationCode = useConfirmationCodeSentTo();
 
-  const [flowState, setFlowState] = useState<FlowState>(FlowState.form);
+  const [signingProcessMethod, setSigningProcessMethod] =
+    useState<AuthSigningProcessMethod>(AuthSigningProcessMethod.password);
+  const [loginMethod, setLoginMethod] = useState<AuthLoginMethod>(
+    AuthLoginMethod.email,
+  );
 
   const {
     theme = {},
@@ -86,13 +81,8 @@ export const AuthForm = ({
     countryCodeRequired: texts.validationCountryCodeRequired,
   };
 
-  const [signingProcessMethod, setSigningProcessMethod] =
-    useState<AuthSigningProcessMethod>(AuthSigningProcessMethod.password);
-  const [loginMethod, setLoginMethod] = useState<AuthLoginMethod>(
-    AuthLoginMethod.email,
-  );
-
   const form = Form.useForm<AuthSchema>({
+    shouldUnregister: false,
     zodSchema: authSchema({
       mode,
       signingProcessMethod,
@@ -108,51 +98,33 @@ export const AuthForm = ({
     },
   });
 
-  const redirectToMainApp = () => {
-    // TODO: replace with actual app URL that renders the account app
-    window.location.href = process.env.RUSH88_APP_URL || '/';
-  };
-
-  const handleSubmit = async (values: AuthSchema) => {
-    const isSignInWithPassword =
-      mode === AuthMode.signIn &&
-      signingProcessMethod === AuthSigningProcessMethod.password;
-
-    if (isSignInWithPassword) {
-      setFlowState(FlowState.signing_in);
-      await mockVerifyAndAuth();
-      await onSubmit?.(values);
-      redirectToMainApp();
-    } else {
-      const value =
-        loginMethod === AuthLoginMethod.phone ? values.phone : values.email;
-      setFlowState(FlowState.sending_code);
-      setConfirmationCodeSentTo(value);
-      await mockSendCode();
-      setFlowState(FlowState.form);
-    }
-  };
-
-  const handleBack = () => {
-    clearConfirmationCodeSentTo(
-      mode === AuthMode.signIn ? AUTH_ROUTES.LOGIN : AUTH_ROUTES.REGISTER,
-    );
-    setFlowState(FlowState.form);
-  };
-
-  const handleVerify = async (code: string) => {
-    if (form.getValues()) {
-      setFlowState(FlowState.signing_in);
-      await mockVerifyAndAuth();
-      await onSubmit?.({ ...form.getValues(), verificationCode: code });
-      redirectToMainApp();
-    }
-  };
+  const authFlowState = useAuthFlowState();
+  const errorHandler = useAuthErrorHandler(
+    loginMethod,
+    t,
+    form,
+    authFlowState.setFlowState,
+  );
+  const { handleSubmit, handleVerify, handleResend, handleBack } =
+    useAuthOperations({
+      mode,
+      loginMethod,
+      signingProcessMethod,
+      form,
+      authFlowState,
+      confirmationCode,
+      errorHandler,
+      t,
+      onSubmit,
+    });
 
   let animatioViewKey: string;
   let content: React.ReactNode;
 
-  if (flowState === FlowState.sending_code) {
+  if (
+    authFlowState.flowState === AuthFlowState.sending_code ||
+    authFlowState.flowState === AuthFlowState.registering
+  ) {
     animatioViewKey = 'sending_code';
     content = (
       <LoadingScreen
@@ -166,7 +138,10 @@ export const AuthForm = ({
         title={title}
       />
     );
-  } else if (flowState === FlowState.signing_in) {
+  } else if (
+    authFlowState.flowState === AuthFlowState.signing_in ||
+    authFlowState.flowState === AuthFlowState.verifying_registration
+  ) {
     animatioViewKey = 'signing_in';
     const signingText =
       mode === AuthMode.signUp
@@ -181,15 +156,15 @@ export const AuthForm = ({
         title={signingText}
       />
     );
-  } else if (confirmationCodeSentTo && form.getValues()) {
+  } else if (confirmationCode.sentTo && form.getValues()) {
     animatioViewKey = 'verification';
     content = (
       <VerificationCodeScreen
-        contactValue={confirmationCodeSentTo}
+        contactValue={confirmationCode.sentTo}
         onBack={handleBack}
         onClose={onClose}
         onVerify={handleVerify}
-        onResend={onResend}
+        onResend={handleResend}
         texts={texts}
         theme={theme}
         title={title}

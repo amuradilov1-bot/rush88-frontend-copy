@@ -86,6 +86,19 @@
       "trustWallet": "Trust Wallet",
       "coinbase": "Coinbase Wallet",
       "allWallet": "All Wallet"
+    },
+    "errors": {
+      "VALIDATION_ERROR": "De {{contact}} is al in gebruik",
+      "AUTH_REGISTER": "Je kunt je niet registreren met dit {{contact}}",
+      "AUTH_FAILED": "Ongeldige inloggegevens",
+      "USER_BLOCKED": "Gebruiker is geblokkeerd",
+      "2FA_REQUIRED": "Tweefactorauthenticatie is vereist",
+      "TOKEN_INVALID": "De opgegeven token is ongeldig of verlopen",
+      "2FA_INVALID": "De tweefactorauthenticatiecode is ongeldig",
+      "TOKEN_EXPIRED": "De opgegeven token is verlopen",
+      "UNKNOWN_ERROR": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw.",
+      "E_SOMETHING_WENT_WRONG": "Er is iets misgegaan. Probeer het later opnieuw.",
+      "CredentialsSignin": "Inloggen mislukt. Controleer je inloggegevens."
     }
   }
 }

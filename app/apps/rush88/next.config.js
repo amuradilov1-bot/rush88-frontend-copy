@@ -34,7 +34,6 @@ const AccountModule = {
     },
   ],
 
-  /** Returns all rewrites for this module. */
   getAllRewrites() {
     return [
       ...this.authPageRewrites,

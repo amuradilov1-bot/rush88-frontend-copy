@@ -1,5 +1,5 @@
 import { getRequiredPasswordValidator } from './getRequiredPasswordValidator';
-import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas';
+import { DEFAULT_VALIDATION_MESSAGES } from '@/libs/auth/shared/schemas';
 
 describe('getRequiredPasswordValidator', () => {
   describe('with default messages', () => {

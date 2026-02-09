@@ -1,6 +1,6 @@
+import { AuthLoginMethod } from '@rush88/api';
 import {
   AuthFormValidationMessages,
-  AuthLoginMethod,
   AuthMode,
   AuthSigningProcessMethod,
 } from '../types';

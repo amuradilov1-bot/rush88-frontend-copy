@@ -86,6 +86,19 @@
       "trustWallet": "Trust Wallet",
       "coinbase": "Coinbase Wallet",
       "allWallet": "All Wallet"
+    },
+    "errors": {
+      "VALIDATION_ERROR": "The {{contact}} has already been taken",
+      "AUTH_REGISTER": "You cannot register with this {{contact}}",
+      "AUTH_FAILED": "Invalid credentials",
+      "USER_BLOCKED": "User is blocked",
+      "2FA_REQUIRED": "Two-factor authentication is required",
+      "TOKEN_INVALID": "The provided token is invalid or has expired",
+      "2FA_INVALID": "The two-factor authentication code is invalid",
+      "TOKEN_EXPIRED": "The provided token has expired",
+      "UNKNOWN_ERROR": "An unexpected error occurred. Please try again later.",
+      "E_SOMETHING_WENT_WRONG": "Something went wrong. Please try again later.",
+      "CredentialsSignin": "Sign in failed. Check your credentials."
     }
   }
 }

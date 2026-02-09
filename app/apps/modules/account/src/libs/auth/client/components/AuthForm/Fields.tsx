@@ -1,8 +1,6 @@
 import { cn, Email, Form, Input, LockPassword, Text } from '@rush88/ui';
-import {
-  AuthLoginMethod,
-  AuthSigningProcessMethod,
-} from '../../../shared/types';
+import { AuthLoginMethod } from '@rush88/api';
+import { AuthSigningProcessMethod } from '@/libs/auth/shared/types';
 
 export type FieldsProps = {
   signingProcessMethod: AuthSigningProcessMethod;

@@ -1,4 +1,4 @@
-import { TranslationsProvider } from '../../../libs/i18n/components/TranslationsProvider';
+import { TranslationsProvider } from '@/libs/i18n/components/TranslationsProvider';
 
 export default async function Layout({
   children,

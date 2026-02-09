@@ -1,6 +1,7 @@
 {
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": ".",
     "jsx": "preserve",
     "composite": true,
     "emitDeclarationOnly": false,
@@ -17,7 +18,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["src/*"]
     },
     "types": ["jest", "node"],
     "outDir": "dist",
@@ -56,6 +57,12 @@
     },
     {
       "path": "../../../libs/ui"
+    },
+    {
+      "path": "../../../libs/api"
+    },
+    {
+      "path": "../../../libs/auth"
     },
     {
       "path": "../../../libs/theme"

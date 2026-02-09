@@ -2,7 +2,28 @@ import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { AuthForm, AuthFormProps } from './AuthForm';
-import { AuthMode } from '../../../shared/types';
+import { AuthMode } from '@/libs/auth/shared/types';
+
+jest.mock('next-auth/react', () => ({
+  signIn: jest.fn(() => Promise.resolve({ error: null })),
+}));
+
+jest.mock('@rush88/api', () => ({
+  ApiError: class ApiError extends Error {
+    code: string;
+    constructor(code: string, message: string) {
+      super(message);
+      this.code = code;
+    }
+  },
+  AuthLoginMethod: {
+    email: 'email',
+    phone: 'phone',
+  },
+  register: jest.fn(() => Promise.resolve({ accessToken: 'test-token' })),
+  sendOtp: jest.fn(() => Promise.resolve()),
+  verifyOtp: jest.fn(() => Promise.resolve()),
+}));
 
 // Mock DOM APIs for input-otp
 global.ResizeObserver = jest.fn().mockImplementation(() => ({

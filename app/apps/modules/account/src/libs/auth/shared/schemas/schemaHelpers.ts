@@ -1,10 +1,11 @@
 import { z } from 'zod';
-import { AuthFormValidationMessages, AuthLoginMethod } from '../types';
+import { AuthLoginMethod } from '@rush88/api';
+import { AuthFormValidationMessages } from '../types';
 import {
   getRequiredEmailValidator,
   getRequiredPhoneValidator,
   getRequiredPasswordValidator,
-} from '../../../common/shared/utils';
+} from '@/libs/common/shared/utils';
 import { DEFAULT_VALIDATION_MESSAGES } from './validationMessages';
 
 export const getPasswordSchema = (
