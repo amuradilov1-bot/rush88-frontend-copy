@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom';
 
+jest.mock('../../auth', () => ({
+  auth: jest.fn().mockResolvedValue(null),
+}));
+
 jest.mock('./LanguageSwitcherClient', () => ({
   __esModule: true,
   default: ({ locale }: { locale: string }) => (

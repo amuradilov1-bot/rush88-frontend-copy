@@ -6,7 +6,7 @@ jest.mock('libphonenumber-js', () => ({
 
 import { isValidPhoneNumber } from 'libphonenumber-js';
 import { getRequiredPhoneValidator } from './getRequiredPhoneValidator';
-import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas';
+import { DEFAULT_VALIDATION_MESSAGES } from '@/libs/auth/shared/schemas';
 
 const mockIsValidPhoneNumber = isValidPhoneNumber as jest.Mock;
 

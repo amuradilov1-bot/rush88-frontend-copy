@@ -2,8 +2,8 @@ jest.mock('libphonenumber-js', () => ({
   isValidPhoneNumber: jest.fn(value => value === '+1234567890'),
 }));
 
+import { AuthLoginMethod } from '@rush88/api';
 import { signUpSchema } from './signUpSchema';
-import { AuthLoginMethod } from '../types';
 import { DEFAULT_VALIDATION_MESSAGES } from './validationMessages';
 
 describe('signUpSchema', () => {

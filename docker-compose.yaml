@@ -35,7 +35,7 @@ services:
     labels:
       - "traefik.enable=true"
 
-      # Login app routes (assets with strip)
+        # Login app routes (assets with strip)
       - "traefik.http.routers.login-assets.rule=PathPrefix(`/login/_next`) || PathPrefix(`/login/api`) || PathPrefix(`/login-static`)"
       - "traefik.http.routers.login-assets.entrypoints=web"
       - "traefik.http.routers.login-assets.service=account"
@@ -79,10 +79,20 @@ services:
       - "traefik.http.routers.account.middlewares=account-stripprefix"
       - "traefik.http.middlewares.account-stripprefix.stripprefix.prefixes=/account"
 
+      # MULTI-ZONE AUTH: CRITICAL - Auth API routes to account service ONLY.
+      # Priority=90 ensures /api/auth matches before main app's catch-all (priority=1).
+      # Account app is the ONLY app with CredentialsProvider configured.
+      # Without this: Main app would handle /api/auth with no providers, creating
+      # empty sessions that overwrite valid tokens from account app.
+      - "traefik.http.routers.auth-api.rule=PathPrefix(`/api/auth`)"
+      - "traefik.http.routers.auth-api.entrypoints=web"
+      - "traefik.http.routers.auth-api.service=account"
+      - "traefik.http.routers.auth-api.priority=90"
+
       # Account service definition
       - "traefik.http.services.account.loadbalancer.server.port=3001"
 
-      # Main app (lowest priority)
+        # Main app (lowest priority)
       - "traefik.http.routers.main.rule=PathPrefix(`/`)"
       - "traefik.http.routers.main.entrypoints=web"
       - "traefik.http.routers.main.service=main"

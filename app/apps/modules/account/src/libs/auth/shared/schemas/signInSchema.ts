@@ -1,9 +1,6 @@
 import { z } from 'zod';
-import {
-  AuthFormValidationMessages,
-  AuthLoginMethod,
-  AuthSigningProcessMethod,
-} from '../types';
+import { AuthLoginMethod } from '@rush88/api';
+import { AuthFormValidationMessages, AuthSigningProcessMethod } from '../types';
 import {
   getEmailSchema,
   getAuthObjectSchemaByLoginMethod,

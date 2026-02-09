@@ -32,6 +32,12 @@
     },
     {
       "path": "./apps/modules/profile"
+    },
+    {
+      "path": "./libs/auth"
+    },
+    {
+      "path": "./libs/api"
     }
   ],
   "ts-node": {

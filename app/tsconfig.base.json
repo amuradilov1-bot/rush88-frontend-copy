@@ -19,6 +19,10 @@
     "target": "es2022",
     "customConditions": ["@rush88/source"],
     "paths": {
+      "@rush88/api": ["libs/api/src/index.ts"],
+      "@rush88/api/*": ["libs/api/src/*"],
+      "@rush88/auth": ["libs/auth/src/index.ts"],
+      "@rush88/auth/*": ["libs/auth/src/*"],
       "@rush88/hooks": ["libs/hooks/src/index.ts"],
       "@rush88/hooks/*": ["libs/hooks/src/*"],
       "@rush88/ui": ["libs/ui/src/index.ts"],

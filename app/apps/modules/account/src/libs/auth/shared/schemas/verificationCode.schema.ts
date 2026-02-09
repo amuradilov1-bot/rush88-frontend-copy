@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { getRequiredVerificationCodeValidator } from '../../../common/shared/utils';
+import { getRequiredVerificationCodeValidator } from '@/libs/common/shared/utils';
 
 type VerificationCodeMessages = {
   required: string;

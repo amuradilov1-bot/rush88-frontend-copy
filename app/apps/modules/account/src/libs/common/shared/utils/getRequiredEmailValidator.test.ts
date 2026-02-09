@@ -1,5 +1,5 @@
 import { getRequiredEmailValidator } from './getRequiredEmailValidator';
-import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas';
+import { DEFAULT_VALIDATION_MESSAGES } from '@/libs/auth/shared/schemas';
 
 describe('getRequiredEmailValidator', () => {
   describe('with default messages', () => {

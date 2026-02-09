@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_VALIDATION_MESSAGES } from '../../../auth/shared/schemas/validationMessages';
+import { DEFAULT_VALIDATION_MESSAGES } from '@/libs/auth/shared/schemas/validationMessages';
 import { isValidPhoneNumber } from '@rush88/utils';
 
 export function getRequiredPhoneValidator(messages?: {
