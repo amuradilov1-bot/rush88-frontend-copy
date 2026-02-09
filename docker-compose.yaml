@@ -92,7 +92,26 @@ services:
       # Account service definition
       - "traefik.http.services.account.loadbalancer.server.port=3001"
 
-        # Main app (lowest priority)
+      # Profile app routes (assets)
+      - "traefik.http.routers.profile-assets.rule=PathPrefix(`/profile/_next`) || PathPrefix(`/profile/api`) || PathPrefix(`/profile-static`)"
+      - "traefik.http.routers.profile-assets.entrypoints=web"
+      - "traefik.http.routers.profile-assets.service=profile"
+      - "traefik.http.routers.profile-assets.priority=100"
+      - "traefik.http.routers.profile-assets.middlewares=profile-assets-stripprefix"
+      - "traefik.http.middlewares.profile-assets-stripprefix.stripprefix.prefixes=/profile"
+
+      # Profile app pages 
+      - "traefik.http.routers.profile.rule=PathPrefix(`/profile`)"
+      - "traefik.http.routers.profile.entrypoints=web"
+      - "traefik.http.routers.profile.service=profile"
+      - "traefik.http.routers.profile.priority=50"
+      - "traefik.http.routers.profile.middlewares=profile-stripprefix"
+      - "traefik.http.middlewares.profile-stripprefix.stripprefix.prefixes=/profile"
+
+      # Profile service definition
+      - "traefik.http.services.profile.loadbalancer.server.port=3002"
+
+      # Main app (lowest priority)
       - "traefik.http.routers.main.rule=PathPrefix(`/`)"
       - "traefik.http.routers.main.entrypoints=web"
       - "traefik.http.routers.main.service=main"

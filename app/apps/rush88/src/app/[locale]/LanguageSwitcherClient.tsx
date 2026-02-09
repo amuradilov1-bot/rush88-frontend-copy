@@ -16,7 +16,7 @@ export default function LanguageSwitcherClient({ locale }: { locale: string }) {
     <LanguageSwitcher
       value={value}
       cookieName="NEXT_LOCALE"
-      onChange={code => {
+      onChange={(code: string) => {
         setValue(code);
         i18n.changeLanguage(code);
       }}
