@@ -1,1 +1,5 @@
-export { default } from '@/app/[locale]/_base/avatar/page';
+import AvatarServer from '../../../../libs/server/components/Avatar.server';
+
+export default function AvatarPage() {
+  return <AvatarServer />;
+}

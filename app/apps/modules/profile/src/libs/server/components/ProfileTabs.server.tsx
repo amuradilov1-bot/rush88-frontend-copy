@@ -1,6 +1,6 @@
 import React from 'react';
-import { getTranslation } from '../../../i18n/getTranslation';
-import { ProfileTabs } from '../../../client/components/ProfileTabs';
+import { getTranslation } from '../../i18n/getTranslation';
+import { ProfileTabs } from '../../client/components/ProfileTabs';
 
 export type ProfileTabsServerProps = {
   fallbackTabId?:

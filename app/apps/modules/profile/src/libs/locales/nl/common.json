@@ -10,6 +10,12 @@
       "referral": "Verwijs-een-vriend-door",
       "bonus": "Bonusinformatie",
       "history": "Spelgeschiedenis"
+    },
+    "avatar": {
+      "avatar": "Avatar",
+      "save": "Redden",
+      "remove": "Avatar verwijderen",
+      "not_selected": "Avatar niet&nbsp;geselecteerd"
     }
   }
 }

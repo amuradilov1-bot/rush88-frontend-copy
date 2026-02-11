@@ -26,3 +26,4 @@ export * from './StaticPages';
 export * from './ErrorPage';
 export * from './InputOTP';
 export * from './Spinner';
+export { Pagination as DefaultPagination } from './DataTable/components';
