@@ -50,6 +50,7 @@
 
   /* Side menu colors */
   --color-side-menu-100: rgb(95, 233, 62);
+  --color-side-menu-150: rgb(84, 206, 35);
   --color-side-menu-200: rgb(22, 179, 8, 1);
   --color-side-menu-300: rgb(9, 117, 33);
   --color-side-menu-400: rgb(16, 144, 42);
@@ -244,6 +245,17 @@
   );
 
   /* Backdrop gradient */
+  --background-image-gradient-backdrop-dark: linear-gradient(
+    270deg,
+    var(--color-dark-500) 21.63%,
+    transparent 100%
+  );
+
+  --background-image-gradient-backdrop-dark-100: linear-gradient(
+    0deg,
+    var(--color-brand-form-blue-100) 21.63%,
+    transparent 100%);
+
   --background-image-gradient-backdrop: linear-gradient(
     0deg,
     var(--color-tertiary-700) 0%,
@@ -252,6 +264,7 @@
 
   /* Shadows */
   --shadow-inset-bottom-tertiary: inset 0 -8px 0 -6px var(--color-tertiary-350);
+  --shadow-inset-avatar-primary: inset 0 0 17px 4px var(--color-side-menu-150);
 
   /* Border radius */
   --radius-sm: 4px;

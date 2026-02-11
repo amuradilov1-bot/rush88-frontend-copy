@@ -1,5 +1,5 @@
 import './global.css';
-import ProfileTabsServer from '../libs/server/components/ProfileTabs/ProfileTabs.server';
+import ProfileTabsServer from '../libs/server/components/ProfileTabs.server';
 
 export const metadata = {
   title: 'Welcome to profile',

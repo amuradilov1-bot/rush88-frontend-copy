@@ -10,6 +10,12 @@
       "referral": "Refer-a-Friend",
       "bonus": "Bonus Info",
       "history": "Game history"
+    },
+    "avatar": {
+      "avatar": "Avatar",
+      "save": "Save",
+      "remove": "Remove Avatar",
+      "not selected": "Avatar not&nbsp;selected"
     }
   }
 }

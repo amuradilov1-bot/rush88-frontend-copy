@@ -59,30 +59,32 @@ export function ProfileTabs({
   }, [pathname, locale, fallbackTabId]);
 
   return (
-    <div className="bg-tertiary-410 w-fit rounded-sm p-0.5">
-      <Tabs
-        defaultValue={activeId}
-        variant="default"
-        onValueChange={nextId => {
-          const href = tabById.get(nextId as TabId)?.path;
-          if (!href) return;
+    <div className="bg-tertiary-410 after:bg-gradient-backdrop-dark before:bg-gradient-backdrop-dark relative w-fit max-w-full rounded-sm p-0.5 before:pointer-events-none before:absolute before:top-0 before:left-0 before:z-1 before:h-full before:w-6 before:rotate-180 before:content-[''] after:pointer-events-none after:absolute after:top-0 after:right-0 after:z-1 after:h-full after:w-6 after:content-[''] before:md:hidden after:md:hidden">
+      <div className="no-scrollbar overflow-auto">
+        <Tabs
+          defaultValue={activeId}
+          variant="default"
+          onValueChange={nextId => {
+            const href = tabById.get(nextId as TabId)?.path;
+            if (!href) return;
 
-          const nextPath = locale ? `/${locale}${href}` : href;
-          router.push(nextPath);
-        }}
-      >
-        <TabsList>
-          {TABS.map(({ id }) => (
-            <TabsTrigger
-              className="data-[state=active]:bg-tertiary-700 rounded-sm"
-              key={id}
-              value={id}
-            >
-              {labels[id]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+            const nextPath = locale ? `/${locale}${href}` : href;
+            router.push(nextPath);
+          }}
+        >
+          <TabsList>
+            {TABS.map(({ id }) => (
+              <TabsTrigger
+                className="data-[state=active]:bg-tertiary-700 white-space-nowrap flex-shrink-0 rounded-sm"
+                key={id}
+                value={id}
+              >
+                {labels[id]}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </div>
     </div>
   );
 }
