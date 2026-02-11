@@ -13,6 +13,9 @@
       "path": "./libs/ui"
     },
     {
+      "path": "./libs/layouts"
+    },
+    {
       "path": "./apps/modules/account-e2e"
     },
     {

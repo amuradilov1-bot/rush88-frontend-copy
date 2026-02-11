@@ -143,6 +143,12 @@
     var(--color-primary-800) 130%
   );
 
+  --background-bg-gradient-app: linear-gradient(
+    180deg,
+    #114D46 0%,
+    #111830 52.37%
+  );
+
   --background-image-gradient-primary-300: linear-gradient(
     180deg,
     var(--color-primary-100) 0%,
