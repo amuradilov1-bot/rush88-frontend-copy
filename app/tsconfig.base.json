@@ -28,7 +28,10 @@
       "@rush88/ui": ["libs/ui/src/index.ts"],
       "@rush88/ui/*": ["libs/ui/src/*"],
       "@rush88/utils": ["libs/utils/src/index.ts"],
-      "@rush88/utils/*": ["libs/utils/src/*"]
+      "@rush88/utils/*": ["libs/utils/src/*"],
+      "@rush88/layouts": ["libs/layouts/src/index.ts"],
+      "@rush88/layouts/*": ["libs/layouts/src/*"],
+      "@rush88/rush88/*": ["apps/rush88/src/*"]
     }
   }
 }

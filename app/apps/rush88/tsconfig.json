@@ -20,7 +20,9 @@
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@rush88/layouts": ["../../libs/layouts/src/index.ts"],
+      "@rush88/layouts/*": ["../../libs/layouts/src/*"]
     }
   },
   "include": [
@@ -52,6 +54,9 @@
     },
     {
       "path": "../../libs/theme"
+    },
+    {
+      "path": "../../libs/layouts"
     },
     {
       "path": "../../libs/ui"

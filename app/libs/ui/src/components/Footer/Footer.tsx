@@ -1,178 +1,180 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+import { cn } from '../../utils';
 import { Button } from '../Button';
+import {
+  footerVariants,
+  footerContainer,
+  footerTopGrid,
+  footerLink,
+  footerContactLabel,
+  footerContactValue,
+  footerSupportButton,
+  footerBadgesWrap,
+  footerLogoWrap,
+  footerNav,
+  footerNavWrap,
+  footerMiddleContacts,
+  footerButtonWrap,
+  footerBadgesWrapMobile,
+} from './Footer.styles';
+import Link from 'next/link';
+import {
+  FooterVariantsProps,
+  FooterSize,
+  FooterLink,
+  FooterContact,
+  FooterBadge,
+} from './types/footerTypes';
 
-type FooterLink = {
-  label: string;
-  href: string;
-};
-
-type FooterContact = {
-  label: string;
-  value: string;
-  href?: string;
-};
-
-type FooterBadge = {
-  label: string;
-  icon?: React.ReactNode;
-};
-
-type FooterProps = {
-  logo: React.ReactNode;
-  mobileLogo: React.ReactNode;
-  links: FooterLink[];
-  contacts: FooterContact[];
-  badges: FooterBadge[];
-  supportButtonText?: string;
-  onSupportClick?: () => void;
-};
+export type FooterProps = HTMLAttributes<HTMLElement> &
+  FooterVariantsProps & {
+    size?: FooterSize;
+    logo: ReactNode;
+    mobileLogo?: ReactNode;
+    links: FooterLink[];
+    contacts: FooterContact[];
+    supportButtonText?: string;
+    badges?: FooterBadge[];
+  };
 
 export const Footer = ({
+  className,
+  variant,
+  size = 'lg',
   logo,
   mobileLogo,
   links,
   contacts,
-  badges,
-  supportButtonText,
-  onSupportClick,
+  badges = [],
+  supportButtonText = 'Support chat 24/7',
   ...props
 }: FooterProps) => {
   return (
-    <footer className="bg-disabled-300 w-full text-white" {...props}>
-      <div className="mx-auto px-8 py-10 sm:px-6 lg:px-16">
-        <div className="mb-8 flex justify-center md:justify-start">
-          <div className="text-primary-300 text-2xl font-black tracking-wider italic md:hidden">
-            {mobileLogo}
-          </div>
-          <div className="text-primary-300 hidden text-2xl font-black tracking-wider italic md:block">
-            {logo}
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center gap-8 md:hidden">
-          <nav className="flex flex-col items-center gap-4">
-            {links.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hover:text-primary-300 text-md text-white transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <Button
-            variant="primary"
-            size="md"
-            className="bg-gradient-primary-100 w-full max-w-sm rounded-md font-semibold text-white hover:opacity-80"
-            onClick={onSupportClick}
-          >
-            {supportButtonText}
-          </Button>
-
-          <div className="flex flex-col items-center gap-6 text-center">
-            {contacts.map((contact, index) => (
-              <div key={index} className="flex flex-col gap-1">
-                <span className="text-primary-300 text-md">
-                  {contact.label}
-                </span>
-                {contact.href ? (
-                  <a
-                    href={contact.href}
-                    className="text-md text-white transition-colors hover:text-white"
-                  >
-                    {contact.value}
-                  </a>
-                ) : (
-                  <span className="text-md text-white">{contact.value}</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="hidden grid-cols-3 gap-8 md:grid">
-          <div className="flex flex-col gap-6">
-            <nav className="flex flex-col gap-4">
-              {links.map(link => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-primary-300 text-md text-white transition-colors"
+    <footer
+      className={cn(footerVariants({ variant, size, className }))}
+      {...props}
+    >
+      <div className={cn(footerContainer({ size }))}>
+        <Link href="/" className={cn(footerLogoWrap({ size }))}>
+          <div className="block">{size === 'sm' ? mobileLogo : logo}</div>
+        </Link>
+        {/* TOP */}
+        <div className={cn(footerTopGrid({ size }))}>
+          {/* Left: logo + links */}
+          <div className={cn(footerNavWrap({ size }))}>
+            <nav aria-label="Footer links" className={cn(footerNav({ size }))}>
+              {links?.map(l => (
+                <Link
+                  key={`${l.href}-${l.label}`}
+                  href={l.href}
+                  className={cn(footerLink({ size }))}
                 >
-                  {link.label}
-                </a>
+                  {l.label}
+                </Link>
               ))}
             </nav>
           </div>
 
-          <div className="flex flex-col gap-4">
-            {contacts.map((contact, index) => (
-              <div key={index} className="flex flex-col gap-1">
-                <span className="text-primary-300 text-md">
-                  {contact.label}
-                </span>
-                {contact.href ? (
-                  <a
-                    href={contact.href}
-                    className="text-md text-white transition-colors hover:text-white"
-                  >
-                    {contact.value}
-                  </a>
-                ) : (
-                  <span className="text-md text-white">{contact.value}</span>
-                )}
-              </div>
-            ))}
+          {/* Middle: contacts */}
+          <div className={cn(footerMiddleContacts({ size }))}>
+            <div className="flex flex-col gap-4">
+              {contacts?.map(c => {
+                const key = `${c.label}-${c.value}-${c.href ?? 'nohref'}`;
+                return (
+                  <div key={key} className="flex flex-col gap-1">
+                    <span className={cn(footerContactLabel({ size }))}>
+                      {c.label}
+                    </span>
+
+                    {c.href ? (
+                      <Link
+                        href={c.href}
+                        className={cn(footerContactValue({ size }))}
+                      >
+                        {c.value}
+                      </Link>
+                    ) : (
+                      <span className={cn(footerContactValue({ size }))}>
+                        {c.value}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="flex items-start justify-end">
+          {/* Right: support button */}
+          <div className={cn(footerButtonWrap({ size }))}>
             <Button
               variant="primary"
               size="md"
-              className="bg-gradient-primary-100 rounded-md font-semibold text-white hover:opacity-80"
-              onClick={onSupportClick}
+              className={cn(footerSupportButton({ size }))}
             >
               {supportButtonText}
             </Button>
           </div>
         </div>
 
-        <div className="mt-8 pt-6 md:hidden">
-          <div className="flex flex-col items-center gap-6">
-            {badges[2] && (
-              <div className="flex items-center justify-center">
-                {badges[2].icon}
-              </div>
-            )}
+        {/* BOTTOM: badges */}
+        {badges.length ? (
+          <div className={cn(footerBadgesWrap({ size }))}>
+            {badges.map(b => {
+              const content = b.href ? (
+                <Link key={b.key} href={b.href} aria-label={b.label}>
+                  {b.icon}
+                </Link>
+              ) : (
+                <span key={b.key} aria-label={b.label}>
+                  {b.icon}
+                </span>
+              );
 
-            <div className="flex items-center justify-center gap-8">
-              {badges[0] && (
-                <div className="flex items-center">{badges[0].icon}</div>
-              )}
-              {badges[1] && (
-                <div className="flex items-center">{badges[1].icon}</div>
-              )}
-            </div>
-
-            {badges[3] && (
-              <div className="flex items-center justify-center">
-                {badges[3].icon}
-              </div>
-            )}
+              return content;
+            })}
           </div>
-        </div>
+        ) : null}
 
-        <div className="mt-8 hidden items-center justify-between pt-8 md:flex">
-          {badges.map((badge, index) => (
-            <div
-              key={index}
-              className="flex items-center gap-2 text-sm text-gray-400"
-            >
-              {badge.icon}
-            </div>
-          ))}
-        </div>
+        {/* BOTTOM: badges (mobile) */}
+        {badges.length ? (
+          <div className={cn(footerBadgesWrapMobile({ size }))}>
+            {(() => {
+              const byKey = new Map(badges.map(b => [b.key, b]));
+
+              const render = (key: string, wrapClassName?: string) => {
+                const b = byKey.get(key);
+                if (!b) return null;
+
+                const node = b.href ? (
+                  <Link
+                    href={b.href}
+                    aria-label={b.label}
+                    className={wrapClassName}
+                  >
+                    {b.icon}
+                  </Link>
+                ) : (
+                  <span aria-label={b.label} className={wrapClassName}>
+                    {b.icon}
+                  </span>
+                );
+
+                return node;
+              };
+
+              return (
+                <>
+                  {render('gcb')}
+                  <div className="flex items-center justify-center gap-8">
+                    {render('begambleaware', 'w-1/2')}
+                    {render('gamcare', 'w-1/2')}
+                  </div>
+                  {render('18plus')}
+                </>
+              );
+            })()}
+          </div>
+        ) : null}
       </div>
     </footer>
   );
