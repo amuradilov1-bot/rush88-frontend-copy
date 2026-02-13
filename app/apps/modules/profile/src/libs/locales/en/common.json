@@ -16,6 +16,24 @@
       "save": "Save",
       "remove": "Remove Avatar",
       "not selected": "Avatar not&nbsp;selected"
+    },
+    "referralShare": {
+      "title": "Your Referral",
+      "description": "Invite friends, and earn on every dollar wagered! Unlock up to 25% theoretical revenue share! Just copy your unique link and spread the word!",
+      "codeLabel": "Your Code",
+      "codePlaceholder": "Your code",
+      "referralLinkLabel": "Referral Link",
+      "referralLinkPlaceholder": "Referral link",
+      "copyAriaLabel": "Copy",
+      "channels": {
+        "share": "Share",
+        "facebook": "Facebook",
+        "whatsapp": "Whatsapp",
+        "telegram": "Telegram",
+        "gmail": "Gmail",
+        "messenger": "Messenger",
+        "x": "X.com"
+      }
     }
   }
 }

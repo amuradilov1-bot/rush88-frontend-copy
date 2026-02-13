@@ -302,4 +302,33 @@
   /* Animations */
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  /** Icon colors */
+  --color-icon-primary: rgba(84, 206, 35, 1);
+  --color-icon-container-primary: rgba(5, 10, 27, 1);
+  --color-facebook-primary: rgba(21, 90, 188, 1);
+  --color-whatsapp-primary: rgba(35, 176, 25, 1);
+  --color-telegram-primary: rgba(14, 150, 195, 1);
+
+  --background-image-gradient-messenger: linear-gradient(
+    216.72deg,
+    #ff6e63 15.91%,
+    #d544b8 42.79%,
+    #0695ff 82.77%
+  );
+
+  /* Card colors */
+  --color-card-primary: rgba(34, 42, 73, 1);
+  --color-card-secondary: rgba(17, 24, 48, 1);
+  --color-card-gradient: rgba(17, 24, 48, 1);
+  --background-image-card-gradient-primary: linear-gradient(
+    360deg,
+    rgba(36, 179, 13, 0) 0%,
+    rgba(36, 179, 13, 0.2) 100%
+  );
+
+  /** Profile: Referral colors */
+  /** @TODO: These should be renamed to be more generic, and not referral-specific */
+
+  --color-referral-copy-button: rgba(27, 34, 59, 1);
 }

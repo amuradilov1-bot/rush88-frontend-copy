@@ -1,7 +1,7 @@
 {
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "baseUrl": "./",
     "jsx": "preserve",
     "noEmit": true,
     "emitDeclarationOnly": false,
@@ -48,6 +48,9 @@
     "eslint.config.mjs"
   ],
   "references": [
+    {
+      "path": "../../../libs/hooks"
+    },
     {
       "path": "../../../libs/utils"
     },
