@@ -75,7 +75,7 @@ export function ProfileTabs({
           <TabsList>
             {TABS.map(({ id }) => (
               <TabsTrigger
-                className="data-[state=active]:bg-tertiary-700 white-space-nowrap flex-shrink-0 rounded-sm"
+                className="data-[state=active]:bg-tertiary-700 white-space-nowrap shrink-0 rounded-sm"
                 key={id}
                 value={id}
               >

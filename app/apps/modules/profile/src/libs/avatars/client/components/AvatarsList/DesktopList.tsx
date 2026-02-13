@@ -1,8 +1,8 @@
 'use client';
 
+import { TAvatar } from '@/libs/avatars/shared';
 import { DefaultPagination as AvatarsPagination } from '@rush88/ui';
-import { TAvatar } from '@/libs/types/TAvatar';
-import AvatarItem from './AvatarItem';
+import AvatarItem from '../AvatarItem/AvatarItem';
 
 type DesktopListProps = {
   items: TAvatar[];

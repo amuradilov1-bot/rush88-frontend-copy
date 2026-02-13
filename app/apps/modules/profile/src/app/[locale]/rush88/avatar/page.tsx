@@ -1,4 +1,4 @@
-import AvatarServer from '../../../../libs/server/components/Avatar.server';
+import AvatarServer from '@/libs/avatars/client/server/Avatar.server';
 
 export default function AvatarPage() {
   return <AvatarServer />;

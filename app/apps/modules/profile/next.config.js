@@ -17,6 +17,9 @@ const nextConfig = {
    */
   assetPrefix: '/profile',
   transpilePackages: ['@rush88/ui'],
+  images: {
+    loaderFile: './src/image-loader.ts',
+  },
 };
 
 const plugins = [withNx];

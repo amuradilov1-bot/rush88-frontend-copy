@@ -3,5 +3,10 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/layouts/src",
   "projectType": "library",
-  "targets": {}
+  "tags": ["type:layouts"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {}
+  }
 }

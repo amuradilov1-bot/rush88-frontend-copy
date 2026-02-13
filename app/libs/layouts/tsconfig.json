@@ -13,10 +13,17 @@
     "tsBuildInfoFile": "../../dist/out-tsc/libs/layouts/tsconfig.tsbuildinfo"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["**/*.spec.*", "**/*.test.*", "**/*.stories.*", "dist", "out-tsc", "node_modules"],
+  "exclude": [
+    "**/*.spec.*",
+    "**/*.test.*",
+    "**/*.stories.*",
+    "dist",
+    "out-tsc",
+    "node_modules"
+  ],
   "references": [
     {
-      "path": "../../libs/ui"
+      "path": "../ui"
     }
   ]
 }

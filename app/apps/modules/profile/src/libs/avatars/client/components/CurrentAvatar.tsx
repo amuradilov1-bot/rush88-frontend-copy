@@ -2,8 +2,9 @@
 
 import { Button } from '@rush88/ui';
 import Image from 'next/image';
-import { TAvatar } from '@/libs/types/TAvatar';
 import { useTranslation } from 'next-i18next';
+import NoAvatar from 'public/images/no-avatar.png';
+import { TAvatar } from '../../shared';
 
 type CurrentAvatarProps = {
   currentAvatar: TAvatar | undefined;
@@ -36,7 +37,7 @@ const CurrentAvatar = ({
             <div className="w-full max-w-32 md:max-h-55 md:max-w-57 lg:max-h-68 lg:max-w-72">
               <Image
                 className="w-full"
-                src="/images/no-avatar.png"
+                src={NoAvatar}
                 alt={t('profile.avatar.avatar', { defaultValue: 'Avatar' })}
                 width={288}
                 height={274}
