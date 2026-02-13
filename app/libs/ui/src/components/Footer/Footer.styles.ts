@@ -17,7 +17,7 @@ export const footerVariants = cva('w-full text-white', {
   },
 });
 
-export const footerContainer = cva('mx-auto w-full', {
+export const footerContainer = cva('mx-auto w-full px-4', {
   variants: {
     size: {
       lg: 'max-w-[1280px]',

@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 import { ChevronDown, InfiniteList } from '@rush88/ui';
-import { TAvatar } from '@/libs/types/TAvatar';
-import AvatarItem from './AvatarItem';
+import { TAvatar } from '@/libs/avatars/shared';
+import AvatarItem from '../AvatarItem/AvatarItem';
 
 type MobileListProps = {
   items: TAvatar[];

@@ -58,7 +58,7 @@ export default async function ReferralPage() {
 
   return (
     <div className="flex">
-      <div className="w-1/4">
+      <div className="max-w-lg">
         <ReferralShare labels={labels} />
       </div>
     </div>

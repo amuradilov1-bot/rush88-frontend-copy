@@ -66,6 +66,57 @@ type ReferralShareProps = {
 export function ReferralShare({
   labels = DEFAULT_REFERRAL_SHARE_LABELS,
 }: ReferralShareProps) {
+  const channels = [
+    {
+      label: labels.channels.share,
+      icon: Share,
+      border: true,
+      iconColorClass: 'text-icon-primary',
+    },
+    {
+      label: labels.channels.facebook,
+      icon: Facebook,
+      bgClass: 'bg-facebook-primary',
+      border: false,
+      iconColorClass: 'text-white',
+    },
+    {
+      label: labels.channels.whatsapp,
+      icon: WhatsApp,
+      bgClass: 'bg-whatsapp-primary',
+      border: false,
+      iconColorClass: 'text-white',
+    },
+    {
+      label: labels.channels.telegram,
+      icon: Telegram,
+      bgClass: 'bg-telegram-primary',
+      border: false,
+      iconColorClass: 'text-white',
+    },
+    {
+      label: labels.channels.gmail,
+      icon: Gmail,
+      bgClass: 'bg-white',
+      border: true,
+      iconColorClass: 'text-black',
+    },
+    {
+      label: labels.channels.messenger,
+      icon: Messenger,
+      bgClass: 'bg-gradient-messenger',
+      border: false,
+      iconColorClass: 'text-white',
+    },
+    {
+      label: labels.channels.x,
+      icon: X,
+      bgClass: 'bg-black',
+      border: true,
+      iconColorClass: 'text-white',
+    },
+  ];
+
   return (
     <Card variant="primary">
       <div className="bg-icon-container-primary flex h-12 w-12 items-center justify-center rounded-full">
@@ -76,10 +127,7 @@ export function ReferralShare({
         <Text variant={'bodyLg'} className="mb-3 font-extrabold text-white">
           {labels.title}
         </Text>
-        <Text
-          variant={'bodySm'}
-          className="text-secondary mr-20 text-xs font-bold"
-        >
+        <Text variant={'bodySm'} className="text-secondary text-xs font-bold">
           {labels.description}
         </Text>
       </section>
@@ -134,69 +182,27 @@ export function ReferralShare({
         </InputGroup.Root>
       </section>
 
-      <section className="mt-3 flex gap-2">
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary mb-1 flex h-12 w-12 items-center justify-center rounded-full border-1">
-            <Share className="text-icon-primary h-6 w-6" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.share}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary bg-facebook-primary mb-1 flex h-12 w-12 items-center justify-center rounded-full">
-            <Facebook className="h-6 w-6 text-white" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.facebook}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary bg-whatsapp-primary mb-1 flex h-12 w-12 items-center justify-center rounded-full">
-            <WhatsApp className="h-6 w-6 text-white" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.whatsapp}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary bg-telegram-primary mb-1 flex h-12 w-12 items-center justify-center rounded-full">
-            <Telegram className="h-6 w-6 text-white" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.telegram}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary mb-1 flex h-12 w-12 items-center justify-center rounded-full bg-white">
-            <Gmail className="h-6 w-6" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.gmail}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary bg-gradient-messenger mb-1 flex h-12 w-12 items-center justify-center rounded-full">
-            <Messenger className="h-6 w-6 text-white" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.messenger}
-          </Text>
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="border-secondary mb-1 flex h-12 w-12 items-center justify-center rounded-full bg-black">
-            <X className="h-6 w-6 text-white" />
-          </div>
-          <Text variant="bodyXs" className="text-secondary">
-            {labels.channels.x}
-          </Text>
-        </div>
+      <section className="mt-3 flex justify-between gap-2">
+        {channels.map((channel, index) => {
+          const Icon = channel.icon;
+          return (
+            <div
+              key={index}
+              className="flex cursor-pointer flex-col items-center justify-center text-center"
+            >
+              <div
+                className={`${
+                  channel.border ? 'border-secondary border' : ''
+                } mb-1 flex h-12 w-12 items-center justify-center rounded-full ${channel.bgClass}`}
+              >
+                <Icon className={`h-6 w-6 ${channel.iconColorClass}`} />
+              </div>
+              <Text variant="bodyXs" className="text-secondary">
+                {channel.label}
+              </Text>
+            </div>
+          );
+        })}
       </section>
     </Card>
   );

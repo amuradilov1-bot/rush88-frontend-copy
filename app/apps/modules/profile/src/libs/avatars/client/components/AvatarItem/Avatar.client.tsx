@@ -3,9 +3,9 @@
 'use client';
 
 import { useState } from 'react';
-import AvatarsList from '@/libs/client/components/AvatarsList';
-import CurrentAvatar from '@/libs/client/components/CurrentAvatar';
-import { TAvatar } from '@/libs/types/TAvatar';
+import CurrentAvatar from '../CurrentAvatar';
+import AvatarsList from '../AvatarsList/AvatarsList';
+import { TAvatar } from '@/libs/avatars/shared';
 
 type AvatarClientProps = {
   items: TAvatar[];

@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": "./",
     "jsx": "preserve",
-    "noEmit": true,
+    "noEmit": false,
     "emitDeclarationOnly": false,
     "esModuleInterop": true,
     "resolveJsonModule": true,
@@ -18,7 +18,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["src/*"]
     },
     "types": ["jest", "node"],
     "outDir": "dist",
@@ -49,13 +49,19 @@
   ],
   "references": [
     {
-      "path": "../../../libs/hooks"
+      "path": "../../../libs/ui"
     },
     {
       "path": "../../../libs/utils"
     },
     {
-      "path": "../../../libs/ui"
+      "path": "../../../libs/hooks"
+    },
+    {
+      "path": "../../../libs/layouts"
+    },
+    {
+      "path": "../../../libs/theme"
     },
     {
       "path": "./tsconfig.spec.json"

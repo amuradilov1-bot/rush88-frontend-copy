@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import clsx from 'clsx';
 import { avatarActiveClasses, avatarBaseClasses } from './avatar.styles';
-import { TAvatar } from '@/libs/types/TAvatar';
+import { TAvatar } from '@/libs/avatars/shared';
 
 type AvatarItemProps = {
   avatar: TAvatar;
@@ -9,7 +9,7 @@ type AvatarItemProps = {
   onSelect: (avatar: TAvatar) => void;
 };
 
-const AvatarItem = ({ avatar, isActive, onSelect }: AvatarItemProps) => {
+export const AvatarItem = ({ avatar, isActive, onSelect }: AvatarItemProps) => {
   return (
     <div
       onClick={() => onSelect(avatar)}

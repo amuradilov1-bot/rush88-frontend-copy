@@ -7,8 +7,8 @@ export async function Rush88AppShell({ children }: { children: ReactNode }) {
   const footer = await getRush88FooterData();
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#114D46_0%,#111830_52.37%)]">
-      {children}
+    <div className="bg-dark-500 min-h-screen">
+      <div className="container mx-auto p-4">{children}</div>
       <Footer
         size="lg"
         logo={
