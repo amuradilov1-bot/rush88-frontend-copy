@@ -16,6 +16,24 @@
       "save": "Redden",
       "remove": "Avatar verwijderen",
       "not_selected": "Avatar niet&nbsp;geselecteerd"
+    },
+    "referralShare": {
+      "title": "Jouw verwijzing",
+      "description": "Nodig vrienden uit en verdien op elke ingezette dollar. Ontgrendel tot 25% theoretische omzetdeling. Kopieer je unieke link en verspreid het nieuws.",
+      "codeLabel": "Jouw code",
+      "codePlaceholder": "Jouw code",
+      "referralLinkLabel": "Verwijslink",
+      "referralLinkPlaceholder": "Verwijslink",
+      "copyAriaLabel": "Kopieren",
+      "channels": {
+        "share": "Delen",
+        "facebook": "Facebook",
+        "whatsapp": "Whatsapp",
+        "telegram": "Telegram",
+        "gmail": "Gmail",
+        "messenger": "Messenger",
+        "x": "X.com"
+      }
     }
   }
 }
