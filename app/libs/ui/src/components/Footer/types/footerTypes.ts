@@ -1,8 +1,4 @@
-import { VariantProps } from 'class-variance-authority';
-import { footerVariants } from '../Footer.styles';
-
-export type FooterVariantsProps = VariantProps<typeof footerVariants>;
-export type FooterSize = 'lg' | 'md' | 'sm';
+import type { ReactNode } from 'react';
 
 export type FooterLink = {
   label: string;
@@ -18,6 +14,6 @@ export type FooterContact = {
 export type FooterBadge = {
   key: string;
   label: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   href?: string;
 };

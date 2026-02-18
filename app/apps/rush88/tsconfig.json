@@ -31,7 +31,7 @@
     "src/**/*.jsx",
     "src/**/*.ts",
     "src/**/*.tsx",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts", 
   ],
   "exclude": [
     "out-tsc",

@@ -62,6 +62,12 @@
   --color-progress-bar-primary-200: rgb(41, 208, 13);
   --color-progress-bar-primary-100: rgb(37, 180, 13);
 
+  /* Header colors */
+  --color-icon-color: rgb(97, 119, 158);
+
+  /* Deposit colors */
+  --color-deposit-bg: rgb(14, 27, 49);
+
   /* Secondary palette */
   --color-secondary-100: rgb(255, 220, 15);
   --color-secondary-200: rgb(213, 183, 5);

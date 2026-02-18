@@ -1,34 +1,43 @@
+'use client';
+
 import { cn } from '../../utils';
-import { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import {
-  headerStyles,
+  headerVariants,
   leftSectionStyles,
   rightSectionStyles,
   logoContainerStyles,
 } from './Header.styles';
+import Link from 'next/link';
 
-export type HeaderProps = HTMLAttributes<HTMLElement> & {
+export type HeaderBaseProps = HTMLAttributes<HTMLElement> & {
   logo?: ReactNode;
-  leftContent?: ReactNode;
-  rightContent?: ReactNode;
+  leftSlot?: ReactNode;
+  rightSlot?: ReactNode;
+  homeHref?: string;
   className?: string;
 };
 
 export const Header = ({
   logo,
-  leftContent,
-  rightContent,
+  leftSlot,
+  rightSlot,
+  homeHref = '/',
   className,
   ...props
-}: HeaderProps) => {
+}: HeaderBaseProps) => {
   return (
-    <header className={cn(headerStyles, className)} {...props}>
-      <div className={leftSectionStyles}>
-        {leftContent}
-        {logo && <div className={logoContainerStyles}>{logo}</div>}
+    <header className={cn(headerVariants, className)} {...props}>
+      <div className={cn(leftSectionStyles)}>
+        {leftSlot}
+        {logo ? (
+          <Link href={homeHref} className={cn(logoContainerStyles)}>
+            {logo}
+          </Link>
+        ) : null}
       </div>
 
-      <div className={rightSectionStyles}>{rightContent}</div>
+      <div className={cn(rightSectionStyles)}>{rightSlot}</div>
     </header>
   );
 };

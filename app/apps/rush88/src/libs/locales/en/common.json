@@ -35,6 +35,18 @@
       "commercialOffers": "Commercial offers",
       "affiliateProgram": "Affiliate program"
     }
+  },
+  "header" : {
+    "signin": "Sign in",
+    "signup": "Sign Up"
+  },
+  "deposit" : {
+    "casinoBonus": "Casino Bonus",
+    "sportsBonus": "Sports Bonus",
+    "totalBalance": "Total Balance",
+    "makeDeposit": "Deposit",
+    "buyCrypto": "Buy Crypto",
+    "walletSettings": "Wallet Settings"
   }
 }
 
