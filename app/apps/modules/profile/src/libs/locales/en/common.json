@@ -17,6 +17,9 @@
       "remove": "Remove Avatar",
       "not selected": "Avatar not&nbsp;selected"
     },
+    "dashboard": {
+      "level": "Level"
+    },
     "referralShare": {
       "title": "Your Referral",
       "description": "Invite friends, and earn on every dollar wagered! Unlock up to 25% theoretical revenue share! Just copy your unique link and spread the word!",
