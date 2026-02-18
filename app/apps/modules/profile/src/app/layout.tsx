@@ -1,4 +1,4 @@
-import '@rush88/theme/rush88/theme.css';
+import './global.css';
 
 import { TranslationsProvider } from '@/libs/i18n/components/TranslationsProvider';
 import { AppShell } from '@rush88/layouts';

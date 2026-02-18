@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 
-export const useIsDesktop = (breakPoint: number) => {
+const MOBILE_BREAKPOINT = 768;
+
+export const useIsDesktop = (breakPoint = MOBILE_BREAKPOINT) => {
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
