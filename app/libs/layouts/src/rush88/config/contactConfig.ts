@@ -1,3 +1,6 @@
+/**
+ * TODO: Confirm these emails/domains are final for Rush88; replace if they are placeholders.
+ */
 export const contactsConfig = {
   technicalSupport: {
     value: 'support@gorillacasino.com',

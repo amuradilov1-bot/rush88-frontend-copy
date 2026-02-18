@@ -6,7 +6,7 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { cn } from '../../utils';
 import { tabsListStyles, tabsTriggerStyles } from './Tabs.styles';
 
-type TabsVariants = 'default' | 'image' | 'dark';
+type TabsVariants = 'default' | 'image' | 'dark' | 'theme';
 type TabsDirection = 'horizontal' | 'vertical';
 
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> & {

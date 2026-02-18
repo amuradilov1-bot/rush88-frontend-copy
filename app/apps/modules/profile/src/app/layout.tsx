@@ -1,6 +1,7 @@
 import './global.css';
 
 import { TranslationsProvider } from '@/libs/i18n/components/TranslationsProvider';
+import { auth } from '@/auth';
 import { AppShell } from '@rush88/layouts';
 
 export const metadata = {
@@ -15,13 +16,16 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
+  const session = await auth();
   const { locale } = await params;
 
   return (
     <html lang="en">
       <body>
         <TranslationsProvider locale={locale} namespaces={['common']}>
-          <AppShell>{children}</AppShell>
+          <AppShell locale={locale} isAuthenticated={!!session?.user}>
+            {children}
+          </AppShell>
         </TranslationsProvider>
       </body>
     </html>

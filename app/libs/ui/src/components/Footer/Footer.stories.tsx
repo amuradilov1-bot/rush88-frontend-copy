@@ -59,20 +59,4 @@ const meta: Meta<typeof Footer> = {
 export default meta;
 type Story = StoryObj<typeof Footer>;
 
-export const Large: Story = {
-  args: {
-    size: 'lg',
-  },
-};
-
-export const Medium: Story = {
-  args: {
-    size: 'md',
-  },
-};
-
-export const Small: Story = {
-  args: {
-    size: 'sm',
-  },
-};
+export const Large: Story = {};

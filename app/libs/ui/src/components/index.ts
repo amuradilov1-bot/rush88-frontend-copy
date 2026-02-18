@@ -24,6 +24,7 @@ export * from './Chat';
 export * from './Accordion';
 export * from './StaticPages';
 export * from './ErrorPage';
+export * from './Deposit';
 export * from './InputOTP';
 export * from './Spinner';
 export { Pagination as DefaultPagination } from './DataTable/components';
