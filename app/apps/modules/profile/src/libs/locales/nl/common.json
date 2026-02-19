@@ -18,7 +18,24 @@
       "not_selected": "Avatar niet&nbsp;geselecteerd"
     },
     "dashboard": {
-      "level": "Niveau"
+      "level": "Niveau",
+      "statistics": "Statistieken",
+      "bets": "Totaal aantal weddenschappen",
+      "wagered": "Totaal ingezet",
+      "wins": "Totaal aantal overwinningen",
+      "cashback": "Geld terug",
+      "rate": "Cashback-tarief",
+      "amount": "Cashback-bedrag",
+      "payout": "Cashback-uitbetaling",
+      "bonuses": "Bonussen",
+      "spins": "Gratis spins",
+      "coins": "Rush88-munten",
+      "codes": "Actieve promotiecodes",
+      "competitions": "Competities",
+      "tournaments": "Toernooien",
+      "jackpots": "Jackpots",
+      "live": "Live-draad",
+      "store": "Bonuswinkel"
     },
     "referralShare": {
       "title": "Jouw verwijzing",

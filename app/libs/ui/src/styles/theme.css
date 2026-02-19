@@ -33,6 +33,7 @@
   /* Primary palette */
   --color-primary-100: rgb(68, 247, 42);
   --color-primary-200: rgb(60, 214, 35);
+  --color-primary-250: rgb(38, 227, 21);
   --color-primary-300: rgb(59, 213, 41);
   --color-primary-320: rgb(57, 207, 52);
   --color-primary-350: rgb(22, 179, 8);
@@ -40,7 +41,8 @@
   --color-primary-500: rgb(48, 145, 32);
   --color-primary-600: rgb(55, 112, 16);
   --color-primary-700: rgb(25, 80, 17);
-  --color-primary-750: rgb(10, 111, 58);
+  --color-primary-750: rgb(12, 97, 89);
+  --color-primary-770: rgb(10, 111, 58);
   --color-primary-800: rgb(10, 70, 34);
   --color-primary-900: rgb(3, 69, 37);
   --color-primary-1000: rgb(3, 69, 37);
@@ -70,6 +72,7 @@
 
   /* Secondary palette */
   --color-secondary-100: rgb(255, 220, 15);
+  --color-secondary-150: rgb(251, 236, 1);
   --color-secondary-200: rgb(213, 183, 5);
   --color-secondary-300: rgb(195, 159, 0);
   --color-secondary-400: rgb(253, 81, 7);
@@ -230,6 +233,18 @@
     180deg,
     var(--color-brand-form-green-100) 10%,
     var(--color-brand-form-blue-100) 50%
+  );
+
+  --background-image-gradient-form-150: linear-gradient(
+    270deg,
+    var(--color-primary-750, 0.89) 0%,
+    var(--color-tertiary-700) 100%
+  );
+
+  --background-image-gradient-form-150-reverse: linear-gradient(
+    90deg,
+    var(--color-primary-750, 0.89) 0%,
+    var(--color-tertiary-700) 130%
   );
 
   --background-image-gradient-form-200: linear-gradient(
