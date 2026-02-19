@@ -2,17 +2,20 @@ import { useCallback } from 'react';
 import { signIn } from 'next-auth/react';
 import { TFunction } from 'i18next';
 import {
+  ApiError,
   AuthLoginMethod,
   AuthResponse,
   register,
+  sendCode,
   sendOtp,
-  verifyOtp,
+  API_ERROR_CODES,
+  verifyCode,
 } from '@rush88/api';
+import { AUTH_ROUTES } from '@rush88/utils';
 import { UseFormReturn } from 'react-hook-form';
 import { AuthFlowState, AuthMode, AuthSigningProcessMethod } from '../types';
 import { AuthSchema } from '../schemas/auth.schema';
 import { getContactValue, getOtpSendType, getOtpVerifyType } from '../utils';
-import { AUTH_ROUTES } from '@/libs/common/shared/routes';
 import { useAuthFlowStateProps } from './useAuthFlowState';
 import { AuthErrorHandler } from './useAuthErrorHandler';
 
@@ -58,11 +61,11 @@ export const useAuthOperations = ({
     registrationAuthData,
     resetFlow,
   } = authFlowState;
-  const { setSentTo, clearSentTo } = confirmationCode;
-  const { onApiError, onSignInError } = errorHandler;
+  const { sentTo, setSentTo, clearSentTo } = confirmationCode;
+  const { onApiError } = errorHandler;
 
   const redirectToMainApp = useCallback(() => {
-    window.location.href = process.env.NEXT_PUBLIC_RUSH88_APP_URL || '/';
+    window.location.href = window.location.origin;
   }, []);
 
   const performSignIn = useCallback(
@@ -84,22 +87,19 @@ export const useAuthOperations = ({
         redirect: false,
       });
 
-      if (result?.error) {
-        onSignInError(result.error);
-        return false;
+      if (!result || result.error) {
+        const errorCode =
+          result?.code ?? result?.error ?? API_ERROR_CODES.UNKNOWN_ERROR;
+        throw new ApiError(errorCode, errorCode, result?.status);
       }
 
       return true;
     },
-    [onSignInError],
+    [],
   );
 
   const handleSignUpFlow = useCallback(
-    async (
-      values: AuthSchema,
-      contactValue: string | undefined,
-      contactType: ReturnType<typeof getOtpSendType>,
-    ) => {
+    async (values: AuthSchema) => {
       setFlowState(AuthFlowState.registering);
       const authData = await register({
         email: loginMethod === AuthLoginMethod.email ? values.email : undefined,
@@ -109,12 +109,18 @@ export const useAuthOperations = ({
       setRegistrationAuthData(authData);
 
       setFlowState(AuthFlowState.sending_code);
-      await sendOtp(contactValue || '', contactType);
+      const contactValue = getContactValue(loginMethod, values) || sentTo || '';
+      await sendCode(contactValue, loginMethod, {
+        tokenProvider: {
+          getAccessToken: async () => authData?.auth.access_token ?? null,
+          getRefreshToken: async () => authData?.auth.refresh_token ?? null,
+        },
+      });
 
       setSentTo(contactValue);
       setFlowState(AuthFlowState.form);
     },
-    [loginMethod, setFlowState, setRegistrationAuthData, setSentTo],
+    [loginMethod, setFlowState, setRegistrationAuthData, setSentTo, sentTo],
   );
 
   const handleSignInWithPassword = useCallback(
@@ -139,11 +145,11 @@ export const useAuthOperations = ({
       contactType: ReturnType<typeof getOtpSendType>,
     ) => {
       setFlowState(AuthFlowState.sending_code);
-      await sendOtp(contactValue || '', contactType);
+      await sendOtp(contactValue || sentTo || '', contactType);
       setSentTo(contactValue);
       setFlowState(AuthFlowState.form);
     },
-    [setFlowState, setSentTo],
+    [setFlowState, setSentTo, sentTo],
   );
 
   const handleSubmit = useCallback(
@@ -155,7 +161,7 @@ export const useAuthOperations = ({
 
       if (mode === AuthMode.signUp) {
         try {
-          await handleSignUpFlow(values, contactValue, contactType);
+          await handleSignUpFlow(values);
         } catch (error) {
           onApiError(error);
         }
@@ -166,7 +172,11 @@ export const useAuthOperations = ({
         signingProcessMethod === AuthSigningProcessMethod.password;
 
       if (isSignInWithPassword) {
-        await handleSignInWithPassword(values);
+        try {
+          await handleSignInWithPassword(values);
+        } catch (error) {
+          onApiError(error);
+        }
       } else {
         try {
           await handleSignInWithOtp(contactValue, contactType);
@@ -201,7 +211,14 @@ export const useAuthOperations = ({
       contactType: ReturnType<typeof getOtpVerifyType>,
     ) => {
       setFlowState(AuthFlowState.verifying_registration);
-      await verifyOtp(contactValue || '', code, contactType);
+      const accessToken = registrationAuthData?.auth.access_token;
+      const refreshToken = registrationAuthData?.auth.refresh_token;
+      await verifyCode(contactValue || sentTo || '', code, contactType, {
+        tokenProvider: {
+          getAccessToken: async () => accessToken ?? null,
+          getRefreshToken: async () => refreshToken ?? null,
+        },
+      });
 
       setFlowState(AuthFlowState.signing_in);
       const success = await performSignIn({
@@ -212,7 +229,13 @@ export const useAuthOperations = ({
         redirectToMainApp();
       }
     },
-    [setFlowState, performSignIn, registrationAuthData, redirectToMainApp],
+    [
+      setFlowState,
+      performSignIn,
+      registrationAuthData,
+      redirectToMainApp,
+      sentTo,
+    ],
   );
 
   const handleOtpSignInVerify = useCallback(
@@ -247,7 +270,8 @@ export const useAuthOperations = ({
 
         await handleOtpSignInVerify(code, values);
       } catch (error) {
-        onApiError(error);
+        setFlowState(AuthFlowState.form);
+        throw error;
       }
     },
     [
@@ -257,21 +281,33 @@ export const useAuthOperations = ({
       registrationAuthData,
       handleRegistrationVerify,
       handleOtpSignInVerify,
-      onApiError,
+      setFlowState,
     ],
   );
 
   const handleResend = useCallback(async () => {
     const values = form.getValues();
-    const contactValue = getContactValue(loginMethod, values);
+    const contactValue = getContactValue(loginMethod, values) || sentTo || '';
     const contactType = getOtpSendType(loginMethod);
 
     try {
-      await sendOtp(contactValue || '', contactType);
+      if (mode === AuthMode.signUp && registrationAuthData) {
+        const accessToken = registrationAuthData.auth.access_token;
+        const refreshToken = registrationAuthData.auth.refresh_token;
+        await sendCode(contactValue, loginMethod, {
+          tokenProvider: {
+            getAccessToken: async () => accessToken ?? null,
+            getRefreshToken: async () => refreshToken ?? null,
+          },
+        });
+      } else {
+        await sendOtp(contactValue || '', contactType);
+      }
     } catch (error) {
-      onApiError(error);
+      setFlowState(AuthFlowState.form);
+      throw error;
     }
-  }, [form, loginMethod, onApiError]);
+  }, [form, loginMethod, sentTo, setFlowState, registrationAuthData, mode]);
 
   return {
     handleSubmit,

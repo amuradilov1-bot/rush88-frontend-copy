@@ -1,5 +1,5 @@
 import NextAuth, { type NextAuthResult } from 'next-auth';
-import { createAuthConfig } from '@rush88/auth';
+import { createAuthConfig } from '@rush88/auth/server';
 
 // MULTI-ZONE AUTH: Consumer app - read-only session access.
 // Only exports `auth` (not handlers/signIn/signOut) because this app

@@ -1,10 +1,13 @@
 import { createInstance } from 'i18next';
 import resourcesToBackend from 'i18next-resources-to-backend';
 import { initReactI18next } from 'react-i18next/initReactI18next';
+import { isServer } from '@rush88/utils';
 
 import { defaultNS, languages } from './settings';
 
-const runsOnServerSide = typeof window === 'undefined';
+const runsOnServerSide = isServer();
+
+// TODO: unify the settings per app, no we do copy paste per account, rush88 etc. let's unify the settings in some shared package
 
 export default async function initTranslations(
   locale: string,

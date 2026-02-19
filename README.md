@@ -3,10 +3,38 @@
 1. Add `rush88.com` to `/etc/hosts`
 2. Copy [.env.dist](.env.dist.dev) file to `.env` - `cp .env.dist .env`
 3. Copy [rush88/.env.dist](app/apps/rush88/.env.dist) file to `app/apps/rush88/.env` - `cp app/apps/rush88/.env.dist app/apps/rush88/.env`
-4. Run project `docker compose up -d`
-5. Run `bin/nx run-many --target=dev --all`
+4. Copy [accounts/.env.dist](app/apps/modules/account/.env.dist) file to `app/apps/modules/account/.env` - `cp app/apps/modules/account/.env.dist app/apps/modules/account/.env`
+5. Run project `docker compose up -d`
+6. Run `bin/nx run-many --target=dev --all`
    **Note**: If the command exited silently go to docs/docker-compose-not-running.md and follow the troubleshooting steps.
-6. Visit `localhost` or `rush88.com`
+7. Visit `localhost` or `rush88.com`
+
+## Project synchronization
+
+To synchronize our nx monorepo so that our references and configs are up to date and correct we can run:
+
+```bash
+cd app
+npx nx sync
+```
+
+To reset the project to a clean state we can run:
+
+```bash
+cd app
+npx nx reset
+```
+
+or
+
+```bash
+cd app
+npm run sync-monorepo
+```
+
+## Documentation
+
+See the [docs/](./docs/) folder for more information.
 
 ## Commands
 

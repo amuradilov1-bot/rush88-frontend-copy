@@ -22,7 +22,7 @@ describe('signInSchema', () => {
 
           const result = schema.safeParse({
             email: 'test@example.com',
-            password: 'password123',
+            password: 'Password1!',
           });
 
           expect(result.success).toBe(true);
@@ -83,7 +83,7 @@ describe('signInSchema', () => {
           const result = schema.safeParse({
             phone: '+1234567890',
             countryCode: 'US',
-            password: 'password123',
+            password: 'Password1!',
           });
 
           expect(result.success).toBe(true);

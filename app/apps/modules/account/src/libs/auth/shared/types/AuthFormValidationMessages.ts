@@ -5,5 +5,10 @@ export type AuthFormValidationMessages = {
   phoneInvalid: string;
   passwordRequired: string;
   passwordMin: string;
+  passwordMax: string;
+  passwordUppercase: string;
+  passwordLowercase: string;
+  passwordDigit: string;
+  passwordSpecialChar: string;
   countryCodeRequired: string;
 };

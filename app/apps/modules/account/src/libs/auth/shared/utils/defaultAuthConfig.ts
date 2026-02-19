@@ -40,7 +40,8 @@ export const defaultAuthFormTheme: AuthFormTheme = {
     'text-brand-text-100 text-center text-sm sm:text-base',
   verificationBackButtonClassName: 'h-6 w-6 rounded-sm sm:h-10 sm:w-10',
   verificationHeaderClassName: 'flex items-center justify-between gap-1',
-  verificationTitleClassName: 'text-white text-base sm:text-xl font-semibold',
+  verificationTitleClassName:
+    'text-white text-base sm:text-xl font-semibold mx-auto',
 };
 
 export const defaultAuthFormConfig: AuthFormConfig = {

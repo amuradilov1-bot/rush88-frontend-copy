@@ -1,11 +1,11 @@
-import { fetchWrapper } from '../../fetchWrapper';
+import { fetchWrapper } from '../../fetch';
 import { AUTH_API_BASE_URL } from './baseUrl';
-import { AuthLoginMethod, AuthResponse } from './types';
+import { OtpSendType, AuthResponse } from './types';
 
 export async function loginWithOtp(
   emailOrPhone: string,
   otp: string,
-  type: AuthLoginMethod,
+  type: OtpSendType,
 ): Promise<AuthResponse> {
   return fetchWrapper<AuthResponse>(`${AUTH_API_BASE_URL}/auth/otp/login`, {
     method: 'POST',

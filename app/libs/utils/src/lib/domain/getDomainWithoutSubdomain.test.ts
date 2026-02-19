@@ -1,4 +1,4 @@
-import { getDomainWithoutSubdomain } from './domain';
+import { getDomainWithoutSubdomain } from './getDomainWithoutSubdomain';
 
 describe('getDomainWithoutSubdomain', () => {
   it('extracts base domain from subdomain', () => {

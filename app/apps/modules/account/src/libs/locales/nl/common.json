@@ -50,7 +50,8 @@
     "loading": {
       "sendingCode": "Verificatiecode verzenden",
       "signingUp": "Aanmelden",
-      "signingIn": "Inloggen"
+      "signingIn": "Inloggen",
+      "loggingOut": "Uitloggen"
     },
     "legal": {
       "prefix": "Door verbinding te maken, ga je akkoord met de",
@@ -63,8 +64,13 @@
       "emailInvalid": "Voer een geldig e-mailadres in",
       "passwordRequired": "Wachtwoord is verplicht",
       "passwordMin": "Gebruik minimaal 8 tekens",
+      "passwordMax": "Gebruik maximaal 128 tekens",
+      "passwordUppercase": "Gebruik minstens één hoofdletter",
+      "passwordLowercase": "Gebruik minstens één kleine letter",
+      "passwordDigit": "Gebruik minstens één cijfer",
+      "passwordSpecialChar": "Gebruik minstens één speciaal teken",
       "codeRequired": "Verificatiecode is verplicht",
-      "codeInvalid": "Voer een geldige 6-cijferige code in",
+      "codeInvalid": "Voer een geldige code van 6 tekens in",
       "phoneRequired": "Telefoonnummer is verplicht",
       "phoneInvalid": "Voer een geldig telefoonnummer in",
       "countryCodeRequired": "Land is verplicht"
@@ -86,19 +92,6 @@
       "trustWallet": "Trust Wallet",
       "coinbase": "Coinbase Wallet",
       "allWallet": "All Wallet"
-    },
-    "errors": {
-      "VALIDATION_ERROR": "De {{contact}} is al in gebruik",
-      "AUTH_REGISTER": "Je kunt je niet registreren met dit {{contact}}",
-      "AUTH_FAILED": "Ongeldige inloggegevens",
-      "USER_BLOCKED": "Gebruiker is geblokkeerd",
-      "2FA_REQUIRED": "Tweefactorauthenticatie is vereist",
-      "TOKEN_INVALID": "De opgegeven token is ongeldig of verlopen",
-      "2FA_INVALID": "De tweefactorauthenticatiecode is ongeldig",
-      "TOKEN_EXPIRED": "De opgegeven token is verlopen",
-      "UNKNOWN_ERROR": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw.",
-      "E_SOMETHING_WENT_WRONG": "Er is iets misgegaan. Probeer het later opnieuw.",
-      "CredentialsSignin": "Inloggen mislukt. Controleer je inloggegevens."
     }
   }
 }

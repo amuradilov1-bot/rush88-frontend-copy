@@ -1,0 +1,23 @@
+{
+  "errors": {
+    "VALIDATION_ERROR": "The {{contact}} has already been taken",
+    "AUTH_REGISTER": "You cannot register with this {{contact}}",
+    "AUTH_FAILED": "Invalid credentials",
+    "USER_BLOCKED": "User is blocked",
+    "2FA_REQUIRED": "Two-factor authentication is required",
+    "TOKEN_INVALID": "The provided token is invalid or has expired",
+    "2FA_INVALID": "The two-factor authentication code is invalid",
+    "TOKEN_EXPIRED": "The provided token has expired",
+    "UNKNOWN_ERROR": "An unexpected error occurred. Please try again later.",
+    "E_SOMETHING_WENT_WRONG": "Something went wrong. Please try again later.",
+    "CredentialsSignin": "Sign in failed. Check your credentials.",
+    "ALREADY_VERIFIED": "Already verified",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+    "CODE_INVALID": "Invalid verification code",
+    "CODE_EXPIRED": "Verification code has expired",
+    "NO_PHONE": "No phone number associated with this account",
+    "invalid_grant": "Sign in failed. Check your credentials.",
+    "REQUEST_TIMEOUT": "The request timed out. Please try again.",
+    "REQUEST_ABORTED": "The request was aborted. Please try again."
+  }
+}

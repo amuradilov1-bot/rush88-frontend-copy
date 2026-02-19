@@ -1,6 +1,9 @@
 import { useState, useCallback } from 'react';
 import type { AuthResponse } from '@rush88/api';
+import { useStateWithSessionStorage } from '@rush88/hooks';
 import { AuthFlowState } from '../types/AuthFlowState';
+
+const REGISTRATION_AUTH_DATA_KEY = 'registrationAuthData';
 
 export type useAuthFlowStateProps = {
   flowState: AuthFlowState;
@@ -12,14 +15,19 @@ export type useAuthFlowStateProps = {
 
 export const useAuthFlowState = (): useAuthFlowStateProps => {
   const [flowState, setFlowState] = useState<AuthFlowState>(AuthFlowState.form);
-  const [registrationAuthData, setRegistrationAuthData] = useState<
-    AuthResponse | undefined
-  >(undefined);
+  const [
+    registrationAuthData,
+    setRegistrationAuthData,
+    removeRegistrationAuthData,
+  ] = useStateWithSessionStorage<AuthResponse | undefined>(
+    REGISTRATION_AUTH_DATA_KEY,
+    undefined,
+  );
 
   const resetFlow = useCallback(() => {
     setFlowState(AuthFlowState.form);
-    setRegistrationAuthData(undefined);
-  }, []);
+    removeRegistrationAuthData();
+  }, [removeRegistrationAuthData]);
 
   return {
     flowState,

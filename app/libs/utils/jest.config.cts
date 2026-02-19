@@ -11,7 +11,7 @@ swcJestConfig.swcrc = false;
 module.exports = {
   displayName: '@rush88/utils',
   preset: '../../jest.preset.js',
-  testEnvironment: 'node',
+  testEnvironment: 'jsdom',
   transform: {
     '^.+\\.[tj]s$': ['@swc/jest', swcJestConfig],
   },

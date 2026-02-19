@@ -13,7 +13,8 @@
     "format:check": "nx format:check",
     "i18n-parse": "cd apps/rush88 && i18next 'src/**/*.{ts,tsx}' 'src/app/**/*.{ts,tsx}' -c i18next-parser.config.js && node src/libs/locales/scripts/generateLocaleBarrel.js",
     "storybook": "npx nx storybook ui",
-    "clean": "rimraf --glob '**/node_modules' '**/.*next' '**/dist' '**/.*nx' && npm install"
+    "clean": "rimraf --glob '**/node_modules' '**/.*next' '**/dist' '**/.*nx' && npm install",
+    "sync-monorepo": "npx nx sync"
   },
   "private": true,
   "dependencies": {
@@ -26,6 +27,8 @@
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.4",
     "@radix-ui/react-tabs": "^1.1.13",
+    "@tanstack/react-query": "^5.90.20",
+    "@tanstack/react-query-devtools": "^5.91.3",
     "@tanstack/react-table": "^8.21.3",
     "cmdk": "^1.1.1",
     "emoji-picker-react": "^4.16.1",
@@ -36,7 +39,8 @@
     "next-auth": "^5.0.0-beta.30",
     "react": "19.2.4",
     "react-country-flag": "^3.1.0",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.28.6",

@@ -1,4 +1,4 @@
-import { ApiError } from './ApiError';
+import { ApiError, isApiError } from './ApiError';
 
 describe('ApiError', () => {
   it('creates error with properties', () => {
@@ -56,5 +56,24 @@ describe('ApiError', () => {
     const error = new ApiError('', 'EMPTY', 0);
     expect(error.message).toBe('');
     expect(error.status).toBe(0);
+  });
+});
+
+describe('isApiError', () => {
+  it('returns true for ApiError instances', () => {
+    const error = new ApiError('test', 'TEST_CODE', 400);
+    expect(isApiError(error)).toBe(true);
+  });
+
+  it('returns false for generic Error instances', () => {
+    expect(isApiError(new Error('test'))).toBe(false);
+  });
+
+  it('returns false for non-error values', () => {
+    expect(isApiError(null)).toBe(false);
+    expect(isApiError(undefined)).toBe(false);
+    expect(isApiError('string')).toBe(false);
+    expect(isApiError(42)).toBe(false);
+    expect(isApiError({})).toBe(false);
   });
 });

@@ -1,0 +1,12 @@
+{
+  "name": "error-handling",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/error-handling/src",
+  "projectType": "library",
+  "tags": ["type:error-handling"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {}
+  }
+}

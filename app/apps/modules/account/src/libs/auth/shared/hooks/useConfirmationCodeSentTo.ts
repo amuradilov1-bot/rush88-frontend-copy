@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 const CONFIRMATION_CODE_SENT_TO_PARAM = 'confirmationCodeSentTo';
@@ -9,14 +9,15 @@ export const useConfirmationCodeSentTo = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const confirmationCodeSentTo = useMemo(() => {
+  const [localSentTo, setLocalSentTo] = useState<string | null>(() => {
     const rawValue = searchParams.get(CONFIRMATION_CODE_SENT_TO_PARAM);
     return rawValue ? decodeURIComponent(rawValue) : null;
-  }, [searchParams]);
+  });
 
   const setConfirmationCodeSentTo = useCallback(
     (value: string | null | undefined) => {
       if (!value) return;
+      setLocalSentTo(value);
       const params = new URLSearchParams(searchParams.toString());
       params.set(CONFIRMATION_CODE_SENT_TO_PARAM, encodeURIComponent(value));
       router.push(`?${params.toString()}`);
@@ -26,6 +27,8 @@ export const useConfirmationCodeSentTo = () => {
 
   const clearConfirmationCodeSentTo = useCallback(
     (redirectTo?: string) => {
+      setLocalSentTo(null);
+
       if (redirectTo) {
         router.push(redirectTo);
         return;
@@ -40,7 +43,7 @@ export const useConfirmationCodeSentTo = () => {
   );
 
   return {
-    sentTo: confirmationCodeSentTo,
+    sentTo: localSentTo,
     setSentTo: setConfirmationCodeSentTo,
     clearSentTo: clearConfirmationCodeSentTo,
   };

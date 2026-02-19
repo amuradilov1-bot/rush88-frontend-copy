@@ -1,7 +1,6 @@
 'use client';
 
 import { Controller, useFormContext } from 'react-hook-form';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { Field } from './Field';
 import { InputOTP } from '../../InputOTP';
 import { ErrorMessageProps } from './Field/ErrorMessage';
@@ -41,7 +40,6 @@ export const AuthCodeInput = ({
           render={({ field }) => (
             <InputOTP.Root
               maxLength={length}
-              pattern={REGEXP_ONLY_DIGITS}
               value={field.value ?? ''}
               onChange={field.onChange}
               autoFocus

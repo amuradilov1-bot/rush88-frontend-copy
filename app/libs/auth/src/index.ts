@@ -1,5 +1,5 @@
-export { createAuthConfig } from './lib/config';
-export type { AuthConfigOptions } from './lib/config';
+import './lib/next-auth';
+
 export { createCookieConfig } from './lib/cookies';
-export { getDomainWithoutSubdomain } from './lib/domain';
-export type { CredentialsInput, Session, User } from './lib/types';
+export type { CredentialsInput } from './lib/types';
+export type { User, Session } from 'next-auth';

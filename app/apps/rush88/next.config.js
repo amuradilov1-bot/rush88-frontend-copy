@@ -15,6 +15,7 @@ const AccountModule = {
       source: '/register',
       destination: `${ACCOUNT_APP_URL}/account/register`,
     },
+    { source: '/logout', destination: `${ACCOUNT_APP_URL}/account/logout` },
   ],
 
   /** Proxies all /account/* requests to the account module. */

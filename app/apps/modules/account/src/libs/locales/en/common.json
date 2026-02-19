@@ -50,7 +50,8 @@
     "loading": {
       "sendingCode": "Sending verification code",
       "signingUp": "Signing Up",
-      "signingIn": "Signing In"
+      "signingIn": "Signing In",
+      "loggingOut": "Logging Out"
     },
     "legal": {
       "prefix": "By connecting, you agree to the",
@@ -63,8 +64,13 @@
       "emailInvalid": "Enter a valid email address",
       "passwordRequired": "Password is required",
       "passwordMin": "Use at least 8 characters",
+      "passwordMax": "Use no more than 128 characters",
+      "passwordUppercase": "Include at least one uppercase letter",
+      "passwordLowercase": "Include at least one lowercase letter",
+      "passwordDigit": "Include at least one number",
+      "passwordSpecialChar": "Include at least one special character",
       "codeRequired": "Verification code is required",
-      "codeInvalid": "Enter a valid 6-digit code",
+      "codeInvalid": "Enter a valid 6-character code",
       "phoneRequired": "Phone number is required",
       "phoneInvalid": "Enter a valid phone number",
       "countryCodeRequired": "Country is required"
@@ -86,19 +92,6 @@
       "trustWallet": "Trust Wallet",
       "coinbase": "Coinbase Wallet",
       "allWallet": "All Wallet"
-    },
-    "errors": {
-      "VALIDATION_ERROR": "The {{contact}} has already been taken",
-      "AUTH_REGISTER": "You cannot register with this {{contact}}",
-      "AUTH_FAILED": "Invalid credentials",
-      "USER_BLOCKED": "User is blocked",
-      "2FA_REQUIRED": "Two-factor authentication is required",
-      "TOKEN_INVALID": "The provided token is invalid or has expired",
-      "2FA_INVALID": "The two-factor authentication code is invalid",
-      "TOKEN_EXPIRED": "The provided token has expired",
-      "UNKNOWN_ERROR": "An unexpected error occurred. Please try again later.",
-      "E_SOMETHING_WENT_WRONG": "Something went wrong. Please try again later.",
-      "CredentialsSignin": "Sign in failed. Check your credentials."
     }
   }
 }
