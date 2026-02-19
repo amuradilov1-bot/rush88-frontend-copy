@@ -18,7 +18,24 @@
       "not selected": "Avatar not&nbsp;selected"
     },
     "dashboard": {
-      "level": "Level"
+      "level": "Level",
+      "statistics": "Statistics",
+      "bets": "Total Bets",
+      "wagered": "Total Wagered",
+      "wins": "Total Wins",
+      "cashback": "Cashback",
+      "rate": "Cashback rate",
+      "amount": "Cashback Amount",
+      "payout": "Cashback Payout",
+      "bonuses": "Bonuses",
+      "spins": "Free Spins",
+      "coins": "Rush88 Coins",
+      "codes": "Active Promo Codes",
+      "competitions": "Competitions",
+      "tournaments": "Tournaments",
+      "jackpots": "Jackpots",
+      "live": "Live Wire",
+      "store": "Bonus Store"
     },
     "referralShare": {
       "title": "Your Referral",
