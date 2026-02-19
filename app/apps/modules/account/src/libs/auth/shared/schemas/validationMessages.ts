@@ -5,7 +5,12 @@ export const DEFAULT_VALIDATION_MESSAGES = {
   phoneInvalid: 'Enter a valid phone number',
   passwordRequired: 'Password is required',
   passwordMin: 'Use at least 8 characters',
+  passwordMax: 'Use no more than 128 characters',
+  passwordUppercase: 'Include at least one uppercase letter',
+  passwordLowercase: 'Include at least one lowercase letter',
+  passwordDigit: 'Include at least one number',
+  passwordSpecialChar: 'Include at least one special character',
   countryCodeRequired: 'Country is required',
   codeRequired: 'Verification code is required',
-  codeInvalid: 'Enter a valid code',
+  codeInvalid: 'Enter a valid alphanumeric code',
 } as const;

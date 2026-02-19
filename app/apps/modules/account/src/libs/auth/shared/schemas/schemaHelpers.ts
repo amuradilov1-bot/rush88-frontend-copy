@@ -16,6 +16,17 @@ export const getPasswordSchema = (
       messages?.passwordRequired ??
       DEFAULT_VALIDATION_MESSAGES.passwordRequired,
     minLength: messages?.passwordMin ?? DEFAULT_VALIDATION_MESSAGES.passwordMin,
+    maxLength: messages?.passwordMax ?? DEFAULT_VALIDATION_MESSAGES.passwordMax,
+    uppercase:
+      messages?.passwordUppercase ??
+      DEFAULT_VALIDATION_MESSAGES.passwordUppercase,
+    lowercase:
+      messages?.passwordLowercase ??
+      DEFAULT_VALIDATION_MESSAGES.passwordLowercase,
+    digit: messages?.passwordDigit ?? DEFAULT_VALIDATION_MESSAGES.passwordDigit,
+    specialChar:
+      messages?.passwordSpecialChar ??
+      DEFAULT_VALIDATION_MESSAGES.passwordSpecialChar,
   });
 
 export const getOptionalPasswordSchema = (

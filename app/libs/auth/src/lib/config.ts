@@ -1,8 +1,20 @@
-import type { NextAuthConfig } from 'next-auth';
+import 'server-only';
+import type { NextAuthConfig, User } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { createCookieConfig } from './cookies';
-import type { AuthTokens, CredentialsInput, User } from './types';
+import {
+  API_ERROR_CODES,
+  AuthenticationError,
+  refreshAccessToken,
+} from '@rush88/api';
+import type { CredentialsInput } from './types';
 import { headers } from 'next/headers';
+import {
+  getOriginFromHeaders,
+  getHostFromHeaders,
+  AUTH_ROUTES,
+  getExpiresAt,
+} from '@rush88/utils';
 
 export type AuthConfigOptions = {
   isAuthApp: boolean;
@@ -24,7 +36,9 @@ const DAY_1 = 24 * 60 * 60;
 export async function createAuthConfig(
   options: AuthConfigOptions,
 ): Promise<NextAuthConfig> {
-  const hostname = (await headers()).get('host') || 'localhost';
+  const reqHeaders = await headers();
+  const hostname = getHostFromHeaders(reqHeaders);
+  const origin = getOriginFromHeaders(reqHeaders);
   const { isAuthApp, authorizeHandler } = options;
 
   // MULTI-ZONE AUTH: Only auth app gets CredentialsProvider.
@@ -43,7 +57,9 @@ export async function createAuthConfig(
           },
           async authorize(credentials) {
             if (!authorizeHandler) {
-              throw new Error('authorizeHandler is required for auth app');
+              throw new AuthenticationError(
+                'authorizeHandler is required for auth app',
+              );
             }
 
             const user = await authorizeHandler({
@@ -64,52 +80,104 @@ export async function createAuthConfig(
     providers,
     cookies: createCookieConfig(hostname),
     pages: {
-      signIn: '/login',
-      error: '/login',
+      signIn: AUTH_ROUTES.LOGIN,
+      error: AUTH_ROUTES.LOGIN,
     },
     callbacks: {
+      /**
+       * This function is called whenever next-auth needs to redirect.
+       * Ensures all redirects stay within the same origin for security, while allowing relative paths.
+       * For example, user will be redirected to https://rush88.com/login instead of /login
+       * which will allow us to keep users on the same casino (domain) that they used.
+       */
+      async redirect({ url }) {
+        if (url.startsWith('/')) return `${origin}${url}`;
+        try {
+          if (new URL(url).origin === origin) return url;
+        } catch {
+          return origin;
+        }
+        return origin;
+      },
       // MULTI-ZONE AUTH: JWT callback runs on login (auth app) AND session read (all apps).
       // Copies user data + tokens into JWT on login; token already contains data on subsequent reads.
-      jwt({ token, user }) {
+      // Also handles proactive token refresh when access token expires.
+      async jwt({ token, user, trigger, session }) {
+        /**
+         * Whenever we update the session (e.g. after refreshing tokens or calling update() from useSession),
+         * we get a trigger 'update' with the latest session data.
+         * We need to update the server-side token with the new session data to keep them in sync.
+         */
+        if (trigger === 'update' && session?.auth) {
+          token.auth = session.auth;
+          return token;
+        }
+
+        // Initial sign in - store user data and compute accessTokenExpires
         if (user) {
           token.id = user.id;
           token.email = user.email;
-          token.phone = (user as User).phone;
-          token.auth = (user as User).auth;
-          token.name = (user as User).name;
-          token.firstName = (user as User).firstName;
-          token.lastName = (user as User).lastName;
-          token.language = (user as User).language;
-          token.kycLevelType = (user as User).kycLevelType;
-          token.blocked = (user as User).blocked;
-          token.avatar = (user as User).avatar;
+          token.phone = user.phone;
+          token.auth = {
+            ...user.auth,
+            accessTokenExpires: getExpiresAt(user.auth?.expiresIn ?? 3600),
+          };
+          token.name = user.name;
+          token.firstName = user.firstName;
+          token.lastName = user.lastName;
+          token.language = user.language;
+          token.kycLevelType = user.kycLevelType;
+          token.blocked = user.blocked;
+          token.avatar = user.avatar;
+          return token;
         }
-        return token;
+
+        const auth = token.auth;
+        const currentTimestamp = Date.now();
+        const accessTokenExpiresAt = auth?.accessTokenExpires ?? 0;
+        const isAccessTokenValid = currentTimestamp < accessTokenExpiresAt;
+
+        if (isAccessTokenValid) {
+          return token;
+        }
+
+        const refreshToken = auth?.refreshToken;
+        if (!refreshToken) {
+          return { ...token, error: API_ERROR_CODES.REFRESH_ACCESS_TOKEN };
+        }
+
+        let newTokens = null;
+        try {
+          newTokens = await refreshAccessToken(refreshToken);
+        } catch {
+          newTokens = null;
+        }
+
+        if (!newTokens) {
+          return { ...token, error: API_ERROR_CODES.REFRESH_ACCESS_TOKEN };
+        }
+
+        return {
+          ...token,
+          auth: newTokens,
+          error: undefined,
+        };
       },
       // MULTI-ZONE AUTH: Session callback runs on every auth() call.
       // Extracts user data + tokens from JWT into session object for app consumption.
       session({ session, token }) {
         if (token && session.user) {
-          (session.user as { id: string }).id = token.id as string;
-          (session.user as { email?: string | null }).email =
-            (token.email as string | undefined) ?? null;
-          (session.user as User).phone = token.phone as string | undefined;
-          (session.user as User).auth = token.auth as AuthTokens | undefined;
-          (session.user as User).name = token.name as string | undefined;
-          (session.user as User).firstName = token.firstName as
-            | string
-            | undefined;
-          (session.user as User).lastName = token.lastName as
-            | string
-            | undefined;
-          (session.user as User).language = token.language as
-            | string
-            | undefined;
-          (session.user as User).kycLevelType = token.kycLevelType as
-            | string
-            | undefined;
-          (session.user as User).blocked = token.blocked as boolean | undefined;
-          (session.user as User).avatar = token.avatar as string | undefined;
+          session.user.id = token.id as string;
+          session.user.email = token.email ?? '';
+          session.user.phone = token.phone;
+          session.user.auth = token.auth;
+          session.user.name = token.name;
+          session.user.firstName = token.firstName;
+          session.user.lastName = token.lastName;
+          session.user.language = token.language;
+          session.user.kycLevelType = token.kycLevelType;
+          session.user.blocked = token.blocked;
+          session.user.avatar = token.avatar;
         }
         return session;
       },

@@ -19,9 +19,12 @@
     "target": "es2022",
     "customConditions": ["@rush88/source"],
     "paths": {
+      "@rush88/shared-types": ["libs/shared-types/src/index.ts"],
+      "@rush88/shared-types/*": ["libs/shared-types/src/*"],
       "@rush88/api": ["libs/api/src/index.ts"],
       "@rush88/api/*": ["libs/api/src/*"],
       "@rush88/auth": ["libs/auth/src/index.ts"],
+      "@rush88/auth/server": ["libs/auth/src/server.ts"],
       "@rush88/auth/*": ["libs/auth/src/*"],
       "@rush88/hooks": ["libs/hooks/src/index.ts"],
       "@rush88/hooks/*": ["libs/hooks/src/*"],
@@ -31,6 +34,8 @@
       "@rush88/utils/*": ["libs/utils/src/*"],
       "@rush88/layouts": ["libs/layouts/src/index.ts"],
       "@rush88/layouts/*": ["libs/layouts/src/*"],
+      "@rush88/error-handling": ["libs/error-handling/src/index.ts"],
+      "@rush88/error-handling/*": ["libs/error-handling/src/*"],
       "@rush88/rush88/*": ["apps/rush88/src/*"]
     }
   }

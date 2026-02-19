@@ -53,16 +53,19 @@
       "path": "../../../libs/hooks"
     },
     {
+      "path": "../../../libs/error-handling"
+    },
+    {
       "path": "../../../libs/utils"
     },
     {
       "path": "../../../libs/ui"
     },
     {
-      "path": "../../../libs/api"
+      "path": "../../../libs/auth"
     },
     {
-      "path": "../../../libs/auth"
+      "path": "../../../libs/api"
     },
     {
       "path": "../../../libs/theme"

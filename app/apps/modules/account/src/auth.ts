@@ -1,11 +1,13 @@
 import NextAuth, { CredentialsSignin, NextAuthResult } from 'next-auth';
-import { createAuthConfig, type User } from '@rush88/auth';
+import { createAuthConfig } from '@rush88/auth/server';
+import type { User } from '@rush88/auth';
 import {
   loginWithPassword,
   loginWithOtp,
   type AuthResponse,
-  ApiError,
-  UNKNOWN_ERROR,
+  API_ERROR_CODES,
+  OtpSendType,
+  isApiError,
 } from '@rush88/api';
 
 export class BackendAuthError extends CredentialsSignin {
@@ -39,6 +41,10 @@ function mapAuthResponseToUser(result: AuthResponse): User {
   };
 }
 
+function isValidPayload(payload: string | undefined): payload is string {
+  return Boolean(payload && payload !== 'undefined');
+}
+
 // MULTI-ZONE AUTH: This is the ONLY app that creates sessions.
 // All other apps (rush88, etc.) use isAuthApp: false = read-only access.
 const nextAuth = NextAuth(async () => {
@@ -50,23 +56,23 @@ const nextAuth = NextAuth(async () => {
     // User data is encoded into JWT and stored in shared session cookie.
     authorizeHandler: async ({ email, phone, password, otp, authData }) => {
       const identifier = email || phone || '';
-      const identifierType = email ? 'email' : 'phone';
+      const identifierType = email ? OtpSendType.Mail : OtpSendType.Sms;
 
       try {
         // Pre-authenticated (register flow passes auth data directly)
-        if (authData && authData !== 'undefined') {
+        if (isValidPayload(authData)) {
           const parsed: AuthResponse = JSON.parse(authData);
           return mapAuthResponseToUser(parsed);
         }
 
         // OTP-based login
-        if (otp && otp !== 'undefined') {
+        if (isValidPayload(otp)) {
           const result = await loginWithOtp(identifier, otp, identifierType);
           return mapAuthResponseToUser(result);
         }
 
         // Password-based login
-        if (password && password !== 'undefined') {
+        if (isValidPayload(password)) {
           const result = await loginWithPassword(identifier, password);
           return mapAuthResponseToUser(result);
         }
@@ -74,10 +80,10 @@ const nextAuth = NextAuth(async () => {
         return null;
       } catch (error) {
         // TODO: Add logging service
-        if (error instanceof ApiError) {
+        if (isApiError(error)) {
           throw new BackendAuthError(
             error.message,
-            error.code || UNKNOWN_ERROR,
+            error.code || API_ERROR_CODES.UNKNOWN_ERROR,
           );
         }
         throw new CredentialsSignin();

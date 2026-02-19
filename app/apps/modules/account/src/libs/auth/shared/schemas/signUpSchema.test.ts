@@ -17,7 +17,7 @@ describe('signUpSchema', () => {
 
         const result = schema.safeParse({
           email: 'test@example.com',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(true);
@@ -28,7 +28,7 @@ describe('signUpSchema', () => {
 
         const result = schema.safeParse({
           email: 'user@domain.org',
-          password: 'securepassword',
+          password: 'Secure1!pass',
           phone: '+1234567890',
           countryCode: 'US',
         });
@@ -43,7 +43,7 @@ describe('signUpSchema', () => {
 
         const result = schema.safeParse({
           email: 'not-an-email',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);
@@ -61,7 +61,7 @@ describe('signUpSchema', () => {
         const schema = createEmailSchema();
 
         const result = schema.safeParse({
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);
@@ -156,7 +156,7 @@ describe('signUpSchema', () => {
         const result = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(true);
@@ -168,7 +168,7 @@ describe('signUpSchema', () => {
         const result = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'PH',
-          password: 'securepassword',
+          password: 'Secure1!pass',
           email: 'optional@email.com',
         });
 
@@ -183,7 +183,7 @@ describe('signUpSchema', () => {
         const result = schema.safeParse({
           phone: 'invalid-phone',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);
@@ -203,7 +203,7 @@ describe('signUpSchema', () => {
         const result = schema.safeParse({
           phone: '',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);
@@ -224,7 +224,7 @@ describe('signUpSchema', () => {
 
         const result = schema.safeParse({
           phone: '+1234567890',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);
@@ -242,7 +242,7 @@ describe('signUpSchema', () => {
         const result = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'U',
-          password: 'password123',
+          password: 'Password1!',
         });
 
         expect(result.success).toBe(false);

@@ -1,5 +1,5 @@
 import type { CookiesOptions } from '@auth/core/types';
-import { getDomainWithoutSubdomain } from './domain';
+import { getDomainWithoutSubdomain } from '@rush88/utils';
 
 /**
  * Create cookie configuration for NextAuth that enables session sharing

@@ -1,13 +1,15 @@
 'use client';
 
 import { useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, Form, Text, cn } from '@rush88/ui';
 import { isValidPhoneNumber, parsePhoneNumber } from '@rush88/utils';
-
+import { getErrorMessage } from '@rush88/error-handling';
 import { useCountdown } from '@rush88/hooks';
 import { AuthFormTexts, AuthFormTheme } from './types';
 import { getVerificationCodeSchema } from '@/libs/auth/shared/schemas';
 import { VerificationLayout } from './VerificationLayout';
+import { SlideTransition } from '../SlideTransition';
 
 const CODE_LENGTH = 6;
 
@@ -20,6 +22,7 @@ type VerificationCodeScreenProps = {
   texts: Partial<AuthFormTexts>;
   theme: Partial<AuthFormTheme>;
   title: string;
+  loadingContent?: React.ReactNode;
 };
 
 export const VerificationCodeScreen = ({
@@ -31,10 +34,13 @@ export const VerificationCodeScreen = ({
   texts,
   theme,
   title,
+  loadingContent,
 }: VerificationCodeScreenProps) => {
+  const { t } = useTranslation(['common']);
   const { seconds, isFinished, restart } = useCountdown(59);
 
   const form = Form.useForm({
+    shouldUnregister: false,
     zodSchema: getVerificationCodeSchema(CODE_LENGTH, {
       required: texts.validationCodeRequired ?? '',
       invalid: texts.validationCodeInvalid ?? '',
@@ -47,11 +53,25 @@ export const VerificationCodeScreen = ({
 
   const authInputCode = form.watch('code');
 
+  const setCodeError = useCallback(
+    (error: unknown) => {
+      form.setError('code', {
+        type: 'manual',
+        message: getErrorMessage(error, t),
+      });
+    },
+    [form, t],
+  );
+
   const handleSubmit = useCallback(
     async ({ code }: { code: string }) => {
-      await onVerify(code);
+      try {
+        await onVerify(code);
+      } catch (error) {
+        setCodeError(error);
+      }
     },
-    [onVerify],
+    [onVerify, setCodeError],
   );
 
   useEffect(
@@ -65,7 +85,11 @@ export const VerificationCodeScreen = ({
 
   const handleResend = async () => {
     restart();
-    await onResend?.();
+    try {
+      await onResend?.();
+    } catch (error) {
+      setCodeError(error);
+    }
   };
 
   const formatContact = () => {
@@ -78,59 +102,65 @@ export const VerificationCodeScreen = ({
 
   const resendText = isFinished ? null : texts.resendCountdown?.(seconds);
 
+  const animationViewKey = loadingContent ? 'loading' : 'code-input';
+
   return (
-    <VerificationLayout
-      title={title}
-      onBack={onBack}
-      onClose={onClose}
-      backAriaLabel={texts.backAriaLabel}
-      closeAriaLabel={texts.closeButtonAriaLabel}
-      theme={theme}
-    >
-      <Form.Provider form={form} onSubmit={handleSubmit}>
-        <div className="flex flex-col items-center gap-3.5 sm:gap-7.5">
-          <Text
-            variant="bodySm"
-            className={cn(theme.verificationInstructionClassName)}
-          >
-            {texts.verificationInstruction}
-          </Text>
-          <Text
-            variant="bodySm"
-            className={cn(theme.verificationContactClassName)}
-          >
-            {formatContact()}
-          </Text>
-        </div>
-
-        <div className="my-3.5 flex justify-center sm:my-7.5">
-          <Form.AuthCodeInput name="code" length={CODE_LENGTH} />
-        </div>
-
-        <Form.Submit
-          variant="primary"
-          className={cn(theme.verificationButtonClassName)}
+    <SlideTransition viewKey={animationViewKey}>
+      {loadingContent ?? (
+        <VerificationLayout
+          title={title}
+          onBack={onBack}
+          onClose={onClose}
+          backAriaLabel={texts.backAriaLabel}
+          closeAriaLabel={texts.closeButtonAriaLabel}
+          theme={theme}
         >
-          {texts.verifyButton}
-        </Form.Submit>
+          <Form.Provider form={form} onSubmit={handleSubmit}>
+            <div className="flex flex-col items-center gap-3.5 sm:gap-7.5">
+              <Text
+                variant="bodySm"
+                className={cn(theme.verificationInstructionClassName)}
+              >
+                {texts.verificationInstruction}
+              </Text>
+              <Text
+                variant="bodySm"
+                className={cn(theme.verificationContactClassName)}
+              >
+                {formatContact()}
+              </Text>
+            </div>
 
-        <div className="flex w-full justify-center">
-          {isFinished ? (
-            <Button
-              variant="transparent"
-              type="button"
-              onClick={handleResend}
-              className="text-primary-1400 my-auto text-sm underline"
+            <div className="my-3.5 flex justify-center sm:my-7.5">
+              <Form.AuthCodeInput name="code" length={CODE_LENGTH} />
+            </div>
+
+            <Form.Submit
+              variant="primary"
+              className={cn(theme.verificationButtonClassName)}
             >
-              {texts.resendLink}
-            </Button>
-          ) : (
-            <span className="text-brand-text-100 my-auto w-full text-center text-sm">
-              {resendText}
-            </span>
-          )}
-        </div>
-      </Form.Provider>
-    </VerificationLayout>
+              {texts.verifyButton}
+            </Form.Submit>
+
+            <div className="flex w-full justify-center">
+              {isFinished ? (
+                <Button
+                  variant="transparent"
+                  type="button"
+                  onClick={handleResend}
+                  className="text-primary-1400 my-auto text-sm underline"
+                >
+                  {texts.resendLink}
+                </Button>
+              ) : (
+                <span className="text-brand-text-100 my-auto w-full text-center text-sm">
+                  {resendText}
+                </span>
+              )}
+            </div>
+          </Form.Provider>
+        </VerificationLayout>
+      )}
+    </SlideTransition>
   );
 };

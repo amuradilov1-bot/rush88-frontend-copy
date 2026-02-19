@@ -18,5 +18,5 @@ export function getRequiredVerificationCodeValidator(
       required_error: messages.required,
     })
     .length(length, messages.invalid)
-    .regex(/^\d+$/, messages.invalid);
+    .regex(/^[a-zA-Z0-9]+$/, messages.invalid);
 }

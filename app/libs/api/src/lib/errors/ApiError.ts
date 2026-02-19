@@ -19,7 +19,12 @@ export class ApiError extends Error {
     public status: number,
     public response?: ApiErrorResponse,
   ) {
+    // TODO: Log the error to an external service like Sentry
     super(message);
     this.name = 'ApiError';
   }
 }
+
+export const isApiError = (error: unknown): error is ApiError => {
+  return error instanceof ApiError;
+};

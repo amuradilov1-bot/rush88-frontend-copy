@@ -32,6 +32,7 @@ export type VerificationCodeTexts = {
 };
 
 export type AuthFormTexts = {
+  loggingOut: string;
   emailLabel: string;
   phoneLabel: string;
   passwordLabel: string;
@@ -54,6 +55,11 @@ export type AuthFormTexts = {
   validationEmailInvalid: string;
   validationPasswordRequired: string;
   validationPasswordMin: string;
+  validationPasswordMax: string;
+  validationPasswordUppercase: string;
+  validationPasswordLowercase: string;
+  validationPasswordDigit: string;
+  validationPasswordSpecialChar: string;
   validationPhoneRequired: string;
   validationPhoneInvalid: string;
   validationCountryCodeRequired: string;

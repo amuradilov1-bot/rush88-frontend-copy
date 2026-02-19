@@ -1,4 +1,5 @@
 import { SessionProvider } from 'next-auth/react';
+import { QueryProvider } from '@rush88/api';
 import './global.css';
 
 export const metadata = {
@@ -14,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SessionProvider>{children}</SessionProvider>
+        <SessionProvider>
+          <QueryProvider>{children}</QueryProvider>
+        </SessionProvider>
       </body>
     </html>
   );

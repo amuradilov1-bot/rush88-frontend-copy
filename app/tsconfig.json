@@ -41,6 +41,12 @@
     },
     {
       "path": "./libs/api"
+    },
+    {
+      "path": "./libs/shared-types"
+    },
+    {
+      "path": "./libs/error-handling"
     }
   ],
   "ts-node": {

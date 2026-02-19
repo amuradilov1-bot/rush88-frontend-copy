@@ -1,21 +1,16 @@
 # Native Binary Corruption Debugging
 
-## Problem
+## Problem when running commands inside Docker containers
 
-Exit code 135 or silent failures when running commands inside Alpine Docker containers. Cause: native binaries (`*-linux-x64-musl` packages) compiled for glibc on host are incompatible with musl libc in container.
-
-## Diagnose
-
-```bash
-docker compose exec app sh -c "file node_modules/*musl*/*.node 2>/dev/null"
-```
-
-**Valid:** `ELF 64-bit LSB shared object, x86-64, ...`
-**Corrupted:** `data` or `missing section headers`
+- Exit code 135
+- silent failures
+- Apps crashing when running
+- Turbopack watches too many files
 
 ## Fix
 
 ```bash
+docker compose exec app rm -rf node_modules package-lock.json
 docker compose exec app npm install
 ```
 

@@ -7,9 +7,12 @@ import { VerificationLayout } from './VerificationLayout';
 
 type LoadingScreenProps = {
   subtitle?: string;
-  onBack: () => void;
+  onBack?: () => void;
   onClose?: () => void;
-  texts: Pick<Partial<AuthFormTexts>, 'backAriaLabel' | 'closeButtonAriaLabel'>;
+  texts?: Pick<
+    Partial<AuthFormTexts>,
+    'backAriaLabel' | 'closeButtonAriaLabel'
+  >;
   theme: Partial<AuthFormTheme>;
   title: string;
 };
@@ -27,8 +30,8 @@ export const LoadingScreen = ({
       title={title}
       onBack={onBack}
       onClose={onClose}
-      backAriaLabel={texts.backAriaLabel}
-      closeAriaLabel={texts.closeButtonAriaLabel}
+      backAriaLabel={texts?.backAriaLabel}
+      closeAriaLabel={texts?.closeButtonAriaLabel}
       theme={theme}
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-7.5 py-2.5 pb-25 sm:pb-15">

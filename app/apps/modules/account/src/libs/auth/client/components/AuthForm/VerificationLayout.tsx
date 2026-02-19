@@ -8,7 +8,7 @@ import { AuthFormTheme } from './types';
 type VerificationLayoutProps = {
   children: ReactNode;
   title: string;
-  onBack: () => void;
+  onBack?: () => void;
   onClose?: () => void;
   backAriaLabel?: string;
   closeAriaLabel?: string;
@@ -34,33 +34,37 @@ export const VerificationLayout = ({
   return (
     <section className={cn(theme.verificationContainerClassName)}>
       <header className={cn(theme.verificationHeaderClassName)}>
-        <Button
-          type="button"
-          variant="transparent"
-          fit
-          icon
-          aria-label={backAriaLabel}
-          onClick={onBack}
-          className={cn(theme.verificationBackButtonClassName)}
-        >
-          <ChevronLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-        </Button>
+        {onBack && (
+          <Button
+            type="button"
+            variant="transparent"
+            fit
+            icon
+            aria-label={backAriaLabel}
+            onClick={onBack}
+            className={cn(theme.verificationBackButtonClassName)}
+          >
+            <ChevronLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          </Button>
+        )}
 
         <Text variant="bodyLg" className={cn(theme.verificationTitleClassName)}>
           {title}
         </Text>
 
-        <Button
-          type="button"
-          variant="tertiary"
-          fit
-          icon
-          aria-label={closeAriaLabel}
-          onClick={onClose}
-          className={cn(theme.closeButtonClassName)}
-        >
-          <Close className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-        </Button>
+        {onClose && (
+          <Button
+            type="button"
+            variant="tertiary"
+            fit
+            icon
+            aria-label={closeAriaLabel}
+            onClick={onClose}
+            className={cn(theme.closeButtonClassName)}
+          >
+            <Close className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </Button>
+        )}
       </header>
 
       {children}

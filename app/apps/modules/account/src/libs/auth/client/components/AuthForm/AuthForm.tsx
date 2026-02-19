@@ -30,7 +30,12 @@ import {
   useAuthErrorHandler,
   useAuthOperations,
 } from '@/libs/auth/shared/hooks';
-import { AuthFlowState } from '@/libs/auth/shared/types';
+import {
+  sendingCodeStates,
+  signingInStates,
+  verificationLoadingStates,
+  getVerificationLoadingText,
+} from '@/libs/auth/shared/utils';
 
 export type AuthFormProps = {
   mode?: AuthMode;
@@ -76,6 +81,11 @@ export const AuthForm = ({
     emailInvalid: texts.validationEmailInvalid,
     passwordRequired: texts.validationPasswordRequired,
     passwordMin: texts.validationPasswordMin,
+    passwordMax: texts.validationPasswordMax,
+    passwordUppercase: texts.validationPasswordUppercase,
+    passwordLowercase: texts.validationPasswordLowercase,
+    passwordDigit: texts.validationPasswordDigit,
+    passwordSpecialChar: texts.validationPasswordSpecialChar,
     phoneRequired: texts.validationPhoneRequired,
     phoneInvalid: texts.validationPhoneInvalid,
     countryCodeRequired: texts.validationCountryCodeRequired,
@@ -118,46 +128,28 @@ export const AuthForm = ({
       onSubmit,
     });
 
+  if (mode === AuthMode.logout) {
+    return (
+      <LoadingScreen theme={theme} title={texts.loggingOut ?? 'Logging out'} />
+    );
+  }
+
   let animatioViewKey: string;
   let content: React.ReactNode;
 
-  if (
-    authFlowState.flowState === AuthFlowState.sending_code ||
-    authFlowState.flowState === AuthFlowState.registering
-  ) {
-    animatioViewKey = 'sending_code';
-    content = (
-      <LoadingScreen
-        subtitle={
-          texts.sendingVerificationCodeText ?? 'Sending verification code'
-        }
-        onBack={handleBack}
-        onClose={onClose}
-        texts={texts}
-        theme={theme}
-        title={title}
-      />
-    );
-  } else if (
-    authFlowState.flowState === AuthFlowState.signing_in ||
-    authFlowState.flowState === AuthFlowState.verifying_registration
-  ) {
-    animatioViewKey = 'signing_in';
-    const signingText =
-      mode === AuthMode.signUp
-        ? (texts.signingUpText ?? 'Signing Up')
-        : (texts.signingInText ?? 'Signing In');
-    content = (
-      <LoadingScreen
-        onBack={handleBack}
-        onClose={onClose}
-        texts={texts}
-        theme={theme}
-        title={signingText}
-      />
-    );
-  } else if (confirmationCode.sentTo && form.getValues()) {
+  if (confirmationCode.sentTo) {
     animatioViewKey = 'verification';
+
+    const isLoading = verificationLoadingStates.includes(
+      authFlowState.flowState,
+    );
+
+    const loadingText = getVerificationLoadingText(
+      authFlowState.flowState,
+      mode,
+      texts,
+    );
+
     content = (
       <VerificationCodeScreen
         contactValue={confirmationCode.sentTo}
@@ -168,8 +160,36 @@ export const AuthForm = ({
         texts={texts}
         theme={theme}
         title={title}
+        loadingContent={
+          isLoading ? (
+            <LoadingScreen
+              texts={texts}
+              theme={theme}
+              title={loadingText ?? ''}
+            />
+          ) : undefined
+        }
       />
     );
+  } else if (sendingCodeStates.includes(authFlowState.flowState)) {
+    animatioViewKey = 'sending_code';
+    content = (
+      <LoadingScreen
+        subtitle={
+          texts.sendingVerificationCodeText ?? 'Sending verification code'
+        }
+        texts={texts}
+        theme={theme}
+        title={title}
+      />
+    );
+  } else if (signingInStates.includes(authFlowState.flowState)) {
+    animatioViewKey = 'signing_in';
+    const signingText =
+      mode === AuthMode.signUp
+        ? (texts.signingUpText ?? 'Signing Up')
+        : (texts.signingInText ?? 'Signing In');
+    content = <LoadingScreen texts={texts} theme={theme} title={signingText} />;
   } else {
     animatioViewKey = 'form';
     content = (

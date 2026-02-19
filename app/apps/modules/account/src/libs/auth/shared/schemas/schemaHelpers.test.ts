@@ -24,11 +24,11 @@ describe('schemaHelpers', () => {
 
       describe('valid passwords', () => {
         const validPasswords = [
-          'password',
-          '12345678',
-          'abcdefgh',
-          'Password123!',
-          'a very long password with spaces',
+          'Password1!',
+          'Abcdefg1@',
+          'MyP@ssw0rd',
+          'Strong#Pass9',
+          'C0mpl3x!ty',
         ];
 
         it.each(validPasswords)('should pass validation for "%s"', password => {
@@ -76,8 +76,8 @@ describe('schemaHelpers', () => {
       const schema = getOptionalPasswordSchema();
 
       describe('valid values', () => {
-        it('should pass validation for valid password (8+ characters)', () => {
-          const result = schema.safeParse('validpassword123');
+        it('should pass validation for valid password (meets all requirements)', () => {
+          const result = schema.safeParse('V@lidPass1');
           expect(result.success).toBe(true);
         });
 

@@ -93,6 +93,7 @@ export function useDefaultAuthConfig(): AuthFormConfig {
       socialLogins: createSocialLogins(socialLabels, socialAriaLabels),
       walletOptions: createWalletOptions(walletLabels, walletAriaLabels),
       texts: {
+        loggingOut: t('account.loading.loggingOut'),
         emailLabel: t('account.form.labels.email'),
         phoneLabel: t('account.form.labels.phone'),
         passwordLabel: t('account.form.labels.password'),

@@ -1,6 +1,6 @@
-import { fetchWrapper } from '../../fetchWrapper';
 import { AuthResponse } from './types';
 import { AUTH_API_BASE_URL } from './baseUrl';
+import { fetchWrapper } from '../../fetch';
 
 export async function register(data: {
   email?: string;

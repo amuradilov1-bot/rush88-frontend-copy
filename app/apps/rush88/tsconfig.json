@@ -48,10 +48,16 @@
   ],
   "references": [
     {
+      "path": "../../libs/utils"
+    },
+    {
       "path": "../../libs/auth"
     },
     {
       "path": "../../libs/theme"
+    },
+    {
+      "path": "../../libs/api"
     },
     {
       "path": "../../libs/layouts"

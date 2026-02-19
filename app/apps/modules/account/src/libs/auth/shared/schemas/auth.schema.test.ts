@@ -20,7 +20,7 @@ describe('authSchema', () => {
         // Valid data should pass
         const validResult = schema.safeParse({
           email: 'test@example.com',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(validResult.success).toBe(true);
 
@@ -50,7 +50,7 @@ describe('authSchema', () => {
         const validResult = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(validResult.success).toBe(true);
 
@@ -95,7 +95,7 @@ describe('authSchema', () => {
         // With valid password should pass
         const withPasswordResult = schema.safeParse({
           email: 'test@example.com',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(withPasswordResult.success).toBe(true);
       });
@@ -126,7 +126,7 @@ describe('authSchema', () => {
         const withPasswordResult = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(withPasswordResult.success).toBe(true);
       });
@@ -145,7 +145,7 @@ describe('authSchema', () => {
         // Valid data should pass
         const validResult = schema.safeParse({
           email: 'test@example.com',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(validResult.success).toBe(true);
 
@@ -175,7 +175,7 @@ describe('authSchema', () => {
         const validResult = schema.safeParse({
           phone: '+1234567890',
           countryCode: 'US',
-          password: 'password123',
+          password: 'Password1!',
         });
         expect(validResult.success).toBe(true);
 

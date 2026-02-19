@@ -22,7 +22,8 @@ jest.mock('@rush88/api', () => ({
   },
   register: jest.fn(() => Promise.resolve({ accessToken: 'test-token' })),
   sendOtp: jest.fn(() => Promise.resolve()),
-  verifyOtp: jest.fn(() => Promise.resolve()),
+  sendCode: jest.fn(() => Promise.resolve()),
+  verifyCode: jest.fn(() => Promise.resolve()),
 }));
 
 // Mock DOM APIs for input-otp
@@ -41,6 +42,11 @@ jest.mock('@rush88/utils', () => ({
   getDefaultCountryCode: jest.fn(() => 'US'),
   isValidPhoneNumber: jest.fn(() => false),
   parsePhoneNumber: jest.fn(() => null),
+  AUTH_ROUTES: {
+    LOGIN: '/account/login',
+    REGISTER: '/account/register',
+    LOGOUT: '/account/logout',
+  },
 }));
 
 jest.mock('@rush88/hooks', () => ({
@@ -49,6 +55,16 @@ jest.mock('@rush88/hooks', () => ({
     isFinished: false,
     restart: jest.fn(),
   })),
+  useStateWithSessionStorage: jest.fn((_key: string, initial: unknown) => {
+    let value = initial;
+    return [
+      value,
+      jest.fn((v: unknown) => {
+        value = v;
+      }),
+      jest.fn(),
+    ];
+  }),
 }));
 
 jest.mock('libphonenumber-js', () => ({
