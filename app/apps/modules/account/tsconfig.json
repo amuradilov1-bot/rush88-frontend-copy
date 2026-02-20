@@ -71,6 +71,9 @@
       "path": "../../../libs/theme"
     },
     {
+      "path": "../../../libs/layouts"
+    },
+    {
       "path": "./tsconfig.spec.json"
     }
   ]

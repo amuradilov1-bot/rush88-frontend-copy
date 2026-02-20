@@ -3,6 +3,13 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/layouts/src",
   "projectType": "library",
+  "assets": [
+    {
+      "input": "libs/layouts/public",
+      "glob": "**/*",
+      "output": "public"
+    }
+  ],
   "tags": ["type:layouts"],
   "targets": {
     "lint": {},

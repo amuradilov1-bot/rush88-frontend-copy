@@ -49,7 +49,7 @@ const AccountModule = {
  **/
 const nextConfig = {
   nx: {},
-  transpilePackages: ['@rush88/ui'],
+  transpilePackages: ['@rush88/ui', '@rush88/layouts'],
   async rewrites() {
     return [...AccountModule.getAllRewrites()];
   },

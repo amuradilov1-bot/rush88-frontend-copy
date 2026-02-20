@@ -11,6 +11,18 @@
       "options": {
         "command": "tsc --noEmit --project apps/rush88/tsconfig.json"
       }
+    },
+    "build": {
+      "options": {
+        "assets": [
+          "apps/rush88/public",
+          {
+            "input": "libs/layouts/public",
+            "glob": "**/*",
+            "output": "public"
+          }
+        ]
+      }
     }
   }
 }

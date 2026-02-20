@@ -99,7 +99,7 @@ services:
       target: dev
       args:
         - UID=${UID}
-    entrypoint: /bin/bash -c "npm install && tail -F /dev/null"
+    entrypoint: /bin/bash -c "tail -F /dev/null"
     user: $UID
     environment:
       - DISPLAY=${DISPLAY}

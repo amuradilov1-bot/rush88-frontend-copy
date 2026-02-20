@@ -1,3 +1,45 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages:
+  - install
+  - audit
+  - lint
+  - test
+  - build
+  - deploy
+
 include:
   # test
   - component: gitlab.blurify.com/rush88/pipelines/nx-lint-and-test@main
+
+  # build and push dev docker image to ECR
+  - component: gitlab.blurify.com/rush88/pipelines/docker-build-and-push@main
+    inputs:
+      aws_account_id: $DEV_AWS_ACCOUNT_ID
+      aws_region: $DEV_AWS_REGION
+      aws_access_key_id: $DEV_AWS_ACCESS_KEY_ID
+      aws_secret_access_key: $DEV_AWS_SECRET_ACCESS_KEY
+      environment: dev
+      docker_build_args: "--build-arg NEXT_PUBLIC_AUTH_API_BASE_URL=${NEXT_PUBLIC_AUTH_API_BASE_URL} --build-arg APP_THEMES=${APP_THEMES}"
+      docker_file_path: docker/app/Dockerfile
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH'
+          when: manual
+        - when: never
+
+  # deploy dev to ECS fargate
+  - component: gitlab.blurify.com/rush88/pipelines/ecs-fargate-deploy@main
+    inputs:
+      aws_account_id: $DEV_AWS_ACCOUNT_ID
+      aws_region: $DEV_AWS_REGION
+      aws_access_key_id: $DEV_AWS_ACCESS_KEY_ID
+      aws_secret_access_key: $DEV_AWS_SECRET_ACCESS_KEY
+      ecs_cluster: $DEV_ECS_CLUSTER
+      job_rules:
+        - if: '$CI_COMMIT_BRANCH'
+          when: manual
+        - when: never

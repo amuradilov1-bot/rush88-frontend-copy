@@ -9,6 +9,11 @@ describe('resolveTheme', () => {
   let mockNextUrl: { pathname: string; clone: jest.Mock };
 
   beforeEach(() => {
+    process.env.APP_THEMES = JSON.stringify({
+      'rush88.com': 'rush88',
+      localhost: 'themeB',
+    });
+
     mockHeaders = {
       get: jest.fn(),
       set: jest.fn(),
@@ -23,6 +28,10 @@ describe('resolveTheme', () => {
       headers: mockHeaders as any,
       nextUrl: mockNextUrl as any,
     };
+  });
+
+  afterEach(() => {
+    delete process.env.APP_THEMES;
   });
 
   describe('rush88.com routing', () => {
