@@ -4,10 +4,11 @@
 2. Copy [.env.dist](.env.dist.dev) file to `.env` - `cp .env.dist .env`
 3. Copy [rush88/.env.dist](app/apps/rush88/.env.dist) file to `app/apps/rush88/.env` - `cp app/apps/rush88/.env.dist app/apps/rush88/.env`
 4. Copy [accounts/.env.dist](app/apps/modules/account/.env.dist) file to `app/apps/modules/account/.env` - `cp app/apps/modules/account/.env.dist app/apps/modules/account/.env`
-5. Run project `docker compose up -d`
-6. Run `bin/nx run-many --target=dev --all`
+5. Copy [profile/.env.dist](app/apps/modules/profile/.env.dist) file to `app/apps/modules/profile/.env` - `cp app/apps/modules/profile/.env.dist app/apps/modules/profile/.env`
+6. Run project `docker compose up -d`
+7. Run `bin/nx run-many --target=dev --all`
    **Note**: If the command exited silently go to docs/docker-compose-not-running.md and follow the troubleshooting steps.
-7. Visit `localhost` or `rush88.com`
+8. Visit `localhost` or `rush88.com`
 
 ## Project synchronization
 

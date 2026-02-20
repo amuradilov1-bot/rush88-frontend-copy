@@ -141,7 +141,8 @@
   "workspaces": [
     "apps/*",
     "libs/*",
-    "apps/modules/*"
+    "apps/modules/*",
+    "api/*"
   ],
   "overrides": {
     "diff": "^8.0.3"
