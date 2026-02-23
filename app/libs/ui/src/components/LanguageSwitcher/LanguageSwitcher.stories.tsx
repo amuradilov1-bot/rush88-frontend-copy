@@ -18,11 +18,6 @@ const meta: Meta<typeof LanguageSwitcher> = {
       action: 'language changed',
       description: 'Callback when language is selected',
     },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'md', 'lg'],
-      description: 'Size variant of the component',
-    },
     disabled: {
       control: 'boolean',
       description: 'Whether the component is Disabled',

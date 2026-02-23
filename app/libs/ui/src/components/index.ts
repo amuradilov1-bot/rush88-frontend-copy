@@ -1,3 +1,5 @@
+export * from './SidebarMenuItem';
+export * from './SidebarMenuItemMobile';
 export * from './Button';
 export * from './Input';
 export * from './Form';
@@ -23,6 +25,10 @@ export * from './PhoneNumberInput';
 export * from './Chat';
 export * from './Accordion';
 export * from './StaticPages';
+export * from './Sidebar';
+export * from './SidebarPromo';
+export * from './SidebarPromoAlt';
+export * from './MobileSidemenu';
 export * from './ErrorPage';
 export * from './Deposit';
 export * from './InputOTP';

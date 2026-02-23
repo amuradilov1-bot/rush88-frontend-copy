@@ -19,7 +19,19 @@
     "typeMessage": "Type a message...",
     "reply": "Reply"
   },
-   "footer": {
+  "mobileSidemenu": {
+    "makeDeposit": "Make Deposit",
+    "login": "Log in",
+    "playersChat": "Players Chat",
+    "joinNow": "Join Now",
+    "logout": "Log out"
+  },
+  "sidebarPromo": {
+    "coins": "COINS",
+    "coinsBalance": "Coins Balance",
+    "balance": "BALANCE"
+  },
+  "footer": {
     "supportButton": "Support chat 24/7",
     "links": {
       "about": "About Us",
@@ -36,17 +48,57 @@
       "affiliateProgram": "Affiliate program"
     }
   },
-  "header" : {
+  "header": {
     "signin": "Sign in",
     "signup": "Sign Up"
   },
-  "deposit" : {
+  "deposit": {
     "casinoBonus": "Casino Bonus",
     "sportsBonus": "Sports Bonus",
     "totalBalance": "Total Balance",
     "makeDeposit": "Deposit",
     "buyCrypto": "Buy Crypto",
     "walletSettings": "Wallet Settings"
+  },
+  "sidebar": {
+    "casino": "Casino",
+    "favorite": "Favorite",
+    "popular": "Popular",
+    "newReleases": "New Releases",
+    "liveCasino": "Live Casino",
+    "originalGames": "Original games",
+    "crashGames": "Crash games",
+    "funkyGames": "Funky games",
+    "asiaGames": "Asia games",
+    "gameShows": "Game shows",
+    "sports": "Sports",
+    "live": "Live",
+    "football": "Football",
+    "basketball": "Basketball",
+    "tennis": "Tennis",
+    "cricket": "Cricket",
+    "esports": "Esports",
+    "marbles": "Marbles",
+    "lottery": "Lottery",
+    "vipLevels": "VIP Levels",
+    "liveWire": "Live Wire",
+    "promotions": "Promotions",
+    "cardGames": "Card Games",
+    "tournaments": "Tournaments",
+    "jackpot": "Jackpot",
+    "promoCage": "Promo Cage",
+    "rushRewards": "Rush Rewards",
+    "bonusStore": "Bonus Store",
+    "playersChat": "Players Chat",
+    "referAFriend": "Refer-a-friend",
+    "affiliateProgram": "Affiliate program",
+    "supportChat": "Support chat 24/7",
+    "telegramSupportChat": "Telegram Support Chat",
+    "promo": {
+      "rush": "RUSH",
+      "eightyEight": "88",
+      "lucky": "LUCkY",
+      "spin": "SPIN!"
+    }
   }
 }
-

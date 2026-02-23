@@ -1,25 +1,30 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '../../utils';
+
 import { useOnClickOutside, useOnEscapeKey } from '../../hooks';
-import {
-  languageSwitcherVariants,
-  dropdownButtonVariants,
-  languageListVariants,
-  languageItemVariants,
-  LanguageSwitcherVariantsProps,
-} from './LanguageSwitcher.styles';
 import { ChevronDown } from '../../icons';
+import { cn } from '../../utils';
+
 import {
-  LANGUAGES,
-  Language,
+  dropdownButtonBase,
+  languageItemBase,
+  languageItemSelected,
+  languageItemUnselected,
+  languageListBase,
+  languageListClosed,
+  languageListOpen,
+  languageSwitcherBase,
+} from './LanguageSwitcher.styles';
+import {
   getLanguageByCode,
   getLanguageFlag,
+  Language,
+  LANGUAGES,
 } from './languageData';
 
-export type LanguageSwitcherProps = LanguageSwitcherVariantsProps & {
+export type LanguageSwitcherProps = {
   value: string;
   onChange?: (languageCode: string) => void;
   className?: string;
@@ -42,7 +47,6 @@ const setCookie = (name: string, value: string) => {
 export const LanguageSwitcher = ({
   value,
   onChange,
-  size = 'lg',
   className,
   placeholder = 'Select language',
   disabled = false,
@@ -102,17 +106,11 @@ export const LanguageSwitcher = ({
   };
 
   return (
-    <div
-      ref={dropdownRef}
-      className={cn(
-        languageSwitcherVariants({ size, open: isOpen }),
-        className,
-      )}
-    >
+    <div ref={dropdownRef} className={cn(languageSwitcherBase, className)}>
       <button
         type="button"
         className={cn(
-          dropdownButtonVariants({ size }),
+          dropdownButtonBase,
           disabled && 'cursor-not-allowed opacity-50',
         )}
         onClick={toggleDropdown}
@@ -132,7 +130,7 @@ export const LanguageSwitcher = ({
               >
                 {getLanguageFlag(selectedLanguage)}
               </div>
-              <span className="text-body-sm font-bold">
+              <span className="text-body-sm hidden font-bold md:block">
                 {selectedLanguage.label}
               </span>
             </>
@@ -143,7 +141,7 @@ export const LanguageSwitcher = ({
 
         <ChevronDown
           className={cn(
-            'h-4 w-4 transition-transform duration-300',
+            'hidden h-4 w-4 transition-transform duration-300 md:block',
             isOpen && 'rotate-180 transform',
           )}
         />
@@ -151,18 +149,23 @@ export const LanguageSwitcher = ({
 
       <div
         id="language-listbox"
-        className={cn(languageListVariants({ open: isOpen }))}
+        className={cn(
+          languageListBase,
+          isOpen ? languageListOpen : languageListClosed,
+        )}
         role="listbox"
       >
         {LANGUAGES.map(language => {
           const isSelected = language.code === selectedLanguage?.code;
-
           if (isSelected) return null;
 
           return (
             <div
               key={language.code}
-              className={cn(languageItemVariants({ size }))}
+              className={cn(
+                languageItemBase,
+                isSelected ? languageItemSelected : languageItemUnselected,
+              )}
               onClick={() => handleLanguageSelect(language)}
               role="option"
               aria-selected={false}
@@ -174,7 +177,7 @@ export const LanguageSwitcher = ({
                 }
               }}
             >
-              <div className="flex w-full items-center gap-3">
+              <div className="flex w-full items-center justify-center gap-3 md:justify-start">
                 <span
                   className="flex items-center justify-center text-xl"
                   role="img"
@@ -182,7 +185,9 @@ export const LanguageSwitcher = ({
                 >
                   {getLanguageFlag(language)}
                 </span>
-                <span className="text-body-sm font-bold">{language.label}</span>
+                <span className="text-body-sm hidden font-bold md:block">
+                  {language.label}
+                </span>
               </div>
             </div>
           );

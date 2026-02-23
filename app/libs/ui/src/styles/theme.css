@@ -39,7 +39,9 @@
   --color-primary-350: rgb(22, 179, 8);
   --color-primary-400: rgb(14, 161, 88);
   --color-primary-500: rgb(48, 145, 32);
+  --color-primary-550: rgb(52, 148, 14);
   --color-primary-600: rgb(55, 112, 16);
+  --color-primary-650: rgb(18, 103, 48);
   --color-primary-700: rgb(25, 80, 17);
   --color-primary-750: rgb(12, 97, 89);
   --color-primary-770: rgb(10, 111, 58);
@@ -63,6 +65,8 @@
   /* Progress bar colors */
   --color-progress-bar-primary-200: rgb(41, 208, 13);
   --color-progress-bar-primary-100: rgb(37, 180, 13);
+  --color-sidebar-primary-100: rgb(17, 77, 70);
+  --color-sidebar-primary-200: rgb(17, 24, 48);
 
   /* Header colors */
   --color-icon-color: rgb(97, 119, 158);
@@ -128,6 +132,15 @@
   /* Dark colors */
   --color-dark-green-500: rgb(22, 60, 65);
   --color-dark-500: rgb(11, 10, 22, 0.88);
+  
+  --color-orange-border: rgb(254,90,28);
+  --color-green-border: rgb(84, 206, 35);
+  --color-yellow-text: rgb(254,223,0);
+
+  --color-siderbar-yellow: rgb(254, 223, 0);
+  --color-siderbar-dark: rgba(5, 10, 27, 1);
+
+  --color-mobilemenu-bg: rgb(14, 27, 49);
 
   --color-dark-green-300: rgb(18, 103, 48);
 
@@ -228,6 +241,13 @@
     var(--color-tertiary-400) 50.95%
   );
 
+  --background-image-gradient-sidebar-primary-100: linear-gradient(
+    180deg,
+    var(--color-sidebar-primary-100) 0%,
+    var(--color-sidebar-primary-200) 52%
+  );
+
+  /*Form background colors*/
   /* Form background gradients */
   --background-image-gradient-form-100: linear-gradient(
     180deg,
