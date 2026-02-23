@@ -6,6 +6,7 @@ import svgr from 'vite-plugin-svgr';
 
 const config: StorybookConfig = {
   stories: ['../src/components/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
+  staticDirs: ['../../../apps/rush88/public'],
   addons: ['@storybook/addon-essentials', '@storybook/addon-interactions'],
   framework: {
     name: '@storybook/react-vite',
@@ -23,7 +24,10 @@ const config: StorybookConfig = {
       ],
       resolve: {
         alias: {
+          'next/image': join(__dirname, 'next-image.mock.tsx'),
+          'next/link': join(__dirname, 'next-link.mock.tsx'),
           '@rush88/ui': join(__dirname, '../src'),
+          '@': join(__dirname, '../src'),
           'virtual:brand-rush88.css': join(
             __dirname,
             '../../../libs/ui/src/styles/globals.css',

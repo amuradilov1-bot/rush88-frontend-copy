@@ -31,7 +31,7 @@
     "src/**/*.jsx",
     "src/**/*.ts",
     "src/**/*.tsx",
-    ".next/types/**/*.ts", 
+    ".next/types/**/*.ts"
   ],
   "exclude": [
     "out-tsc",
@@ -48,6 +48,9 @@
   ],
   "references": [
     {
+      "path": "../../libs/ui"
+    },
+    {
       "path": "../../libs/utils"
     },
     {
@@ -57,13 +60,7 @@
       "path": "../../libs/theme"
     },
     {
-      "path": "../../libs/api"
-    },
-    {
       "path": "../../libs/layouts"
-    },
-    {
-      "path": "../../libs/ui"
     }
   ]
 }

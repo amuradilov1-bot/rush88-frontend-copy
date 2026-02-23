@@ -1,8 +1,10 @@
 import { Rush88Header } from './components/Rush88Header';
-import { Footer } from '@rush88/ui';
+import { Footer, Sidebar } from '@rush88/ui';
 import type { ReactNode } from 'react';
 import { getRush88FooterProps } from './footer.data';
 import { headerProps } from './header.data';
+import { getRush88SidebarProps } from './sidebar.data';
+import LanguageSwitcherClient from './LanguageSwitcherClient';
 
 export async function Rush88AppShell({
   children,
@@ -14,6 +16,7 @@ export async function Rush88AppShell({
   isAuthenticated: boolean;
 }) {
   const footerProps = await getRush88FooterProps();
+  const sidebarProps = await getRush88SidebarProps();
 
   return (
     <div
@@ -21,7 +24,15 @@ export async function Rush88AppShell({
       lang={locale}
     >
       <Rush88Header {...headerProps} isAuthenticated={isAuthenticated} />
-      {children}
+
+      <div className="flex gap-4">
+        <Sidebar
+          {...sidebarProps}
+          topContent={<LanguageSwitcherClient locale={locale} />}
+        />
+        {children}
+      </div>
+
       <Footer {...footerProps} />
     </div>
   );
