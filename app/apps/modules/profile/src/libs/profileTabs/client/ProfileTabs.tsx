@@ -3,17 +3,22 @@
 import { Tabs, TabsList, TabsTrigger } from '@rush88/ui';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
+import { PROFILE_ROUTES } from '@/libs/common/shared/routes';
 
 const TABS = [
-  { id: 'dashboard', titleKey: 'Dashboard', path: '/profile/dashboard' },
-  { id: 'wallet', titleKey: 'Wallet', path: '/profile/wallet' },
-  { id: 'info', titleKey: 'User Info', path: '/profile/info' },
-  { id: 'avatar', titleKey: 'Avatar', path: '/profile/avatar' },
-  { id: 'settings', titleKey: 'Settings', path: '/profile/settings' },
-  { id: 'kyc', titleKey: 'KYC', path: '/profile/kyc' },
-  { id: 'referral', titleKey: 'Refer-a-Friend', path: '/profile/referral' },
-  { id: 'bonus', titleKey: 'Bonus Info', path: '/profile/bonus' },
-  { id: 'history', titleKey: 'Game history', path: '/profile/history' },
+  { id: 'dashboard', titleKey: 'Dashboard', path: PROFILE_ROUTES.dashboard },
+  {
+    id: 'wallet',
+    titleKey: 'Wallet',
+    path: PROFILE_ROUTES.wallet,
+  },
+  { id: 'info', titleKey: 'User Info', path: PROFILE_ROUTES.info },
+  { id: 'avatar', titleKey: 'Avatar', path: PROFILE_ROUTES.avatar },
+  { id: 'settings', titleKey: 'Settings', path: PROFILE_ROUTES.settings },
+  { id: 'kyc', titleKey: 'KYC', path: PROFILE_ROUTES.kyc },
+  { id: 'referral', titleKey: 'Refer-a-Friend', path: PROFILE_ROUTES.referral },
+  { id: 'bonus', titleKey: 'Bonus Info', path: PROFILE_ROUTES.bonus },
+  { id: 'history', titleKey: 'Game history', path: PROFILE_ROUTES.history },
 ] as const;
 
 type Tab = (typeof TABS)[number];
@@ -29,26 +34,31 @@ export type ProfileTabsProps = {
   locale?: string;
 };
 
-function stripLocalePrefix(pathname: string, locale?: string): string {
+const stripLocalePrefix = (pathname: string, locale?: string): string => {
   if (!locale) return pathname;
   const prefix = `/${locale}`;
   if (pathname === prefix) return '/';
   if (pathname.startsWith(prefix + '/')) return pathname.slice(prefix.length);
   return pathname;
-}
+};
 
-function getActiveTabId(pathname: string): TabId {
+const getActiveTabId = (pathname: string): TabId => {
   for (const t of TABS) {
-    if (pathname === t.path || pathname.startsWith(t.path + '/')) return t.id;
+    if (
+      pathname === t.path ||
+      pathname.startsWith(t.path + '/') ||
+      pathname.includes(t.path)
+    )
+      return t.id;
   }
   return 'avatar';
-}
+};
 
-export function ProfileTabs({
+export const ProfileTabs = ({
   fallbackTabId,
   labels,
   locale,
-}: ProfileTabsProps) {
+}: ProfileTabsProps) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -62,7 +72,7 @@ export function ProfileTabs({
     <div className="bg-tertiary-410 after:bg-gradient-backdrop-dark before:bg-gradient-backdrop-dark relative w-fit max-w-full rounded-sm p-0.5 before:pointer-events-none before:absolute before:top-0 before:left-0 before:z-1 before:h-full before:w-6 before:rotate-180 before:content-[''] after:pointer-events-none after:absolute after:top-0 after:right-0 after:z-1 after:h-full after:w-6 after:content-[''] before:md:hidden after:md:hidden">
       <div className="no-scrollbar overflow-auto">
         <Tabs
-          defaultValue={activeId}
+          value={activeId}
           variant="default"
           onValueChange={nextId => {
             const href = tabById.get(nextId as TabId)?.path;
@@ -87,4 +97,4 @@ export function ProfileTabs({
       </div>
     </div>
   );
-}
+};
