@@ -10,7 +10,6 @@ type TabsVariants = 'default' | 'image' | 'dark' | 'theme';
 type TabsDirection = 'horizontal' | 'vertical';
 
 type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
-  defaultValue: string;
   variant: TabsVariants;
   direction?: TabsDirection;
 };
@@ -42,9 +41,11 @@ const Tabs = React.forwardRef<
 
 Tabs.displayName = TabsPrimitive.Root.displayName;
 
+type TabsListProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>;
+
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
+  TabsListProps
 >(({ className, ...props }, ref) => {
   const { variant, direction } = useTabsVariant();
 
@@ -58,16 +59,26 @@ const TabsList = React.forwardRef<
 });
 TabsList.displayName = TabsPrimitive.List.displayName;
 
+type TabsTriggerProps = React.ComponentPropsWithoutRef<
+  typeof TabsPrimitive.Trigger
+> & {
+  activeTabClassName?: string;
+};
+
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, ...props }, ref) => {
+  TabsTriggerProps
+>(({ className, activeTabClassName, ...props }, ref) => {
   const { variant } = useTabsVariant();
 
   return (
     <TabsPrimitive.Trigger
       ref={ref}
-      className={cn(tabsTriggerStyles({ variant }), className)}
+      className={cn(
+        tabsTriggerStyles({ variant }),
+        activeTabClassName,
+        className,
+      )}
       {...props}
     />
   );

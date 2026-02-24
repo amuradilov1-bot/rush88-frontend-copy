@@ -5,6 +5,7 @@ import nx from '@nx/eslint-plugin';
 import { FlatCompat } from '@eslint/eslintrc';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
+import preferArrowFunctions from 'eslint-plugin-prefer-arrow-functions';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -20,9 +21,16 @@ const config = [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
+  preferArrowFunctions.configs.all,
   {
-    ignores: ['**/dist', '**/test-output', '**/node_modules', '**/out-tsc', '**/vite.config.*.timestamp*',
-      '**/vitest.config.*.timestamp*',],
+    ignores: [
+      '**/dist',
+      '**/test-output',
+      '**/node_modules',
+      '**/out-tsc',
+      '**/vite.config.*.timestamp*',
+      '**/vitest.config.*.timestamp*',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],

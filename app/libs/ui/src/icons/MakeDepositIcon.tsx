@@ -1,4 +1,9 @@
-export const MakeDepositIcon = ({ ...props }: React.ComponentProps<'svg'>) => {
+import { cn } from '../utils/cn';
+
+export const MakeDepositIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<'svg'>) => {
   return (
     <svg
       width="13"
@@ -6,12 +11,13 @@ export const MakeDepositIcon = ({ ...props }: React.ComponentProps<'svg'>) => {
       viewBox="0 0 13 10"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={cn('text-tertiary-100', className)}
       {...props}
     >
       <g clipPath="url(#clip0_28056_304261)">
         <path
           d="M10.4737 0H2.52632C1.13313 0 0 1.0779 0 2.40318V7.59682C0 8.9221 1.13313 10 2.52632 10H10.4737C11.8669 10 13 8.9221 13 7.59682V2.40318C13 1.0779 11.8669 0 10.4737 0ZM10.4737 8.23295H2.52632C2.15789 8.23295 1.85759 7.94876 1.85759 7.59682V2.40318C1.85759 2.05272 2.15635 1.76704 2.52632 1.76704H10.4737C10.8421 1.76704 11.1424 2.05124 11.1424 2.40318V3.66956C11.1424 3.8286 11.0077 3.95671 10.8406 3.95671H9.20433C8.60371 3.95671 8.0805 4.397 8.06192 4.96834C8.04334 5.55883 8.5418 6.04329 9.1579 6.04329H10.8406C11.0077 6.04329 11.1424 6.1714 11.1424 6.33044V7.59682C11.1424 7.94728 10.8437 8.23295 10.4737 8.23295Z"
-          fill="#61779E"
+          fill="currentColor"
         />
       </g>
       <defs>
