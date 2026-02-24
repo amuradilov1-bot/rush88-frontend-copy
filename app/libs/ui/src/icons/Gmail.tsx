@@ -8,7 +8,7 @@ export const Gmail = ({ ...props }: React.ComponentProps<'svg'>) => {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clip-path="url(#clip0_20137_207992)">
+      <g clipPath="url(#clip0_20137_207992)">
         <path
           d="M5.68282 17.9999V1.81068L3.92069 0.498897C2.30903 -0.699999 0 0.432668 0 2.42255V16.3201C0 17.2481 0.76382 18.0007 1.70561 18.0007H5.68282V17.9999Z"
           fill="#127AD8"

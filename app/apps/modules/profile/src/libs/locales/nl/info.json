@@ -1,0 +1,81 @@
+{
+  "personalInformation": "Persoonlijke informatie",
+  "save": "Opslaan",
+  "firstName": "Voornaam",
+  "lastName": "Achternaam",
+  "dateOfBirth": "Geboortedatum",
+  "ariaLabelDateOfBirthDay": "Geboortedatum dag",
+  "ariaLabelDateOfBirthMonth": "Geboortedatum maand",
+  "ariaLabelDateOfBirthYear": "Geboortedatum jaar",
+  "country": "Land",
+  "address": "Adres",
+  "city": "Plaats",
+  "zipCode": "Postcode",
+  "state": "Staat",
+  "gender": "Geslacht",
+  "male": "Man",
+  "female": "Vrouw",
+  "optional": "*optioneel",
+  
+  "firstNamePlaceholder": "Je naam",
+  "lastNamePlaceholder": "Je achternaam",
+  "addressPlaceholder": "Voer adres in",
+  "cityPlaceholder": "Voer plaats in",
+  "zipCodePlaceholder": "Voer code in",
+  "statePlaceholder": "Voer provincie/staat in",
+  "emailPlaceholder": "je@email.com",
+  "gmailPlaceholder": "je@gmail.com",
+
+  "firstNameRequired": "Voornaam is verplicht",
+  "lastNameRequired": "Achternaam is verplicht",
+  "dayRequired": "Dag is verplicht",
+  "monthRequired": "Maand is verplicht",
+  "yearRequired": "Jaar is verplicht",
+  "genderRequired": "Geslacht is verplicht",
+  "countryRequired": "Land is verplicht",
+  "addressRequired": "Adres is verplicht",
+  "dateOfBirthPast": "Geboortedatum moet in het verleden liggen",
+
+  "preferredCommunication": "Voorkeurscommunicatie",
+
+  "bindTelegramTitle": "Telegram-account koppelen",
+  "bindWhatsappTitle": "WhatsApp-account koppelen",
+  "bindGmailTitle": "Gmail-account koppelen",
+  "bindEmailTitle": "E-mailaccount koppelen",
+
+  "bindEmailDetailsLine1": "Vul je e-mailadres in om je account te koppelen.",
+  "bindEmailDetailsLine2": "Zorg dat je toegang hebt tot het opgegeven e-mailadres.",
+
+  "bindWhatsappDetails": "Vul je WhatsApp-nummer in om je account te koppelen. Zorg dat je toegang hebt tot het opgegeven nummer.",
+
+  "bindTelegramDetailsLine1": "Vul je Telegram-gebruikersnaam in om je account te koppelen.",
+  "bindTelegramDetailsLine2": "Zorg dat je Telegram actief is en klopt.",
+
+  "emailCodeDescription": "We hebben een verificatiecode naar je e-mailadres gestuurd. Vul deze hieronder in om verder te gaan.",
+  "gmailCodeDescription": "We hebben een verificatiecode naar je Gmail-adres gestuurd. Vul deze hieronder in om verder te gaan.",
+  "whatsappCodeDescription": "We hebben een code naar je WhatsApp-nummer gestuurd. Vul deze hieronder in om verder te gaan.",
+
+  "telegramAuthorizationDescription": "Klik op de Telegram-knop hieronder en autoriseer je Telegram-account om verder te gaan.",
+
+  "resendCodeCountdown": "Je kunt de code over {{seconds}} seconden opnieuw versturen",
+  "resendCode": "Code opnieuw versturen",
+
+  "bindEmailButton": "E-mail koppelen",
+  "bindGmailButton": "Gmail koppelen",
+  "bindWhatsappButton": "WhatsApp koppelen",
+  "bindTelegramButton": "Telegram koppelen",
+
+  "confirm": "Bevestigen",
+  "cancel": "Annuleren",
+  "openTelegram": "Telegram openen",
+  "usernamePlaceholder": "@jouw_gebruikersnaam",
+
+  "telegramUsernameRequired": "Telegram-gebruikersnaam is verplicht",
+  "whatsappNumberRequired": "WhatsApp-nummer is verplicht",
+  "whatsappCountryCodeRequired": "Landcode is verplicht",
+  "whatsappCodeRequired": "Verificatiecode is verplicht",
+  "gmailRequired": "Gmail-adres is verplicht",
+  "gmailCodeRequired": "Verificatiecode is verplicht",
+  "emailRequired": "E-mailadres is verplicht",
+  "emailCodeRequired": "Verificatiecode is verplicht"
+}

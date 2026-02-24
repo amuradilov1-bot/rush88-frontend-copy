@@ -15,7 +15,7 @@ import {
 export type ModalVariant = 'confirm' | 'default';
 
 export type ModalVariantsProps = {
-  variant: ModalVariant;
+  variant?: ModalVariant;
 };
 
 export type ModalProps = {
@@ -24,18 +24,23 @@ export type ModalProps = {
   isVisible?: boolean;
   onClose: (value: boolean) => void;
   className?: string;
+  classNameWindow?: string;
   showOnlyChildren?: boolean;
   closeOnOverlayClick?: boolean;
 } & ModalVariantsProps;
 
+/** @TODO Add re-usable ModalProvider with active modal state management
+ * references: CommunicationModalContext in ProfileInfoForm
+ */
 export const Modal = ({
   children,
   title,
   isVisible,
   onClose,
-  variant,
   className,
+  classNameWindow,
   showOnlyChildren,
+  variant = 'default',
   closeOnOverlayClick = true,
 }: ModalProps) => {
   const handleOnClose = useCallback(() => {
@@ -73,7 +78,7 @@ export const Modal = ({
       ></div>
       <div
         data-state={isVisible ? 'open' : 'closed'}
-        className={cn(modalWindow())}
+        className={cn(modalWindow(), classNameWindow)}
         onClick={event => event.stopPropagation()}
       >
         {showOnlyChildren ? (

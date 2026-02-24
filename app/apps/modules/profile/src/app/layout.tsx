@@ -1,6 +1,5 @@
 import './global.css';
 
-import { TranslationsProvider } from '@/libs/i18n/components/TranslationsProvider';
 import { auth } from '@/auth';
 import { AppShell } from '@rush88/layouts';
 
@@ -22,11 +21,9 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-        <TranslationsProvider locale={locale} namespaces={['common']}>
-          <AppShell locale={locale} isAuthenticated={!!session?.user}>
-            {children}
-          </AppShell>
-        </TranslationsProvider>
+        <AppShell locale={locale} isAuthenticated={!!session?.user}>
+          {children}
+        </AppShell>
       </body>
     </html>
   );

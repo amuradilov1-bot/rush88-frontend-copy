@@ -61,6 +61,12 @@
     },
     {
       "path": "../../libs/layouts"
+    },
+    {
+      "path": "../../libs/ui"
+    },
+    {
+      "path": "../../libs/constants"
     }
   ]
 }

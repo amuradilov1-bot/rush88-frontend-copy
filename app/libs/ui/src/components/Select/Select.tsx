@@ -50,14 +50,14 @@ const SelectContent = ({
     <SelectPrimitive.Content
       className={cn(
         'border-tertiary-700 bg-tertiary-700 rounded-sm rounded-t-none border-none',
-        'relative z-50 max-h-[--radix-select-content-available-height] min-w-full origin-[--radix-select-content-transform-origin] overflow-x-hidden overflow-y-auto',
+        'relative z-50 min-w-full origin-[--radix-select-content-transform-origin] overflow-x-hidden overflow-y-visible',
         'data-[side=bottom]:translate-y-0 data-[side=left]:-translate-x-0 data-[side=right]:translate-x-0 data-[side=top]:-translate-y-0',
         className,
       )}
       position={position}
       {...props}
     >
-      <SelectPrimitive.Viewport className="h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]">
+      <SelectPrimitive.Viewport className="h-[var(--radix-select-trigger-height)] max-h-60 w-full min-w-[var(--radix-select-trigger-width)]">
         {children}
       </SelectPrimitive.Viewport>
     </SelectPrimitive.Content>

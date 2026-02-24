@@ -4,6 +4,7 @@ import { Description } from './Description';
 import { useFormState } from 'react-hook-form';
 import { LabelProps, Label } from '../../../Label';
 import { ErrorMessage, ErrorMessageProps } from './ErrorMessage';
+import { LabelSuffix } from './LabelSuffix';
 
 export type FieldProps = Omit<ComponentProps<'div'>, 'children'> & {
   id?: string;
@@ -13,6 +14,9 @@ export type FieldProps = Omit<ComponentProps<'div'>, 'children'> & {
   labelBarProps?: ComponentProps<'div'>;
   description?: string;
   errorVariant?: ErrorMessageProps['variant'];
+  /** Renders in the top-right of the label row (e.g. optional badge). */
+  labelSuffix?: ReactNode;
+  errorPosition?: 'absolute' | 'relative';
   children: (fieldProps: {
     id: string;
     'aria-describedby': string;
@@ -29,6 +33,8 @@ export const Field = ({
   labelBarProps,
   description,
   errorVariant,
+  labelSuffix,
+  errorPosition = 'relative',
   children,
   ...props
 }: FieldProps) => {
@@ -50,12 +56,12 @@ export const Field = ({
   };
 
   return (
-    <div className={cn('mb-4', className)} {...props}>
+    <div className={cn('relative mb-4', className)} {...props}>
       {label && (
         <div
           {...labelBarProps}
           className={cn(
-            'mb-1.5 flex justify-between',
+            'mb-1.5 flex items-center justify-between',
             labelBarProps?.className,
           )}
         >
@@ -66,13 +72,15 @@ export const Field = ({
           >
             {label}
           </Label>
+
+          {labelSuffix && <LabelSuffix>{labelSuffix}</LabelSuffix>}
         </div>
       )}
 
       {children(fieldProps)}
 
       <ErrorMessage
-        className="mt-0"
+        className={cn('mt-0', errorPosition)}
         id={errorId}
         message={errorMessage}
         variant={errorVariant}

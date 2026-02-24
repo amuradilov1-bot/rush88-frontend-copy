@@ -1,0 +1,15 @@
+# @rush88/constants
+
+Shared constants for Rush88 applications.
+
+## Installation
+
+This is an internal library. Import directly via the path alias:
+
+```ts
+import { COUNTRIES_MAP } from '@rush88/constants';
+```
+
+## Running unit tests
+
+Run `nx test constants` to execute the unit tests via [Jest](https://jestjs.io).

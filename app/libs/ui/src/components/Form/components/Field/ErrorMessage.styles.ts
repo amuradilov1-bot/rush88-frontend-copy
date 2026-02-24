@@ -7,6 +7,7 @@ export const errorMessageVariants = cva(
       variant: {
         default: 'bg-danger-500 text-neutral-0',
         transparent: 'bg-transparent text-danger-500',
+        snackbar: 'bg-danger-500 text-neutral-0 size-fit ml-auto',
       },
     },
     defaultVariants: {

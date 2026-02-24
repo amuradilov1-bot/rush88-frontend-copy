@@ -88,3 +88,5 @@ export * from './Gmail';
 export * from './Messenger';
 export * from './X';
 export * from './Share';
+export * from './Google';
+export * from './PostOffice';

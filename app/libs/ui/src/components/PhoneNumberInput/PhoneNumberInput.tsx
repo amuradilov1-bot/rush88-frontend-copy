@@ -4,58 +4,18 @@ import { useState, useEffect, useMemo } from 'react';
 import { Input, Popover, Command, Button } from '../../components';
 import ReactCountryFlag from 'react-country-flag';
 import { useTranslation } from 'react-i18next';
-
-import metadataRaw from 'libphonenumber-js/metadata.max.json';
-
-const metadata = metadataRaw as {
-  countries: Record<string, unknown[]>;
-};
-
-type CountryCode = keyof typeof metadata.countries;
-
-type PhoneCountry = {
-  code: CountryCode;
-  callingCode: string;
-  name: string | null;
-  maxLength: number;
-  minLength: number;
-};
-
-const SORTED_COUNTRIES: readonly PhoneCountry[] = Object.entries(
-  metadata.countries,
-)
-  .map(([code, data]) => {
-    const callingCode = String(data[0] ?? '');
-    const possibleLengthsRaw = data[3];
-    const possibleLengths = Array.isArray(possibleLengthsRaw)
-      ? (possibleLengthsRaw.filter(n => typeof n === 'number') as number[])
-      : [];
-
-    if (possibleLengths.length === 0) return null;
-
-    const maxL = Math.max(...possibleLengths);
-    const minL = Math.min(...possibleLengths);
-
-    const name =
-      new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || null;
-
-    return {
-      code: code as CountryCode,
-      callingCode,
-      name,
-      maxLength: maxL,
-      minLength: minL,
-    } satisfies PhoneCountry;
-  })
-  .filter((c): c is PhoneCountry => c !== null)
-  .sort((a, b) => (a.name ?? a.code).localeCompare(b.name ?? b.code));
+import {
+  PHONE_COUNTRIES,
+  type PhoneCountry,
+  type PhoneCountryCode,
+} from '@rush88/constants';
 
 type PhoneNumberInputProps = {
   value: string | null;
-  countryCode: CountryCode | null;
+  countryCode: PhoneCountryCode | null;
   placeholder?: string;
   onInputChange: (newValue: string) => void;
-  onCountryCodeChange: (newCountryCode: CountryCode | null) => void;
+  onCountryCodeChange: (newCountryCode: PhoneCountryCode | null) => void;
 };
 
 export const PhoneNumberInput = ({
@@ -69,7 +29,7 @@ export const PhoneNumberInput = ({
   const { t } = useTranslation('common');
 
   const selectedCountry = useMemo(
-    () => SORTED_COUNTRIES.find(c => c.code === countryCode) ?? null,
+    () => PHONE_COUNTRIES.find(c => c.code === countryCode) ?? null,
     [countryCode],
   );
 
@@ -154,7 +114,7 @@ export const PhoneNumberInput = ({
             />
 
             <Command.List className="max-h-80 overflow-y-auto border-none">
-              {SORTED_COUNTRIES.map(country => (
+              {PHONE_COUNTRIES.map(country => (
                 <Command.Item
                   key={country.code}
                   value={`${country.callingCode} ${country.name ?? country.code}`}

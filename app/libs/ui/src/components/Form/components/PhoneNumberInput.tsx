@@ -5,6 +5,7 @@ import { Field } from './Field';
 import { PhoneNumberInput as Base } from '../../PhoneNumberInput';
 import { InputGroup } from '../../InputGroup';
 import { InlineSubmitButton } from './InlineSubmitButton';
+import { cn } from '../../../utils';
 
 type PhoneNumberInputProps = {
   name: string;
@@ -14,6 +15,8 @@ type PhoneNumberInputProps = {
   submitButtonProps?: React.ComponentProps<
     typeof InlineSubmitButton
   >['buttonProps'];
+  errorVariant?: React.ComponentProps<typeof Field>['errorVariant'];
+  className?: string;
 };
 
 export const PhoneNumberInput = ({
@@ -22,6 +25,8 @@ export const PhoneNumberInput = ({
   placeholder,
   suffixAriaLabel,
   submitButtonProps,
+  errorVariant,
+  className,
 }: PhoneNumberInputProps) => {
   const { control, watch, formState } = useFormContext();
 
@@ -30,7 +35,11 @@ export const PhoneNumberInput = ({
   );
 
   return (
-    <Field name={name} className="mb-0">
+    <Field
+      name={name}
+      className={cn('mb-0', className)}
+      errorVariant={errorVariant}
+    >
       {() => (
         <InputGroup.Root>
           <Controller
