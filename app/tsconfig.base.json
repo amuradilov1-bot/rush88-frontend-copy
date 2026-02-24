@@ -32,6 +32,8 @@
       "@rush88/ui/*": ["libs/ui/src/*"],
       "@rush88/utils": ["libs/utils/src/index.ts"],
       "@rush88/utils/*": ["libs/utils/src/*"],
+      "@rush88/constants": ["libs/constants/src/index.ts"],
+      "@rush88/constants/*": ["libs/constants/src/*"],
       "@rush88/layouts": ["libs/layouts/src/index.ts"],
       "@rush88/layouts/*": ["libs/layouts/src/*"],
       "@rush88/error-handling": ["libs/error-handling/src/index.ts"],

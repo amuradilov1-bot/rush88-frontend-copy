@@ -8,7 +8,7 @@ const schema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   country: z.string().min(1, 'Please select a country'),
-  interests: z.array(z.string()).min(1, 'Please select at least one interest'),
+  interests: z.array(z.string()).optional(),
   terms: z.boolean().refine(val => val === true, 'You must accept terms'),
 });
 
@@ -126,6 +126,7 @@ const FormComponent = ({
         <Form.FieldInput
           name="password"
           type={Input.Password}
+          label="Current Password"
           placeholder="Enter your password"
           autoComplete="current-password"
           prefixElement={<button>Prefix</button>}
@@ -145,6 +146,7 @@ const FormComponent = ({
             options,
             placeholder: 'Select a country',
           }}
+          errorVariant="snackbar"
         />
 
         <Form.Combobox
@@ -157,6 +159,7 @@ const FormComponent = ({
             emptyListLabel: 'No interests found',
             selectedItemsLabel: 'Interests selected',
           }}
+          labelSuffix="*optional"
         />
 
         <Form.Checkbox

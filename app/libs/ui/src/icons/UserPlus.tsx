@@ -8,7 +8,7 @@ export const UserPlus = ({ ...props }: React.ComponentProps<'svg'>) => {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clip-path="url(#clip0_22090_155657)">
+      <g clipPath="url(#clip0_22090_155657)">
         <path
           d="M10.3522 11.329C13.5865 11.329 16.2083 8.79293 16.2083 5.66451C16.2083 2.53609 13.5865 0 10.3522 0C7.11796 0 4.49609 2.53609 4.49609 5.66451C4.49609 8.79293 7.11796 11.329 10.3522 11.329Z"
           fill="currentColor"

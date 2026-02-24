@@ -24,7 +24,7 @@ export const ErrorMessage = ({
 
   return (
     <Text
-      variant="bodySm"
+      variant={variant === 'snackbar' ? 'bodyXs' : 'bodySm'}
       className={cn(errorMessageVariants({ variant }), className)}
       id={id}
       {...props}

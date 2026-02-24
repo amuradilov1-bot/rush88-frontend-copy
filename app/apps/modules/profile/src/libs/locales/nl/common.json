@@ -55,5 +55,10 @@
         "x": "X.com"
       }
     }
+  },
+  "countryCodePicker": {
+    "code": "Code",
+    "search": "Zoeken",
+    "number": "Telefoonnummer"
   }
 }

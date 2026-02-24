@@ -55,5 +55,10 @@
         "x": "X.com"
       }
     }
+  },
+  "countryCodePicker": {
+    "code": "Сode",
+    "search": "Search",
+    "number": "Phone number"
   }
 }
