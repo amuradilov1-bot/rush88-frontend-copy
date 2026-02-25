@@ -3,14 +3,14 @@ import { clsx } from 'clsx';
 
 export const modalContainer = cva(
   clsx(
-    'absolute w-full min-h-full flex items-center justify-center max-sm:items-end left-0 top-0 transition-opacity duration-300 z-50 py-2 max-sm:pb-0',
+    'fixed w-full min-h-full flex items-center justify-center max-sm:items-end left-0 top-0 transition-opacity duration-300 z-50 py-2 max-sm:pb-0',
     'data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto',
     'overflow-y-auto',
   ),
 );
 
 export const modalOverlay = cva(
-  'absolute left-0 right-0 w-full min-h-full bg-dark-500',
+  'fixed left-0 right-0 w-full min-h-full bg-dark-500',
 );
 
 export const modalWindow = cva(

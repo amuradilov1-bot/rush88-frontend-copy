@@ -1,5 +1,6 @@
 {
   "personalInformation": "Personal Information",
+  "userInfo": "User Info",
   "save": "Save",
   "firstName": "First Name",
   "lastName": "Last Name",
@@ -17,6 +18,11 @@
   "female": "Female",
   "optional": "*optional",
 
+  "username": "User Name",
+  "kycVerification": "KYC Verification",
+  "phone": "Phone",
+  "email": "E-Mail",
+
   "firstNamePlaceholder": "Your name",
   "lastNamePlaceholder": "Your last name",
   "addressPlaceholder": "Enter address",
@@ -25,6 +31,7 @@
   "statePlaceholder": "Enter your state",
   "emailPlaceholder": "you@email.com",
   "gmailPlaceholder": "you@gmail.com",
+  "kycVerificationPlaceholder": "Enter your KYC verification code",
 
   "firstNameRequired": "First name is required",
   "lastNameRequired": "Last name is required",
@@ -43,22 +50,25 @@
   "bindGmailTitle": "Bind Gmail Account",
   "bindEmailTitle": "Bind Email Account",
 
-  "bindEmailDetailsLine1": "Enter your email address to bind your account.",
-  "bindEmailDetailsLine2": "Make sure you have access to provided email account.",
+  "bindEmailDetails": "Enter your email address to bind your account. Make sure you have access to provided email account.",
+  "bindGmailDetails": "Enter your email address to bind your account. Make sure you have access to provided email account.",
 
   "bindWhatsappDetails": "Enter your WhatsApp number to bind your account. Make sure you have access to provided number.",
 
-  "bindTelegramDetailsLine1": "Enter your Telegram username to bind your account.",
-  "bindTelegramDetailsLine2": "Make sure your Telegram is active and correct.",
+  "bindTelegramDetails": "Enter your Telegram username to bind your account. Make sure your Telegram is active and correct.",
 
   "emailCodeDescription": "We’ve sent a verification code to your email address. Enter it below to continue.",
   "gmailCodeDescription": "We’ve sent a verification code to your Gmail address. Enter it below to continue.",
   "whatsappCodeDescription": "We’ve sent a code to your WhatsApp number. Enter it below to continue.",
-
+  "phoneCodeDescription": "We’ve sent a verification code to your phone number. Enter it below to continue.",
   "telegramAuthorizationDescription": "Open Telegram button below and authorize your Telegram account to continue.",
 
   "resendCodeCountdown": "You can resend the code in {{seconds}} seconds",
   "resendCode": "Resend code",
+
+  "change": "Change",
+  "verify": "Verify",
+  "verified": "Verified",
 
   "bindEmailButton": "Bind Email",
   "bindGmailButton": "Bind Gmail",
@@ -70,12 +80,13 @@
   "openTelegram": "Open Telegram",
   "usernamePlaceholder": "@your_username",
 
-  "telegramUsernameRequired": "Telegram username is required",
+  "telegramUsernameRequired": "Please enter a valid Telegram username",
   "whatsappNumberRequired": "WhatsApp number is required",
   "whatsappCountryCodeRequired": "Country code is required",
-  "whatsappCodeRequired": "Verification code is required",
-  "gmailRequired": "Gmail address is required",
-  "gmailCodeRequired": "Verification code is required",
-  "emailRequired": "Email address is required",
-  "emailCodeRequired": "Verification code is required"
+  "gmailRequired": "Please enter a valid Gmail address",
+  "emailRequired": "Please enter a valid email address",
+  "verificationCodeRequired": "Please enter a valid code",
+
+  "phoneVerificationTitle": "Phone Verification",
+  "emailVerificationTitle": "Email Verification"
 }

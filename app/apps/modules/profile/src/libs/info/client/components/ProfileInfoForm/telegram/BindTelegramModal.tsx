@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Telegram, Form } from '@rush88/ui';
 import type { ModalProps } from '@rush88/ui';
-import { BindModal } from '../BindModal';
+import { InfoModal } from '../../InfoModal';
 import { TelegramBindForm } from './TelegramBindForm';
 import { TelegramAuthorizationScreen } from './TelegramAuthorizationScreen';
 import {
@@ -41,8 +41,8 @@ export const BindTelegramModal = (props: ModalProps) => {
   };
 
   return (
-    <BindModal title={t('bindTelegramTitle')} icon={<Telegram />} {...props}>
+    <InfoModal title={t('bindTelegramTitle')} icon={<Telegram />} {...props}>
       {stepContent[step]}
-    </BindModal>
+    </InfoModal>
   );
 };

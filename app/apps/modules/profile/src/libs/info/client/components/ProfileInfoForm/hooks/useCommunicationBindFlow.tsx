@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { FieldValues, UseFormReturn } from 'react-hook-form';
+import type { FieldValues, UseFormReturn, Path } from 'react-hook-form';
 import type { TFunction } from 'i18next';
 
 export const CommunicationBindStep = {
@@ -14,11 +14,8 @@ export type CommunicationBindStepType =
 
 type UseCommunicationBindFlowParams<TFormValues extends FieldValues> = {
   form: UseFormReturn<TFormValues>;
-  codeFieldName: keyof TFormValues;
-  codeRequiredKey:
-    | 'emailCodeRequired'
-    | 'gmailCodeRequired'
-    | 'whatsappCodeRequired';
+  codeFieldName: Path<TFormValues>;
+  codeRequiredKey: 'verificationCodeRequired';
   t: TFunction<'info'>;
   /** Called after successful verification submit. */
   onConfirm: (values: TFormValues) => void;
@@ -44,7 +41,7 @@ export const useCommunicationBindFlow = <TFormValues extends FieldValues>({
     const code = rawCode !== null ? String(rawCode) : '';
 
     if (!code.trim()) {
-      form.setError(codeFieldName as any, {
+      form.setError(codeFieldName, {
         message: t(codeRequiredKey),
       });
       return;

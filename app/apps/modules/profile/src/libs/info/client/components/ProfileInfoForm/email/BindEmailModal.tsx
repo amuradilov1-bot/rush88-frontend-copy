@@ -2,7 +2,7 @@
 
 import { Form, PostOffice } from '@rush88/ui';
 import type { ModalProps } from '@rush88/ui';
-import { BindModal } from '../BindModal';
+import { InfoModal } from '../../InfoModal';
 import {
   type CommunicationBindStepType,
   useCommunicationBindFlow,
@@ -26,7 +26,7 @@ export const BindEmailModal = (props: ModalProps) => {
     useCommunicationBindFlow<EmailBindSchema>({
       form,
       codeFieldName: 'emailCode',
-      codeRequiredKey: 'emailCodeRequired',
+      codeRequiredKey: 'verificationCodeRequired',
       t,
       onConfirm: values => {
         /** @TODO Implement backend integration */
@@ -42,8 +42,8 @@ export const BindEmailModal = (props: ModalProps) => {
   };
 
   return (
-    <BindModal title={t('bindEmailTitle')} icon={<PostOffice />} {...props}>
+    <InfoModal title={t('bindEmailTitle')} icon={<PostOffice />} {...props}>
       {stepContent[step]}
-    </BindModal>
+    </InfoModal>
   );
 };

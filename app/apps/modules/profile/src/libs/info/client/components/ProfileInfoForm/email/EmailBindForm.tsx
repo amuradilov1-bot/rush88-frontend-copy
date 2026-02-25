@@ -15,13 +15,7 @@ export const EmailBindForm = ({ form, onSubmit }: EmailBindFormProps) => {
 
   return (
     <BindDetailsForm<EmailBindSchema>
-      description={
-        <>
-          {t('bindEmailDetailsLine1')}
-          <br />
-          {t('bindEmailDetailsLine2')}
-        </>
-      }
+      description={t('bindEmailDetails')}
       form={form}
       onSubmit={onSubmit}
       submitLabel={t('bindEmailButton')}

@@ -90,3 +90,6 @@ export * from './X';
 export * from './Share';
 export * from './Google';
 export * from './PostOffice';
+export * from './Phone';
+export * from './UnverifiedIcon';
+export * from './VerifiedIcon';
