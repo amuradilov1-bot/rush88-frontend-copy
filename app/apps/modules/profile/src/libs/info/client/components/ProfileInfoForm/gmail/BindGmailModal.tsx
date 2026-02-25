@@ -2,7 +2,7 @@
 
 import { Form, Google } from '@rush88/ui';
 import type { ModalProps } from '@rush88/ui';
-import { BindModal } from '../BindModal';
+import { InfoModal } from '../../InfoModal';
 import {
   type CommunicationBindStepType,
   useCommunicationBindFlow,
@@ -26,7 +26,7 @@ export const BindGmailModal = (props: ModalProps) => {
     useCommunicationBindFlow<GmailBindSchema>({
       form,
       codeFieldName: 'gmailCode',
-      codeRequiredKey: 'gmailCodeRequired',
+      codeRequiredKey: 'verificationCodeRequired',
       t,
       onConfirm: values => {
         /** @TODO Implement backend integration */
@@ -42,8 +42,8 @@ export const BindGmailModal = (props: ModalProps) => {
   };
 
   return (
-    <BindModal title={t('bindGmailTitle')} icon={<Google />} {...props}>
+    <InfoModal title={t('bindGmailTitle')} icon={<Google />} {...props}>
       {stepContent[step]}
-    </BindModal>
+    </InfoModal>
   );
 };

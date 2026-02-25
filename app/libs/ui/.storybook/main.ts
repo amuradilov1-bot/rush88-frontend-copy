@@ -12,8 +12,8 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
-  async viteFinal(viteConfig) {
-    return mergeConfig(viteConfig, {
+  viteFinal: async viteConfig =>
+    mergeConfig(viteConfig, {
       plugins: [
         nxViteTsPaths(),
         svgr({
@@ -49,8 +49,7 @@ const config: StorybookConfig = {
         '**/*.gif',
         '**/*.svg',
       ],
-    });
-  },
+    }),
 };
 
 export default config;

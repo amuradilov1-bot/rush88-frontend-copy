@@ -11,10 +11,10 @@ type SwipeReplyWrapperProps = {
   children: React.ReactNode;
 };
 
-export function SwipeReplyWrapper({
+export const SwipeReplyWrapper = ({
   onReply,
   children,
-}: SwipeReplyWrapperProps) {
+}: SwipeReplyWrapperProps) => {
   const startX = useRef<number | null>(null);
   const [offsetX, setOffsetX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -130,4 +130,4 @@ export function SwipeReplyWrapper({
       </div>
     </div>
   );
-}
+};

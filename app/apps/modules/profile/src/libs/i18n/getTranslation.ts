@@ -8,9 +8,9 @@ import { defaultNS, headerName } from './settings';
 
 type Namespace = keyof CustomTypeOptions['resources'];
 
-export async function getTranslation(
+export const getTranslation = async (
   ns: Namespace[] = [defaultNS as Namespace],
-) {
+) => {
   const headerList = await headers();
   const lng = headerList.get(headerName) ?? 'en';
   const { i18n } = await initTranslations(lng, ns as string[]);
@@ -20,4 +20,4 @@ export async function getTranslation(
     i18n,
     lng: i18n.resolvedLanguage ?? 'en',
   };
-}
+};

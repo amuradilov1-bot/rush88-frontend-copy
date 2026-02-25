@@ -15,13 +15,7 @@ export const TelegramBindForm = ({ form, onSubmit }: TelegramBindFormProps) => {
 
   return (
     <BindDetailsForm<BindTelegramSchema>
-      description={
-        <>
-          {t('bindTelegramDetailsLine1')}
-          <br />
-          {t('bindTelegramDetailsLine2')}
-        </>
-      }
+      description={t('bindTelegramDetails')}
       form={form}
       onSubmit={onSubmit}
       submitLabel={t('bindTelegramButton')}

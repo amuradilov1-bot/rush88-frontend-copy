@@ -32,7 +32,7 @@ import {
   calendarWeekNumber,
 } from '../DatePicker.styles';
 
-function Calendar({
+const Calendar = ({
   className,
   classNames,
   showOutsideDays = false,
@@ -40,7 +40,7 @@ function Calendar({
   formatters,
   components,
   ...props
-}: React.ComponentProps<typeof DayPicker>) {
+}: React.ComponentProps<typeof DayPicker>) => {
   const defaultClassNames = getDefaultClassNames();
 
   return (
@@ -143,14 +143,14 @@ function Calendar({
       {...props}
     />
   );
-}
+};
 
-function CalendarDayButton({
+const CalendarDayButton = ({
   className,
   day,
   modifiers,
   ...props
-}: React.ComponentProps<typeof DayButton>) {
+}: React.ComponentProps<typeof DayButton>) => {
   const defaultClassNames = getDefaultClassNames();
 
   const ref = React.useRef<HTMLButtonElement>(null);
@@ -177,6 +177,6 @@ function CalendarDayButton({
       {...props}
     />
   );
-}
+};
 
 export { Calendar, CalendarDayButton };

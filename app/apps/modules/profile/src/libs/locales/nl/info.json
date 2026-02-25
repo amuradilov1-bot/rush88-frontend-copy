@@ -1,5 +1,6 @@
 {
   "personalInformation": "Persoonlijke informatie",
+  "userInfo": "Gebruikersinformatie",
   "save": "Opslaan",
   "firstName": "Voornaam",
   "lastName": "Achternaam",
@@ -25,6 +26,12 @@
   "statePlaceholder": "Voer provincie/staat in",
   "emailPlaceholder": "je@email.com",
   "gmailPlaceholder": "je@gmail.com",
+  "kycVerificationPlaceholder": "Voer je KYC-verificatiecode in",
+
+  "username": "Gebruikersnaam",
+  "kycVerification": "KYC-verificatie",
+  "phone": "Telefoon",
+  "email": "E-mail",
 
   "firstNameRequired": "Voornaam is verplicht",
   "lastNameRequired": "Achternaam is verplicht",
@@ -43,22 +50,25 @@
   "bindGmailTitle": "Gmail-account koppelen",
   "bindEmailTitle": "E-mailaccount koppelen",
 
-  "bindEmailDetailsLine1": "Vul je e-mailadres in om je account te koppelen.",
-  "bindEmailDetailsLine2": "Zorg dat je toegang hebt tot het opgegeven e-mailadres.",
+  "bindEmailDetails": "Vul je e-mailadres in om je account te koppelen. Zorg dat je toegang hebt tot het opgegeven e-mailadres.",
+  "bindGmailDetails": "Vul je e-mailadres in om je account te koppelen. Zorg dat je toegang hebt tot het opgegeven e-mailadres.",
 
   "bindWhatsappDetails": "Vul je WhatsApp-nummer in om je account te koppelen. Zorg dat je toegang hebt tot het opgegeven nummer.",
 
-  "bindTelegramDetailsLine1": "Vul je Telegram-gebruikersnaam in om je account te koppelen.",
-  "bindTelegramDetailsLine2": "Zorg dat je Telegram actief is en klopt.",
+  "bindTelegramDetails": "Vul je Telegram-gebruikersnaam in om je account te koppelen. Zorg dat je Telegram actief is en klopt.",
 
   "emailCodeDescription": "We hebben een verificatiecode naar je e-mailadres gestuurd. Vul deze hieronder in om verder te gaan.",
   "gmailCodeDescription": "We hebben een verificatiecode naar je Gmail-adres gestuurd. Vul deze hieronder in om verder te gaan.",
   "whatsappCodeDescription": "We hebben een code naar je WhatsApp-nummer gestuurd. Vul deze hieronder in om verder te gaan.",
-
+  "phoneCodeDescription": "We hebben een verificatiecode naar je telefoonnummer gestuurd. Vul deze hieronder in om verder te gaan.",
   "telegramAuthorizationDescription": "Klik op de Telegram-knop hieronder en autoriseer je Telegram-account om verder te gaan.",
 
   "resendCodeCountdown": "Je kunt de code over {{seconds}} seconden opnieuw versturen",
   "resendCode": "Code opnieuw versturen",
+
+  "change": "Wijzigen",
+  "verify": "Verifiëren",
+  "verified": "Geverifieerd",
 
   "bindEmailButton": "E-mail koppelen",
   "bindGmailButton": "Gmail koppelen",
@@ -70,12 +80,13 @@
   "openTelegram": "Telegram openen",
   "usernamePlaceholder": "@jouw_gebruikersnaam",
 
-  "telegramUsernameRequired": "Telegram-gebruikersnaam is verplicht",
+  "telegramUsernameRequired": "Vul een geldige Telegram-gebruikersnaam in",
   "whatsappNumberRequired": "WhatsApp-nummer is verplicht",
   "whatsappCountryCodeRequired": "Landcode is verplicht",
-  "whatsappCodeRequired": "Verificatiecode is verplicht",
-  "gmailRequired": "Gmail-adres is verplicht",
-  "gmailCodeRequired": "Verificatiecode is verplicht",
-  "emailRequired": "E-mailadres is verplicht",
-  "emailCodeRequired": "Verificatiecode is verplicht"
+  "gmailRequired": "Vul een geldig Gmail-adres in",
+  "emailRequired": "Vul een geldig e-mailadres in",
+  "verificationCodeRequired": "Vul een geldige code in",
+
+  "phoneVerificationTitle": "Telefoonverificatie",
+  "emailVerificationTitle": "E-mailverificatie"
 }

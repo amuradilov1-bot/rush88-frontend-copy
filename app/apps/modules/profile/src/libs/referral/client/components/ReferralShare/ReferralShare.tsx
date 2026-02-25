@@ -63,9 +63,9 @@ type ReferralShareProps = {
   labels?: ReferralShareLabels;
 };
 
-export function ReferralShare({
+export const ReferralShare = ({
   labels = DEFAULT_REFERRAL_SHARE_LABELS,
-}: ReferralShareProps) {
+}: ReferralShareProps) => {
   const channels = [
     {
       label: labels.channels.share,
@@ -206,4 +206,4 @@ export function ReferralShare({
       </section>
     </Card>
   );
-}
+};

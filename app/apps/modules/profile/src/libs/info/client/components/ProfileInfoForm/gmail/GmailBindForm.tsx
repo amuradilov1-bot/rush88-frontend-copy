@@ -15,13 +15,7 @@ export const GmailBindForm = ({ form, onSubmit }: GmailBindFormProps) => {
 
   return (
     <BindDetailsForm<GmailBindSchema>
-      description={
-        <>
-          {t('bindEmailDetailsLine1')}
-          <br />
-          {t('bindEmailDetailsLine2')}
-        </>
-      }
+      description={t('bindGmailDetails')}
       form={form}
       onSubmit={onSubmit}
       submitLabel={t('bindGmailButton')}

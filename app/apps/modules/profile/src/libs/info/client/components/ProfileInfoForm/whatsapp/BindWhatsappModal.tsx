@@ -2,7 +2,7 @@
 
 import { Form, WhatsApp } from '@rush88/ui';
 import type { ModalProps } from '@rush88/ui';
-import { BindModal } from '../BindModal';
+import { InfoModal } from '../../InfoModal';
 import {
   type CommunicationBindStepType,
   useCommunicationBindFlow,
@@ -32,7 +32,7 @@ export const BindWhatsappModal = (props: ModalProps) => {
     useCommunicationBindFlow<WhatsappBindSchema>({
       form,
       codeFieldName: 'whatsappCode',
-      codeRequiredKey: 'whatsappCodeRequired',
+      codeRequiredKey: 'verificationCodeRequired',
       t,
       onConfirm: values => {
         /** @TODO Implement backend integration */
@@ -53,8 +53,8 @@ export const BindWhatsappModal = (props: ModalProps) => {
   };
 
   return (
-    <BindModal title={t('bindWhatsappTitle')} icon={<WhatsApp />} {...props}>
+    <InfoModal title={t('bindWhatsappTitle')} icon={<WhatsApp />} {...props}>
       {stepContent[step]}
-    </BindModal>
+    </InfoModal>
   );
 };

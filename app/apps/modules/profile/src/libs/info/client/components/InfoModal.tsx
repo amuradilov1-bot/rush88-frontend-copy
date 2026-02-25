@@ -2,27 +2,29 @@
 
 import { Modal } from '@rush88/ui';
 import type { ModalProps } from '@rush88/ui';
-import { BindModalTitle } from './BindModalTitle';
 
-type BindModalProps = Omit<ModalProps, 'title'> & {
+import { InfoModalTitle } from './InfoModalTitle';
+
+type InfoModalProps = Omit<ModalProps, 'title'> & {
   title: React.ReactNode;
   icon: React.ReactNode;
   children: React.ReactNode;
 };
 
-export const BindModal = ({
+export const InfoModal = ({
   title,
   icon,
   children,
   ...modalProps
-}: BindModalProps) => (
+}: InfoModalProps) => (
   <Modal
-    classNameWindow="flex flex-col gap-4 w-full max-w-139 sm:p-8"
+    windowClassName="flex flex-col gap-4 w-full max-w-139 sm:p-8"
     variant="confirm"
     closeOnOverlayClick={false}
+    titleClassName="mb-0 sm:mb-0"
+    title={<InfoModalTitle title={title} icon={icon} />}
     {...modalProps}
   >
-    <BindModalTitle title={title} icon={icon} />
     {children}
   </Modal>
 );

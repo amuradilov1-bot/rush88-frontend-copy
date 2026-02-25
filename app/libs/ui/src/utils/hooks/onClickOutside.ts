@@ -1,25 +1,25 @@
 import { useEffect } from 'react';
 
-export function useOnClickOutside(
+export const useOnClickOutside = (
   ref: React.RefObject<HTMLElement | null>,
   callback: () => void,
   active = true,
   closeOnEsc = true,
-) {
+) => {
   useEffect(() => {
     if (!active) return;
 
-    function handleClickOutside(event: MouseEvent) {
+    const handleClickOutside = (event: MouseEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) {
         callback();
       }
-    }
+    };
 
-    function handleKeyDown(event: KeyboardEvent) {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (closeOnEsc && event.key === 'Escape') {
         callback();
       }
-    }
+    };
 
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -29,4 +29,4 @@ export function useOnClickOutside(
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [ref, callback, active, closeOnEsc]);
-}
+};

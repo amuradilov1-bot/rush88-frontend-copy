@@ -20,6 +20,7 @@ export const buttonVariants = cva(
         ghost:
           'bg-transparent border-1 border-tertiary-100 [&_svg]:text-tertiary-100 text-white',
         transparent: 'bg-transparent border-none',
+        soft: 'bg-primary-1250 hover:bg-primary-1270 active:bg-primary-1300',
       },
       size: {
         sm: 'py-2 px-2.5 text-sm',

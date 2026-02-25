@@ -4,20 +4,18 @@ import { ComponentProps } from 'react';
 
 type LabelSuffixProps = ComponentProps<'span'>;
 
-export function LabelSuffix({
+export const LabelSuffix = ({
   className,
   children,
   ...props
-}: LabelSuffixProps) {
-  return (
-    <Text
-      as="span"
-      variant="bodyXs"
-      weight="semibold"
-      className={cn('text-brand-text-100 leading-none', className)}
-      {...props}
-    >
-      {children}
-    </Text>
-  );
-}
+}: LabelSuffixProps) => (
+  <Text
+    as="span"
+    variant="bodyXs"
+    weight="semibold"
+    className={cn('text-brand-text-100 leading-none', className)}
+    {...props}
+  >
+    {children}
+  </Text>
+);

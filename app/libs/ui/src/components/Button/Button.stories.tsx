@@ -89,6 +89,9 @@ export const AllButtons: Story = {
         >
           <Search /> Search
         </Button>
+        <Button {...args} variant="soft" size="lg" icon iconPosition="right">
+          <Search /> Search
+        </Button>
         <Button
           {...args}
           variant="disabled"
@@ -120,6 +123,9 @@ export const AllButtons: Story = {
           icon
           iconPosition="right"
         >
+          <Search />
+        </Button>
+        <Button {...args} variant="soft" size="lg" icon iconPosition="right">
           <Search />
         </Button>
         <Button

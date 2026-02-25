@@ -1,11 +1,11 @@
 import { Text } from '@rush88/ui';
 
-type BindModalTitleProps = {
+type InfoModalTitleProps = {
   title: React.ReactNode;
   icon: React.ReactNode;
 };
 
-export const BindModalTitle = ({ title, icon }: BindModalTitleProps) => (
+export const InfoModalTitle = ({ title, icon }: InfoModalTitleProps) => (
   <div className="text-side-menu-100 flex items-center gap-3">
     {icon}
     <Text variant="bodyLg" weight="semibold" className="text-white uppercase">

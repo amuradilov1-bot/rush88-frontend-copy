@@ -24,7 +24,8 @@ export type ModalProps = {
   isVisible?: boolean;
   onClose: (value: boolean) => void;
   className?: string;
-  classNameWindow?: string;
+  windowClassName?: string;
+  titleClassName?: string;
   showOnlyChildren?: boolean;
   closeOnOverlayClick?: boolean;
 } & ModalVariantsProps;
@@ -38,7 +39,8 @@ export const Modal = ({
   isVisible,
   onClose,
   className,
-  classNameWindow,
+  windowClassName,
+  titleClassName,
   showOnlyChildren,
   variant = 'default',
   closeOnOverlayClick = true,
@@ -47,25 +49,22 @@ export const Modal = ({
     onClose(false);
   }, [onClose]);
 
-  useEffect(
-    function registerEscapeKeyListener() {
-      if (!isVisible || !closeOnOverlayClick) {
-        return;
+  useEffect(() => {
+    if (!isVisible || !closeOnOverlayClick) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        handleOnClose();
       }
+    };
 
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-          handleOnClose();
-        }
-      };
-
-      window.addEventListener('keydown', handleKeyDown);
-      return () => {
-        window.removeEventListener('keydown', handleKeyDown);
-      };
-    },
-    [closeOnOverlayClick, handleOnClose, isVisible],
-  );
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [closeOnOverlayClick, handleOnClose, isVisible]);
 
   return (
     <div
@@ -78,7 +77,7 @@ export const Modal = ({
       ></div>
       <div
         data-state={isVisible ? 'open' : 'closed'}
-        className={cn(modalWindow(), classNameWindow)}
+        className={cn(modalWindow(), windowClassName)}
         onClick={event => event.stopPropagation()}
       >
         {showOnlyChildren ? (
@@ -93,7 +92,13 @@ export const Modal = ({
               <Close />
             </Button>
             {title && (
-              <div className={cn(modalTitle(), !children && 'mb-0 sm:mb-0')}>
+              <div
+                className={cn(
+                  modalTitle(),
+                  titleClassName,
+                  !children && 'mb-0 sm:mb-0',
+                )}
+              >
                 {title}
               </div>
             )}

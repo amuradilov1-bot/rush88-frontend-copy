@@ -1,9 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCommunicationModal } from './CommunicationModalContext';
-import { BindModalLoading } from './BindModalLoading';
 import { Suspense } from 'react';
+
+import { InfoModalLoading } from '../InfoModalLoading';
+import { useCommunicationModal } from './CommunicationModalContext';
 
 const BindTelegramModal = dynamic(() =>
   import('./telegram/BindTelegramModal').then(
@@ -29,7 +30,7 @@ export const CommunicationBindModals = () => {
   const { activeModal, closeModal } = useCommunicationModal();
 
   return (
-    <Suspense fallback={<BindModalLoading />}>
+    <Suspense fallback={<InfoModalLoading />}>
       {activeModal === 'telegram' && (
         <BindTelegramModal isVisible onClose={closeModal} />
       )}
