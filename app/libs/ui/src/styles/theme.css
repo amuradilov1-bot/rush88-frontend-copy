@@ -102,7 +102,10 @@
   --color-tertiary-410: rgb(27, 34, 59);
   --color-tertiary-420: rgb(34, 56, 94);
   --color-tertiary-430: rgb(23, 45, 82);
+  --color-tertiary-440: rgba(41, 63, 100, 1);
   --color-tertiary-450: rgb(22, 37, 62);
+  --color-tertiary-460: rgba(40, 71, 122, 1);
+  --color-tertiary-470: rgba(25, 24, 42, 1);
   --color-tertiary-500: rgb(20, 33, 55);
   --color-tertiary-550: rgb(18, 34, 60);
   --color-tertiary-600: rgb(15, 27, 46);
@@ -132,10 +135,10 @@
   /* Dark colors */
   --color-dark-green-500: rgb(22, 60, 65);
   --color-dark-500: rgb(11, 10, 22, 0.88);
-  
-  --color-orange-border: rgb(254,90,28);
+
+  --color-orange-border: rgb(254, 90, 28);
   --color-green-border: rgb(84, 206, 35);
-  --color-yellow-text: rgb(254,223,0);
+  --color-yellow-text: rgb(254, 223, 0);
 
   --color-siderbar-yellow: rgb(254, 223, 0);
   --color-siderbar-dark: rgba(5, 10, 27, 1);
@@ -179,7 +182,7 @@
 
   --background-bg-gradient-app: linear-gradient(
     180deg,
-    #114D46 0%,
+    #114d46 0%,
     #111830 52.37%
   );
 
@@ -306,7 +309,8 @@
   --background-image-gradient-backdrop-dark-100: linear-gradient(
     0deg,
     var(--color-brand-form-blue-100) 21.63%,
-    transparent 100%);
+    transparent 100%
+  );
 
   --background-image-gradient-backdrop: linear-gradient(
     0deg,
@@ -378,6 +382,27 @@
     rgba(36, 179, 13, 0) 0%,
     rgba(36, 179, 13, 0.2) 100%
   );
+  /* Gradient border for active SelectCard.
+     CSS doesn't support gradient borders with border-radius natively
+     (border-image is incompatible with border-radius). Workaround: stack two
+     background-clip layers — padding-box fills the card body with a solid color,
+     border-box extends the gradient into the border area, which shows through
+     because the border color is set to transparent in the component. */
+
+  /* The gradient rendered in the border region: primary green fading to transparent top→bottom */
+  --background-image-gradient-select-card-active-border: linear-gradient(
+    180deg,
+    var(--color-primary-1400) 0%,
+    rgba(37, 180, 13, 0) 100%
+  );
+  /* padding-box = solid card body fill; border-box = gradient visible only in the border strip */
+  --background-select-card-active:
+    linear-gradient(var(--color-tertiary-390) 0 0) padding-box,
+    var(--background-image-gradient-select-card-active-border) border-box;
+  /* Same as above with a darker fill on hover */
+  --background-select-card-active-hover:
+    linear-gradient(var(--color-tertiary-460) 0 0) padding-box,
+    var(--background-image-gradient-select-card-active-border) border-box;
 
   /** Profile: Referral colors */
   /** @TODO: These should be renamed to be more generic, and not referral-specific */

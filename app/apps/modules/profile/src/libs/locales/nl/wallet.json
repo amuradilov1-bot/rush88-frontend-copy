@@ -1,5 +1,12 @@
 {
   "myWallet": "Mijn Portemonnee",
   "transactionHistory": "Transactiegeschiedenis",
-  "deposit": "Storten"
+  "deposit": "Storten",
+  "walletContent": {
+    "activeCurrency": "Actieve Valuta",
+    "otherAvailableCurrencies": "Andere Beschikbare Valuta's",
+    "money": "Geld",
+    "crypto": "Crypto",
+    "activeMethods": "Actieve methoden: {{count}}"
+  }
 }

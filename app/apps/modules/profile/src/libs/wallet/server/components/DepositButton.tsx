@@ -13,7 +13,7 @@ export const DepositButton = async () => {
       fit
       icon
       iconPosition="left"
-      className="mt-2 mr-4 ml-2 sm:mt-4"
+      className="mt-2 mr-4 ml-2 font-semibold sm:mt-4 sm:mr-8"
     >
       <Link href={PROFILE_ROUTES.deposit}>
         <MakeDepositIcon className="text-secondary" />

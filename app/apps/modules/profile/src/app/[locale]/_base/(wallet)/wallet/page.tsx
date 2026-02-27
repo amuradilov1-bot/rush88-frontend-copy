@@ -1,6 +1,10 @@
-// TODO: This is a placeholder page. We will implement the wallet page in the future.
-const WalletPage = () => {
-  return <p>Wallet</p>;
+import { WalletContent } from '@/libs/wallet/client/components';
+
+type Props = { params: Promise<{ locale: string }> };
+
+const WalletPage = async ({ params }: Props) => {
+  const { locale } = await params;
+  return <WalletContent locale={locale} />;
 };
 
 export default WalletPage;
