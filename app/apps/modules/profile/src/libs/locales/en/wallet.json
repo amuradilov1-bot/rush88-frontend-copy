@@ -1,5 +1,12 @@
 {
   "myWallet": "My Wallet",
   "transactionHistory": "Transaction History",
-  "deposit": "Deposit"
+  "deposit": "Deposit",
+  "walletContent": {
+    "activeCurrency": "Active Currency",
+    "otherAvailableCurrencies": "Other Available Currencies",
+    "money": "Money",
+    "crypto": "Crypto",
+    "activeMethods": "Active methods: {{count}}"
+  }
 }

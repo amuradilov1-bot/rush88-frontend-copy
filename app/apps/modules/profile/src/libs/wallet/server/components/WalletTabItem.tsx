@@ -19,7 +19,7 @@ export const WalletTabItem = ({
       value={value}
       asChild
       activeTabClassName={activeTabClassName}
-      className="shrink-0"
+      className="shrink-0 px-6 py-3"
     >
       <Link href={href} className="text-xs md:text-sm">
         {children}
