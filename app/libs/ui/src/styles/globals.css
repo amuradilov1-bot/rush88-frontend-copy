@@ -40,6 +40,39 @@
   font-size: --value(--text-h-*);
 }
 
+@utility scroll-block-fade-both {
+  mask-image: var(--background-image-scroll-fade-both);
+  -webkit-mask-image: var(--background-image-scroll-fade-both);
+
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+@utility scroll-block-fade-right {
+  mask-image: var(--background-image-scroll-fade-right);
+  -webkit-mask-image: var(--background-image-scroll-fade-right);
+
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+@utility scroll-block-fade-left {
+  mask-image: var(--background-image-scroll-fade-left);
+  -webkit-mask-image: var(--background-image-scroll-fade-left);
+
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
 @utility no-scrollbar {
   @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
 }

@@ -149,6 +149,28 @@
 
   --color-bluebarry-300: rgb(49, 74, 106);
 
+  --background-image-scroll-fade-both: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-black) 40px,
+    var(--color-black) calc(100% - 40px),
+    transparent 100%
+  );
+
+  --background-image-scroll-fade-right: linear-gradient(
+    90deg,
+    var(--color-black) 0%, 
+    var(--color-black) calc(100% - 40px), 
+    transparent 100%
+  );
+
+  --background-image-scroll-fade-left: linear-gradient(
+    90deg,
+    transparent 0%, 
+    var(--color-black) 40px, 
+    var(--color-black) 100%
+  );
+
   /* Primary gradients */
   --background-image-gradient-primary-100: linear-gradient(
     180deg,
@@ -235,6 +257,18 @@
     180deg,
     var(--color-tertiary-360) 0%,
     var(--color-tertiary-750) 100%
+  );
+
+  --background-image-gradient-simple-left: linear-gradient(
+    90deg,
+    var(--color-black) 0%, 
+    transparent 30px, 
+  );
+
+  --background-image-gradient-simple-right: linear-gradient(
+    90deg,
+    transparent 30px, 
+    var(--color-black) 100%
   );
 
   /* Modal gradient */
@@ -339,6 +373,8 @@
   --text-body-md--line-height: 150%;
   --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 150%;
+  --text-body-xlg: 1.375rem;
+  --text-body-xlg--line-height: 150%;
 
   /* Spacing */
   --spacing: 4px;
