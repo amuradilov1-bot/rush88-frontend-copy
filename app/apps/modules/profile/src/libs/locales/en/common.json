@@ -35,7 +35,8 @@
       "tournaments": "Tournaments",
       "jackpots": "Jackpots",
       "live": "Live Wire",
-      "store": "Bonus Store"
+      "store": "Bonus Store",
+      "wagered_games": "Most Wagered Games"
     },
     "referralShare": {
       "title": "Your Referral",

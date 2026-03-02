@@ -35,7 +35,8 @@
       "tournaments": "Toernooien",
       "jackpots": "Jackpots",
       "live": "Live-draad",
-      "store": "Bonuswinkel"
+      "store": "Bonuswinkel",
+      "wagered_games": "Meest ingezette spellen"
     },
     "referralShare": {
       "title": "Jouw verwijzing",

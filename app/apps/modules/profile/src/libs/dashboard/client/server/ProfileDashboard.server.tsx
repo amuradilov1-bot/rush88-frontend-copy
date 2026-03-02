@@ -4,6 +4,7 @@ import ProfileDashboardStatistic from '../components/ProfileDashboardStatistic';
 import ProfileDashboardCashback from '../components/ProfileDashboardCashback';
 import ProfileDashboardBonuses from '../components/ProfileDashboardBonuses';
 import ProfileDashboardCompetitions from '../components/ProfileDashboardCompetitions';
+import ProfileDashboardMostWageredGamesServer from './ProfileDashboardMostWageredGames.server';
 
 const USER_INFO = {
   userId: 'SP000000001',
@@ -61,6 +62,8 @@ const DashboardServer = () => {
         jackpots={USER_INFO.jackpots}
         live={USER_INFO.live_wire}
       />
+
+      <ProfileDashboardMostWageredGamesServer />
     </div>
   );
 };
