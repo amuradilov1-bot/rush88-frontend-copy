@@ -1,14 +1,14 @@
 import type { NextRequest } from 'next/server';
 import { i18nRouter } from 'next-i18n-router';
 
-export function proxy(request: NextRequest) {
+export const proxy = (request: NextRequest) => {
   const res = i18nRouter(request, {
     locales: ['en', 'nl'],
     defaultLocale: 'en',
   });
 
   return res;
-}
+};
 
 export const config = {
   matcher: [

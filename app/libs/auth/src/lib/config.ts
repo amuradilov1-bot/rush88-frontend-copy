@@ -33,9 +33,9 @@ const DAY_1 = 24 * 60 * 60;
  * Without this pattern: Each app would need its own NextAuth config, risking
  * inconsistent cookie settings that break cross-app session sharing.
  */
-export async function createAuthConfig(
+export const createAuthConfig = async (
   options: AuthConfigOptions,
-): Promise<NextAuthConfig> {
+): Promise<NextAuthConfig> => {
   const reqHeaders = await headers();
   const hostname = getHostFromHeaders(reqHeaders);
   const origin = getOriginFromHeaders(reqHeaders);
@@ -55,7 +55,7 @@ export async function createAuthConfig(
             otp: { label: 'OTP', type: 'text' },
             authData: { label: 'AuthData', type: 'text' },
           },
-          async authorize(credentials) {
+          authorize: async credentials => {
             if (!authorizeHandler) {
               throw new AuthenticationError(
                 'authorizeHandler is required for auth app',
@@ -90,7 +90,7 @@ export async function createAuthConfig(
        * For example, user will be redirected to https://rush88.com/login instead of /login
        * which will allow us to keep users on the same casino (domain) that they used.
        */
-      async redirect({ url }) {
+      redirect: async ({ url }) => {
         if (url.startsWith('/')) return `${origin}${url}`;
         try {
           if (new URL(url).origin === origin) return url;
@@ -102,7 +102,7 @@ export async function createAuthConfig(
       // MULTI-ZONE AUTH: JWT callback runs on login (auth app) AND session read (all apps).
       // Copies user data + tokens into JWT on login; token already contains data on subsequent reads.
       // Also handles proactive token refresh when access token expires.
-      async jwt({ token, user, trigger, session }) {
+      jwt: async ({ token, user, trigger, session }) => {
         /**
          * Whenever we update the session (e.g. after refreshing tokens or calling update() from useSession),
          * we get a trigger 'update' with the latest session data.
@@ -165,7 +165,7 @@ export async function createAuthConfig(
       },
       // MULTI-ZONE AUTH: Session callback runs on every auth() call.
       // Extracts user data + tokens from JWT into session object for app consumption.
-      session({ session, token }) {
+      session: ({ session, token }) => {
         if (token && session.user) {
           session.user.id = token.id as string;
           session.user.email = token.email ?? '';
@@ -192,4 +192,4 @@ export async function createAuthConfig(
     // Proxy changes Host header; without trustHost, NextAuth rejects requests as CSRF.
     trustHost: true,
   };
-}
+};

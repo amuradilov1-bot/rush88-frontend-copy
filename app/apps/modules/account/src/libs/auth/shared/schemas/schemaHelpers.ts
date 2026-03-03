@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { AuthLoginMethod } from '@rush88/api';
+import { getRequiredPasswordValidator } from '@rush88/utils';
 import { AuthFormValidationMessages } from '../types';
 import {
   getRequiredEmailValidator,
   getRequiredPhoneValidator,
-  getRequiredPasswordValidator,
 } from '@/libs/common/shared/utils';
 import { DEFAULT_VALIDATION_MESSAGES } from './validationMessages';
 

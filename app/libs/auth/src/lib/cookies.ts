@@ -5,13 +5,16 @@ import { getDomainWithoutSubdomain } from '@rush88/utils';
  * Create cookie configuration for NextAuth that enables session sharing
  * across subdomains (e.g., account.rush88.com and rush88.com).
  */
-export function createCookieConfig(hostname: string): Partial<CookiesOptions> {
+export const createCookieConfig = (
+  hostname: string,
+): Partial<CookiesOptions> => {
   // MULTI-ZONE AUTH: Extract root domain (e.g., '.rush88.com') for cross-subdomain sharing.
   // Cookie set on '.rush88.com' is readable by account.rush88.com AND rush88.com.
   const domain = getDomainWithoutSubdomain(hostname);
 
   // DEV: localhost uses non-secure cookies (no HTTPS) | PROD: requires Secure flag
-  const isSecure = !hostname.includes('localhost');
+  const isSecure =
+    process.env.NODE_ENV !== 'development' && !hostname.includes('localhost');
   // SECURITY: __Secure- prefix guarantees cookie was set over HTTPS (browser-enforced).
   const prefix = isSecure ? '__Secure-' : '';
 
@@ -44,4 +47,4 @@ export function createCookieConfig(hostname: string): Partial<CookiesOptions> {
       options: { ...baseOptions, httpOnly: false },
     },
   };
-}
+};
