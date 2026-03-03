@@ -10,7 +10,7 @@ import {
   WALLET_TABS,
   WalletTab,
   type WalletTabValue,
-} from '@/libs/wallet/common/shared';
+} from '@/libs/wallet/shared';
 
 const TAB_LABEL_KEYS: Record<WalletTabValue, string> = {
   wallet: 'myWallet',

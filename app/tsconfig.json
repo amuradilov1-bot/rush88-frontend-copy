@@ -47,6 +47,9 @@
     },
     {
       "path": "./libs/error-handling"
+    },
+    {
+      "path": "./libs/constants"
     }
   ],
   "ts-node": {

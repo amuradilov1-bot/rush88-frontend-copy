@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Rush88AppShell } from './rush88/AppShell';
+import { Toaster } from '@rush88/ui';
 
 export function AppShell({
   children,
@@ -13,6 +14,7 @@ export function AppShell({
   return (
     <Rush88AppShell locale={locale} isAuthenticated={isAuthenticated}>
       {children}
+      <Toaster />
     </Rush88AppShell>
   );
 }

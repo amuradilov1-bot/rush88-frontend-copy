@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import { usePathname } from 'next/navigation';
 import { WalletTabsRoot } from './WalletTabsRoot';
 import { PROFILE_ROUTES } from '@/libs/common/shared/routes';
-import { DEFAULT_WALLET_TAB } from '@/libs/wallet/common/shared';
+import { DEFAULT_WALLET_TAB } from '@/libs/wallet/shared';
 
 jest.mock('next/navigation', () => ({ usePathname: jest.fn() }));
 

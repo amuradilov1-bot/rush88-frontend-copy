@@ -7,6 +7,8 @@
     "otherAvailableCurrencies": "Other Available Currencies",
     "money": "Money",
     "crypto": "Crypto",
-    "activeMethods": "Active methods: {{count}}"
+    "activeMethods": "Active methods: {{count}}",
+    "activeLabel": "Default",
+    "setAsDefault": "{{name}} set as default"
   }
 }

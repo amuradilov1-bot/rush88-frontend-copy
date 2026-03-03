@@ -398,6 +398,8 @@
   /** Icon colors */
   --color-icon-primary: rgba(84, 206, 35, 1);
   --color-icon-container-primary: rgba(5, 10, 27, 1);
+  --color-avatar-primary: rgb(255, 192, 53);
+  --color-avatar-highlight: rgb(255, 227, 165);
   --color-facebook-primary: rgba(21, 90, 188, 1);
   --color-whatsapp-primary: rgba(35, 176, 25, 1);
   --color-telegram-primary: rgba(14, 150, 195, 1);

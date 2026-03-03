@@ -38,3 +38,4 @@ export * from './Card';
 export * from './Switch';
 export * from './Separator';
 export * from './StatisticTile';
+export * from './Toast';
