@@ -38,16 +38,20 @@ Object.defineProperty(document, 'elementFromPoint', {
   writable: true,
 });
 
-jest.mock('@rush88/utils', () => ({
-  getDefaultCountryCode: jest.fn(() => 'US'),
-  isValidPhoneNumber: jest.fn(() => false),
-  parsePhoneNumber: jest.fn(() => null),
-  AUTH_ROUTES: {
-    LOGIN: '/account/login',
-    REGISTER: '/account/register',
-    LOGOUT: '/account/logout',
-  },
-}));
+jest.mock('@rush88/utils', () => {
+  const actual = jest.requireActual('@rush88/utils');
+  return {
+    ...actual,
+    getDefaultCountryCode: jest.fn(() => 'US'),
+    isValidPhoneNumber: jest.fn(() => false),
+    parsePhoneNumber: jest.fn(() => null),
+    AUTH_ROUTES: {
+      LOGIN: '/account/login',
+      REGISTER: '/account/register',
+      LOGOUT: '/account/logout',
+    },
+  };
+});
 
 jest.mock('@rush88/hooks', () => ({
   useCountdown: jest.fn(() => ({

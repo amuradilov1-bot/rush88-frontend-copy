@@ -12,7 +12,7 @@ const baseInputStyles = clsx(
   'relative w-full h-9 sm:h-10.5 ',
 );
 
-export const inputContainerVariants = cva('flex w-full');
+export const inputContainerVariants = cva('flex w-full relative');
 
 export const inputVariants = cva('', {
   variants: {

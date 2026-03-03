@@ -11,3 +11,7 @@ export {
 // Avatar endpoints
 export { useDeleteAvatarMutation } from './user/avatar/useDeleteAvatarMutation';
 export { DELETE_AVATAR_FLAG, deleteAvatar } from './user/avatar/avatar';
+
+// Password endpoints
+export { updatePassword } from './user/password';
+export type { UpdatePasswordParams } from './user/password';

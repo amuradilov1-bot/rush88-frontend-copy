@@ -1,3 +1,1 @@
-export async function GET() {
-  return new Response('Hello, from API!');
-}
+export const GET = async () => new Response('Hello, from API!');

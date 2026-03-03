@@ -28,10 +28,14 @@ jest.mock('@rush88/hooks', () => ({
 const mockIsValidPhoneNumber = jest.fn();
 const mockParsePhoneNumber = jest.fn();
 
-jest.mock('@rush88/utils', () => ({
-  isValidPhoneNumber: (...args: unknown[]) => mockIsValidPhoneNumber(...args),
-  parsePhoneNumber: (...args: unknown[]) => mockParsePhoneNumber(...args),
-}));
+jest.mock('@rush88/utils', () => {
+  const actual = jest.requireActual('@rush88/utils');
+  return {
+    ...actual,
+    isValidPhoneNumber: (...args: unknown[]) => mockIsValidPhoneNumber(...args),
+    parsePhoneNumber: (...args: unknown[]) => mockParsePhoneNumber(...args),
+  };
+});
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({

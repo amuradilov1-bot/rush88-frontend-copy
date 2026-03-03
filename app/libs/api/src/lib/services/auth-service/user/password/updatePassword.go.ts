@@ -1,0 +1,29 @@
+import { fetchWrapper } from '../../../../fetch/fetchWrapper';
+import { AUTH_SERVICE_BASE_URL } from '../../config';
+import { normalizer, type UpdatePasswordParams } from './updatePassword.php';
+import type { TokenProvider } from '../../../../tokenProvider';
+
+export async function updatePassword(
+  params: UpdatePasswordParams,
+  tokenProvider?: TokenProvider,
+): Promise<unknown> {
+  const headers: Record<string, string> = {};
+
+  if (tokenProvider) {
+    const token = await tokenProvider.getAccessToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  const response = await fetchWrapper(
+    `${AUTH_SERVICE_BASE_URL}/auth-service/v1/user/password`,
+    {
+      method: 'PATCH',
+      body: params,
+      headers: Object.keys(headers).length > 0 ? headers : undefined,
+    },
+  );
+
+  return normalizer(response);
+}
