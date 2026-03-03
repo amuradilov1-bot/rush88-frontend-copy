@@ -17,6 +17,7 @@ export type SelectCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'> &
     value: string;
     active?: boolean;
     withActiveStatus?: boolean;
+    activeLabel?: string;
     onToggle?: (checked: boolean) => void;
     toggleChecked?: boolean;
     valueClassName?: string;
@@ -30,6 +31,7 @@ export const SelectCard = ({
   text,
   value,
   withActiveStatus,
+  activeLabel,
   onToggle,
   toggleChecked,
   valueClassName,
@@ -81,12 +83,22 @@ export const SelectCard = ({
         </div>
       )}
       {withActiveStatus && (
-        <span
-          className={cn(
-            'absolute top-2 right-3 h-2 w-2 rounded-full transition-colors duration-200 sm:right-2',
-            active ? 'bg-primary-1400' : 'bg-tertiary-440',
+        <section className="absolute top-2 right-3 flex items-center gap-1 sm:right-2 sm:gap-3">
+          {active && activeLabel && (
+            <Text
+              variant="bodyXs"
+              className="text-brand-text-100 hidden text-xs font-medium sm:block"
+            >
+              {activeLabel}
+            </Text>
           )}
-        />
+          <span
+            className={cn(
+              'h-2 w-2 rounded-full transition-colors duration-200',
+              active ? 'bg-primary-1400' : 'bg-tertiary-440',
+            )}
+          />
+        </section>
       )}
     </div>
   </>

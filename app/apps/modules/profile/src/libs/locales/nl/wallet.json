@@ -7,6 +7,8 @@
     "otherAvailableCurrencies": "Andere Beschikbare Valuta's",
     "money": "Geld",
     "crypto": "Crypto",
-    "activeMethods": "Actieve methoden: {{count}}"
+    "activeMethods": "Actieve methoden: {{count}}",
+    "activeLabel": "Standaard",
+    "setAsDefault": "{{name}} ingesteld als standaard"
   }
 }

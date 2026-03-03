@@ -1,5 +1,6 @@
 {
   "profile": {
+    "title": "Profile",
     "tabs": {
       "dashboard": "Dashboard",
       "wallet": "Wallet",

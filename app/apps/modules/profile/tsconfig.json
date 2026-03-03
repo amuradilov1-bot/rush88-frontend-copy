@@ -49,7 +49,10 @@
   ],
   "references": [
     {
-      "path": "../../../libs/ui"
+      "path": "../../../libs/theme"
+    },
+    {
+      "path": "../../../libs/constants"
     },
     {
       "path": "../../../libs/utils"
@@ -58,16 +61,16 @@
       "path": "../../../libs/hooks"
     },
     {
+      "path": "../../../libs/auth"
+    },
+    {
       "path": "../../../libs/layouts"
     },
     {
-      "path": "../../../libs/theme"
+      "path": "../../../libs/ui"
     },
     {
       "path": "./tsconfig.spec.json"
-    },
-    {
-      "path": "../../../libs/auth"
     }
   ]
 }

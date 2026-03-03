@@ -94,3 +94,4 @@ export * from './StarIcon';
 export * from './Phone';
 export * from './UnverifiedIcon';
 export * from './VerifiedIcon';
+export * from './UserProfileIcon';

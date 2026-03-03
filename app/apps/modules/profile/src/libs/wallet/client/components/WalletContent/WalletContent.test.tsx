@@ -2,10 +2,14 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
+import { toast } from '@rush88/ui';
 import { WalletContent } from './WalletContent';
 
 jest.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { resolvedLanguage: 'en' },
+  }),
 }));
 
 jest.mock('@rush88/ui', () => ({
@@ -15,12 +19,14 @@ jest.mock('@rush88/ui', () => ({
     toggleChecked,
     onClick,
     onToggle,
+    activeLabel,
   }: {
     text?: string;
     active?: boolean;
     toggleChecked?: boolean;
     onClick?: () => void;
     onToggle?: (checked: boolean) => void;
+    activeLabel?: string;
   }) => (
     <div
       data-text={text}
@@ -28,6 +34,7 @@ jest.mock('@rush88/ui', () => ({
       data-toggle-checked={
         toggleChecked !== undefined ? String(toggleChecked) : undefined
       }
+      data-active-label={active ? activeLabel : undefined}
       onClick={onClick}
     >
       {text}
@@ -40,6 +47,7 @@ jest.mock('@rush88/ui', () => ({
     <span>{children}</span>
   ),
   Separator: () => <hr />,
+  toast: { success: jest.fn() },
 }));
 
 jest.mock('@rush88/utils', () => ({
@@ -47,7 +55,11 @@ jest.mock('@rush88/utils', () => ({
 }));
 
 describe('WalletContent', () => {
-  const renderComponent = () => render(<WalletContent locale="en" />);
+  const renderComponent = () => render(<WalletContent />);
+
+  beforeEach(() => {
+    (toast.success as jest.Mock).mockClear();
+  });
 
   it('renders all ACTIVE_MONEY names (EUR, DBP, USD)', () => {
     renderComponent();
@@ -153,5 +165,54 @@ describe('WalletContent', () => {
     await user.click(toggleButtons[0]);
 
     expect(cardContainer).toHaveAttribute('data-toggle-checked', 'false');
+  });
+
+  it('only the selected active card has data-active-label', () => {
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section')!;
+    const cards = activeSection.querySelectorAll('[data-active-label]');
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveAttribute(
+      'data-active-label',
+      'walletContent.activeLabel',
+    );
+    // The labelled card is EUR (default selection)
+    expect(cards[0]).toHaveAttribute('data-active', 'true');
+  });
+
+  it('available section cards have no data-active-label', () => {
+    renderComponent();
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section')!;
+    const cards = availableSection.querySelectorAll('[data-active-label]');
+    // 6 money + 8 crypto = 14, none should have activeLabel
+    expect(cards).toHaveLength(0);
+  });
+
+  it('clicking an active money card calls toast.success', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section')!;
+    const eurCard = within(activeSection).getByText('EUR');
+    await user.click(eurCard);
+    expect(toast.success).toHaveBeenCalledTimes(1);
+    expect(toast.success).toHaveBeenCalledWith('walletContent.setAsDefault');
+  });
+
+  it('clicking an active crypto card calls toast.success', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section')!;
+    const cryptoCards = within(activeSection).getAllByText('BNB');
+    await user.click(cryptoCards[0]);
+    expect(toast.success).toHaveBeenCalledTimes(1);
+    expect(toast.success).toHaveBeenCalledWith('walletContent.setAsDefault');
   });
 });
