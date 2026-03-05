@@ -19,7 +19,7 @@
       "not_selected": "Avatar niet&nbsp;geselecteerd"
     },
     "dashboard": {
-      "level": "Niveau",
+      "level": "Niveau {{level}}",
       "statistics": "Statistieken",
       "bets": "Totaal aantal weddenschappen",
       "wagered": "Totaal ingezet",
@@ -37,7 +37,14 @@
       "jackpots": "Jackpots",
       "live": "Live-draad",
       "store": "Bonuswinkel",
-      "wagered_games": "Meest ingezette spellen"
+      "wagered_games": "Meest ingezette spellen",
+      "vip_levels": "VIP-niveaus",
+      "reach_level": "Bereik niveau {{itemLevel}}",
+      "claim": "Claim",
+      "claimed": "Geclaimd",
+      "xp_left": "{{xpLeft}}XP nodig om dit niveau te bereiken",
+      "forward": "Vooruit",
+      "backward": "Achteruit"
     },
     "referralShare": {
       "title": "Jouw verwijzing",

@@ -19,7 +19,7 @@
       "not selected": "Avatar not&nbsp;selected"
     },
     "dashboard": {
-      "level": "Level",
+      "level": "Level {{level}}",
       "statistics": "Statistics",
       "bets": "Total Bets",
       "wagered": "Total Wagered",
@@ -36,8 +36,15 @@
       "tournaments": "Tournaments",
       "jackpots": "Jackpots",
       "live": "Live Wire",
+      "wagered_games": "Most Wagered Games",
       "store": "Bonus Store",
-      "wagered_games": "Most Wagered Games"
+      "vip_levels": "VIP Levels",
+      "reach_level": "Reach level {{itemLevel}}",
+      "claim": "Claim",
+      "claimed": "Claimed",
+      "xp_left": "{{xpLeft}}XP left to reach this level",
+      "forward": "Forward",
+      "backward": "Backward"
     },
     "referralShare": {
       "title": "Your Referral",

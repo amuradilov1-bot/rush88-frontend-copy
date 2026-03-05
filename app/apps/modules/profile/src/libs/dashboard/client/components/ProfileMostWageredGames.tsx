@@ -40,7 +40,7 @@ const ProfileMostWageredGames = ({ games }: ProfileMostWageredGamesProps) => {
             height={48}
             className="rounded-sm md:h-14 md:w-14"
           />
-          <span className="md:text-body-md text-[10px] font-semibold text-white">
+          <span className="md:text-body-md text-center text-[10px] font-semibold text-white md:text-left">
             {game.name}
           </span>
         </div>
