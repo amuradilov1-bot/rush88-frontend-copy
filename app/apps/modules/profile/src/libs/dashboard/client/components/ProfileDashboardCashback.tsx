@@ -52,7 +52,7 @@ const ProfileDashboardCashback = ({
           </div>
         </StatisticTile>
         <StatisticTile
-          description={t('profile.dashboard.amount', {
+          description={t('profile.dashboard.cashback_amount', {
             defaultValue: 'Cashback Amount',
           })}
           descriptionClassName="text-body-xs md:text-body-md text-white/67 md:text-white font-medium"
