@@ -26,7 +26,7 @@
       "wins": "Totaal aantal overwinningen",
       "cashback": "Geld terug",
       "rate": "Cashback-tarief",
-      "amount": "Cashback-bedrag",
+      "cashback_amount": "Cashback-bedrag",
       "payout": "Cashback-uitbetaling",
       "bonuses": "Bonussen",
       "spins": "Gratis spins",
@@ -44,7 +44,15 @@
       "claimed": "Geclaimd",
       "xp_left": "{{xpLeft}}XP nodig om dit niveau te bereiken",
       "forward": "Vooruit",
-      "backward": "Achteruit"
+      "backward": "Achteruit",
+      "wagered_games": "Meest ingezette spellen",
+      "transactions": "Transacties",
+      "action": "Actie",
+      "amount": "Hoeveelheid",
+      "status": "Status",
+      "date": "Datum",
+      "showMore": "Laat meer zien",
+      "showLess": "Laat minder zien"
     },
     "referralShare": {
       "title": "Jouw verwijzing",

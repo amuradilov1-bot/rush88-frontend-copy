@@ -39,3 +39,4 @@ export * from './Switch';
 export * from './Separator';
 export * from './StatisticTile';
 export * from './Toast';
+export * from './Table';

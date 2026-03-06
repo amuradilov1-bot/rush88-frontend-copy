@@ -118,7 +118,10 @@
   --color-secondary-800: rgb(94, 35, 35);
 
   /* Tertiary palette */
+  --color-tertiary-50: rgb(130, 124, 188);
   --color-tertiary-100: rgb(97, 119, 158);
+  --color-tertiary-125: rgb(95, 114, 177);
+  --color-tertiary-150: rgb(65, 78, 125);
   --color-tertiary-200: rgb(70, 87, 145);
   --color-tertiary-300: rgb(58, 76, 107);
   --color-tertiary-302: rgb(56, 71, 97);
@@ -126,6 +129,7 @@
   --color-tertiary-315: rgb(45, 54, 87);
   --color-tertiary-320: rgb(41, 52, 89);
   --color-tertiary-322: rgb(40, 54, 77);
+  --color-tertiary-325: rgb(40, 50, 86);
   --color-tertiary-330: rgb(29, 39, 71);
   --color-tertiary-340: rgb(33, 59, 103);
   --color-tertiary-350: rgb(41, 68, 112);
@@ -151,6 +155,7 @@
   --color-tertiary-550: rgb(18, 34, 60);
   --color-tertiary-600: rgb(15, 27, 46);
   --color-tertiary-700: rgb(13, 24, 42);
+  --color-tertiary-710: rgb(13, 24, 45);
   --color-tertiary-750: rgb(17, 24, 48);
   --color-tertiary-755: rgb(17, 28, 48);
   --color-tertiary-800: rgb(15, 15, 15);
@@ -348,6 +353,18 @@
     180deg,
     var(--color-tertiary-360) 0%,
     var(--color-tertiary-750) 100%
+  );
+
+  --background-image-gradient-tertiary-105: linear-gradient(
+    180deg,
+    var(--color-tertiary-150) 0%,
+    var(--color-tertiary-325) 100%
+  );
+
+  --background-image-gradient-tertiary-110: linear-gradient(
+    180deg,
+    var(--color-tertiary-125) 0%,
+    var(--color-tertiary-325) 100%
   );
 
   --background-image-gradient-simple-left: linear-gradient(

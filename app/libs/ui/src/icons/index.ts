@@ -96,6 +96,7 @@ export * from './Phone';
 export * from './UnverifiedIcon';
 export * from './VerifiedIcon';
 export * from './UserProfileIcon';
+export * from './SandClockIcon';
 export * from './SwiperArrowIcon';
 export * from './CardDecoratorOut';
 export * from './CardDecoratorEdge';
