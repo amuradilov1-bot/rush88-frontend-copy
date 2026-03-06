@@ -26,7 +26,7 @@
       "wins": "Total Wins",
       "cashback": "Cashback",
       "rate": "Cashback rate",
-      "amount": "Cashback Amount",
+      "cashback_amount": "Cashback Amount",
       "payout": "Cashback Payout",
       "bonuses": "Bonuses",
       "spins": "Free Spins",
@@ -36,7 +36,6 @@
       "tournaments": "Tournaments",
       "jackpots": "Jackpots",
       "live": "Live Wire",
-      "wagered_games": "Most Wagered Games",
       "store": "Bonus Store",
       "vip_levels": "VIP Levels",
       "reach_level": "Reach level {{itemLevel}}",
@@ -44,7 +43,15 @@
       "claimed": "Claimed",
       "xp_left": "{{xpLeft}}XP left to reach this level",
       "forward": "Forward",
-      "backward": "Backward"
+      "backward": "Backward",
+      "wagered_games": "Most Wagered Games",
+      "transactions": "Transactions",
+      "action": "Action",
+      "amount": "Amount",
+      "status": "Status",
+      "date": "Date",
+      "showMore": "Show more",
+      "showLess": "Show less"
     },
     "referralShare": {
       "title": "Your Referral",

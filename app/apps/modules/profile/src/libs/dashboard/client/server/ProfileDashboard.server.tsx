@@ -7,6 +7,7 @@ import ProfileDashboardCashback from '../components/ProfileDashboardCashback';
 import ProfileDashboardBonuses from '../components/ProfileDashboardBonuses';
 import ProfileDashboardCompetitions from '../components/ProfileDashboardCompetitions';
 import ProfileDashboardMostWageredGamesServer from './ProfileDashboardMostWageredGames.server';
+import ProfileDashboardTransactionsServer from './ProfileDashboardTransactions.server';
 import ProfileDashboardVipCarousel from '@/libs/dashboard/client/components/ProfileDashboardVipCarousel';
 
 import RouletteIcon from 'public/images/roulette.avif';
@@ -371,14 +372,16 @@ const DashboardServer = () => {
         live={USER_INFO.live_wire}
       />
 
-      <ProfileDashboardMostWageredGamesServer />
-
       <ProfileDashboardVipCarousel
         items={VIP_LEVELS}
         userLevel={USER_INFO.currentLevel}
         requiredXP={USER_INFO.requiredXP}
         currentXP={USER_INFO.currentXP}
       />
+
+      <ProfileDashboardMostWageredGamesServer />
+
+      <ProfileDashboardTransactionsServer />
     </div>
   );
 };
