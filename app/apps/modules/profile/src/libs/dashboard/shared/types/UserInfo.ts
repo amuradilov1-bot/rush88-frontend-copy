@@ -7,7 +7,7 @@ export type TUserInfo = {
   userName: string;
   currentLevel: number;
   nextLevel: number;
-  rank: UserRank;
+  rank: UserRank | undefined;
   rankLevel: number;
   currentXP: number;
   requiredXP: number;

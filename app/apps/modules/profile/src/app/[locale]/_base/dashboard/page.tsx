@@ -1,4 +1,4 @@
-import DashboardServer from '@/libs/dashboard/client/server/ProfileDashboard.server';
+import DashboardServer from '@/libs/dashboard/server/components/ProfileDashboard.server';
 
 export default function DashboardPage() {
   return <DashboardServer />;
