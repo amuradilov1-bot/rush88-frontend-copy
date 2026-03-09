@@ -64,7 +64,7 @@ export const ActiveWithActiveStatus: Story = {
 };
 
 export const WithDefaultLabel: Story = {
-  args: { withActiveStatus: true, active: true, defaultLabel: 'Default' },
+  args: { withActiveStatus: true, active: true, label: 'Default' },
 };
 
 const InteractiveDefaultLabelRender = (
@@ -98,6 +98,6 @@ export const InteractiveDefaultLabel: Story = {
   render: args => <InteractiveDefaultLabelRender {...args} />,
   args: {
     withActiveStatus: true,
-    defaultLabel: 'Default',
+    label: 'Default',
   },
 };

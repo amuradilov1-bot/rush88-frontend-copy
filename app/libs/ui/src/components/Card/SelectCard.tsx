@@ -17,11 +17,29 @@ export type SelectCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'> &
     value: string;
     active?: boolean;
     withActiveStatus?: boolean;
-    activeLabel?: string;
     onToggle?: (checked: boolean) => void;
     toggleChecked?: boolean;
     valueClassName?: string;
+    label?: string;
   };
+
+const SelectCardLabel = ({
+  children,
+  className,
+}: {
+  children: string;
+  className?: string;
+}) => (
+  <Text
+    variant="bodyXs"
+    className={cn(
+      'text-brand-text-100 hidden text-xs font-medium sm:block',
+      className,
+    )}
+  >
+    {children}
+  </Text>
+);
 
 export const SelectCard = ({
   className,
@@ -31,10 +49,10 @@ export const SelectCard = ({
   text,
   value,
   withActiveStatus,
-  activeLabel,
   onToggle,
   toggleChecked,
   valueClassName,
+  label,
   disabled,
   onClick,
   ...props
@@ -59,7 +77,7 @@ export const SelectCard = ({
       }}
       {...props}
     >
-      <div className="flex flex-col gap-2">
+      <section className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <span>{icon}</span>
           <Text variant="bodySm" className="font-extrabold text-white">
@@ -72,7 +90,7 @@ export const SelectCard = ({
         >
           {value}
         </Text>
-      </div>
+      </section>
       {onToggle && (
         <div className="flex self-end">
           <Switch
@@ -84,14 +102,7 @@ export const SelectCard = ({
       )}
       {withActiveStatus && (
         <section className="absolute top-2 right-3 flex items-center gap-1 sm:right-2 sm:gap-3">
-          {active && activeLabel && (
-            <Text
-              variant="bodyXs"
-              className="text-brand-text-100 hidden text-xs font-medium sm:block"
-            >
-              {activeLabel}
-            </Text>
-          )}
+          {label && <SelectCardLabel>{label}</SelectCardLabel>}
           <span
             className={cn(
               'h-2 w-2 rounded-full transition-colors duration-200',
@@ -99,6 +110,11 @@ export const SelectCard = ({
             )}
           />
         </section>
+      )}
+      {!withActiveStatus && label && (
+        <SelectCardLabel className="absolute top-2 right-3">
+          {label}
+        </SelectCardLabel>
       )}
     </div>
   </>

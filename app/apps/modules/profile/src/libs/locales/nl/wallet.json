@@ -9,6 +9,52 @@
     "crypto": "Crypto",
     "activeMethods": "Actieve methoden: {{count}}",
     "activeLabel": "Standaard",
-    "setAsDefault": "{{name}} ingesteld als standaard"
+    "setAsDefault": "{{name}} ingesteld als standaard",
+    "modals": {
+      "restricted": {
+        "title": "Valuta niet beschikbaar",
+        "description": "Deze valuta wordt niet ondersteund in uw regio.",
+        "confirm": "Begrepen"
+      },
+      "cannotDeactivate": {
+        "title": "Valuta kan niet worden uitgeschakeld",
+        "description": "Deze valuta heeft een beschikbaar saldo of openstaande transacties.",
+        "descriptionBalance": "Deze valuta heeft een beschikbaar saldo.",
+        "descriptionPending": "Deze valuta heeft openstaande transacties.",
+        "descriptionDefaultOnly": "Je moet minimaal één standaardvaluta actief houden.",
+        "descriptionWagering": "Deze valuta wordt momenteel gebruikt in actieve weddenschappen.",
+        "descriptionCompliance": "Deze valuta is vergrendeld vanwege compliance en kan niet worden uitgeschakeld.",
+        "confirm": "Begrepen"
+      },
+      "confirmActivate": {
+        "title": "{{name}} activeren?",
+        "confirm": "Activeren",
+        "cancel": "Annuleren"
+      },
+      "confirmSetDefault": {
+        "title": "{{name}} instellen als standaard?",
+        "confirm": "Bevestigen",
+        "cancel": "Annuleren"
+      },
+      "confirmDeactivate": {
+        "title": "{{name}} deactiveren?",
+        "confirm": "Deactiveren",
+        "cancel": "Annuleren"
+      },
+      "selectNewDefault": {
+        "title": "Selecteer nieuwe standaardvaluta",
+        "description": "Kies een nieuwe standaard voordat u {{name}} deactiveert.",
+        "confirm": "Deactiveren",
+        "cancel": "Annuleren"
+      }
+    },
+    "toasts": {
+      "activationFailed": "Activering mislukt. Probeer het opnieuw.",
+      "activated": "{{name}} succesvol geactiveerd.",
+      "deactivated": "{{name}} succesvol gedeactiveerd."
+    },
+    "labels": {
+      "unavailable": "Niet beschikbaar"
+    }
   }
 }

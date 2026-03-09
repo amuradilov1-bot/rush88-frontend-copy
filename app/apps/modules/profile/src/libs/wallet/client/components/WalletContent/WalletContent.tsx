@@ -1,43 +1,109 @@
 'use client';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { SelectCard, toast } from '@rush88/ui';
-import { formatNumber } from '@rush88/utils';
-import { AvailableCurrency } from '@/libs/wallet/shared/types';
-import { walletContentStyles } from './WalletContent.styles';
+import {
+  ActiveCurrencyMock,
+  AvailableCurrency,
+  CurrencyStatus,
+} from '@/libs/wallet/shared/types';
 import { CurrencyGroup } from './CurrencyGroup';
 import { CurrencySection } from './CurrencySection';
+import { useWalletContent } from './hooks';
+import { ActiveCurrencyCard } from './ActiveCurrencyCard';
+import { AvailableCurrencyCard } from './AvailableCurrencyCard';
+import { WalletModals } from './WalletModals';
+import { CurrencyGroup as CurrencyGroupType } from '@/libs/wallet/shared/types';
 
-const ACTIVE_MONEY: {
-  id: string;
-  name: string;
-  icon: string;
-  balance: number;
-  group: 'money';
-}[] = [
-  { id: 'eur', name: 'EUR', icon: '🇪🇺', balance: 10000, group: 'money' },
-  { id: 'dbp', name: 'DBP', icon: '🏴', balance: 0, group: 'money' },
-  { id: 'usd', name: 'USD', icon: '🇺🇸', balance: 0, group: 'money' },
+const ACTIVE_MONEY: ActiveCurrencyMock[] = [
+  {
+    id: 'eur',
+    name: 'EUR',
+    icon: '🇪🇺',
+    balance: 10000,
+    group: CurrencyGroupType.money,
+    isDefault: true,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'dbp',
+    name: 'DBP',
+    icon: '🏴',
+    balance: 0,
+    group: CurrencyGroupType.money,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'usd',
+    name: 'USD',
+    icon: '🇺🇸',
+    balance: 0,
+    group: CurrencyGroupType.money,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
 ];
 
-const ACTIVE_CRYPTO: {
-  id: string;
-  name: string;
-  icon: string;
-  balance: number;
-  group: 'crypto';
-}[] = [
-  { id: 'bnb-1', name: 'BNB', icon: '🔶', balance: 0, group: 'crypto' },
+const ACTIVE_CRYPTO: ActiveCurrencyMock[] = [
+  {
+    id: 'bnb-1',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: true,
+    hasActiveWagering: false,
+  },
   {
     id: 'bnb-2',
     name: 'BNB',
     icon: '🔶',
     balance: 10000000000000000,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
   },
-  { id: 'bnb-3', name: 'BNB', icon: '🔶', balance: 0, group: 'crypto' },
-  { id: 'bnb-4', name: 'BNB', icon: '🔶', balance: 0, group: 'crypto' },
-  { id: 'bnb-5', name: 'BNB', icon: '🔶', balance: 0, group: 'crypto' },
+  {
+    id: 'bnb-3',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: true,
+  },
+  {
+    id: 'bnb-4',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'bnb-5',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
 ];
 
 const AVAILABLE_MONEY: AvailableCurrency[] = [
@@ -46,48 +112,54 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     name: 'EUR',
     icon: '🇪🇺',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'dbp-a',
     name: 'DBP',
     icon: '🏴',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
   },
   {
     id: 'usd-a',
     name: 'USD',
     icon: '🇺🇸',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'try-a',
     name: 'TRY',
     icon: '🇹🇷',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: false,
+    status: CurrencyStatus.restricted,
   },
   {
     id: 'rub-a',
     name: 'RUB',
     icon: '🇷🇺',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'uah-a',
     name: 'UAH',
     icon: '🇺🇦',
     activeMethods: 16,
-    group: 'money',
+    group: CurrencyGroupType.money,
     isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
   },
 ];
 
@@ -97,121 +169,125 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'bnb-a2',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: false,
+    status: CurrencyStatus.restricted,
   },
   {
     id: 'bnb-a3',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'bnb-a4',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
   },
   {
     id: 'bnb-a5',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'bnb-a6',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: false,
+    status: CurrencyStatus.restricted,
   },
   {
     id: 'bnb-a7',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: true,
+    status: CurrencyStatus.regular,
   },
   {
     id: 'bnb-a8',
     name: 'BNB',
     icon: '🔶',
     activeMethods: 16,
-    group: 'crypto',
+    group: CurrencyGroupType.crypto,
     isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
   },
 ];
 
 export const WalletContent = () => {
-  const { t, i18n } = useTranslation('wallet');
-  const locale = i18n.resolvedLanguage ?? 'en';
-  const [selectedId, setSelectedId] = useState<string>(ACTIVE_MONEY[0].id);
-  const [toggles, setToggles] = useState<Record<string, boolean>>(() => {
-    const allCurrencies = [...AVAILABLE_MONEY, ...AVAILABLE_CRYPTO];
-    return Object.fromEntries(
-      allCurrencies.map(({ id, isEnabled }) => [id, isEnabled]),
-    );
-  });
-
-  const handleToggle = (id: string, checked: boolean) => {
-    setToggles(prev => ({ ...prev, [id]: checked }));
-  };
-
-  const handleCurrencyClick = (currency: { id: string; name: string }) => {
-    setSelectedId(currency.id);
-    toast.success(t('walletContent.setAsDefault', { name: currency.name }));
-  };
+  const {
+    t,
+    activeMoney,
+    activeCrypto,
+    availableMoney,
+    availableCrypto,
+    selectedId,
+    handleActiveCardClick,
+    handleActiveToggleOff,
+    handleAvailableCardClick,
+    modal,
+    otherActives,
+    closeModal,
+    handleSelectNewDefaultId,
+    handleConfirmDeactivate,
+    handleConfirmActivate,
+    handleConfirmSetDefault,
+    handleConfirmSelectNewDefault,
+  } = useWalletContent(
+    ACTIVE_MONEY,
+    ACTIVE_CRYPTO,
+    AVAILABLE_MONEY,
+    AVAILABLE_CRYPTO,
+  );
 
   return (
     <main className="space-y-3 px-4 py-2 sm:space-y-4 sm:p-4 sm:px-8">
       <CurrencySection title={t('walletContent.activeCurrency')}>
         <CurrencyGroup label={t('walletContent.money')}>
-          {ACTIVE_MONEY.map(activeMoney => (
-            <SelectCard
-              withActiveStatus
-              activeLabel={t('walletContent.activeLabel')}
-              key={activeMoney.id}
-              active={selectedId === activeMoney.id}
-              onClick={() => handleCurrencyClick(activeMoney)}
-              icon={activeMoney.icon}
-              text={activeMoney.name}
-              value={formatNumber(activeMoney.balance, locale, {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
+          {activeMoney.map(money => (
+            <ActiveCurrencyCard
+              key={money.id}
+              currency={money}
+              selectedId={selectedId}
+              fractionDigits={2}
+              onCardClick={handleActiveCardClick}
+              onToggleOff={handleActiveToggleOff}
             />
           ))}
         </CurrencyGroup>
         <CurrencyGroup label={t('walletContent.crypto')} withSeparator>
-          {ACTIVE_CRYPTO.map(activeCrypto => (
-            <SelectCard
-              withActiveStatus
-              activeLabel={t('walletContent.activeLabel')}
-              key={activeCrypto.id}
-              active={selectedId === activeCrypto.id}
-              onClick={() => handleCurrencyClick(activeCrypto)}
-              icon={activeCrypto.icon}
-              text={activeCrypto.name}
-              value={formatNumber(activeCrypto.balance, locale, {
-                minimumFractionDigits: 8,
-                maximumFractionDigits: 8,
-              })}
+          {activeCrypto.map(crypto => (
+            <ActiveCurrencyCard
+              key={crypto.id}
+              currency={crypto}
+              selectedId={selectedId}
+              fractionDigits={8}
+              onCardClick={handleActiveCardClick}
+              onToggleOff={handleActiveToggleOff}
             />
           ))}
         </CurrencyGroup>
@@ -219,40 +295,35 @@ export const WalletContent = () => {
 
       <CurrencySection title={t('walletContent.otherAvailableCurrencies')}>
         <CurrencyGroup label={t('walletContent.money')}>
-          {AVAILABLE_MONEY.map(availableMoney => (
-            <SelectCard
-              key={availableMoney.id}
-              icon={availableMoney.icon}
-              text={availableMoney.name}
-              value={t('walletContent.activeMethods', {
-                count: availableMoney.activeMethods,
-              })}
-              toggleChecked={toggles[availableMoney.id]}
-              onToggle={checked => handleToggle(availableMoney.id, checked)}
-              valueClassName={
-                walletContentStyles.otherAvailableCurrencies.valueClassName
-              }
+          {availableMoney.map(money => (
+            <AvailableCurrencyCard
+              key={money.id}
+              currency={money}
+              onClick={handleAvailableCardClick}
             />
           ))}
         </CurrencyGroup>
         <CurrencyGroup label={t('walletContent.crypto')} withSeparator>
-          {AVAILABLE_CRYPTO.map(availableCrypto => (
-            <SelectCard
-              key={availableCrypto.id}
-              icon={availableCrypto.icon}
-              text={availableCrypto.name}
-              value={t('walletContent.activeMethods', {
-                count: availableCrypto.activeMethods,
-              })}
-              toggleChecked={toggles[availableCrypto.id]}
-              onToggle={checked => handleToggle(availableCrypto.id, checked)}
-              valueClassName={
-                walletContentStyles.otherAvailableCurrencies.valueClassName
-              }
+          {availableCrypto.map(crypto => (
+            <AvailableCurrencyCard
+              key={crypto.id}
+              currency={crypto}
+              onClick={handleAvailableCardClick}
             />
           ))}
         </CurrencyGroup>
       </CurrencySection>
+
+      <WalletModals
+        modal={modal}
+        otherActives={otherActives}
+        closeModal={closeModal}
+        handleSelectNewDefaultId={handleSelectNewDefaultId}
+        handleConfirmDeactivate={handleConfirmDeactivate}
+        handleConfirmActivate={handleConfirmActivate}
+        handleConfirmSetDefault={handleConfirmSetDefault}
+        handleConfirmSelectNewDefault={handleConfirmSelectNewDefault}
+      />
     </main>
   );
 };

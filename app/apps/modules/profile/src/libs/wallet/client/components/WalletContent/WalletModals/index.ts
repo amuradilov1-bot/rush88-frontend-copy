@@ -1,0 +1,1 @@
+export { WalletModals } from './WalletModals';

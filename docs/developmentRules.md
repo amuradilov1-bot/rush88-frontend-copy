@@ -313,4 +313,70 @@ interface User {
 
 ---
 
+## 12. E2E Testing — `data-testid` Attributes
+
+- Add `data-testid` to **all interactive elements**: buttons, links, inputs, checkboxes, selects, toggles, modals, dropdowns, tabs.
+- Add `data-testid` to **key structural/content elements** when they are assertion targets: form containers, error messages, loading states, notifications/toasts, page headings, navigation menus.
+- **Naming convention**: `kebab-case`, descriptive, context-scoped.
+  - Pattern: `[feature]-[element]` — e.g. `login-submit-button`, `wallet-balance-amount`, `deposit-modal`.
+  - Avoid generic names like `button` or `container`.
+- **Reusable components**: accept an optional `data-testid` prop and forward it to the root interactive element so callers can override it.
+- **Do not** use `data-testid` as a CSS selector or rely on it for styling — its sole purpose is testing.
+- `data-testid` attributes should **never be removed** without verifying no e2e test references them.
+
+### Examples
+
+**1. Basic interactive elements**
+```tsx
+// Button — data-testid passed directly (component spreads all HTML props)
+<Button data-testid="deposit-submit-button">Deposit</Button>
+
+// Link
+<a href="/wallet" data-testid="wallet-nav-link">Wallet</a>
+
+// Input — data-testid passed via restProps spread
+<Input data-testid="deposit-amount-input" type="number" />
+```
+
+**2. Structural / assertion targets**
+```tsx
+<p data-testid="deposit-error-message" className="text-error">
+  {errorMessage}
+</p>
+
+<div data-testid="deposit-modal">
+  <Modal isVisible={open} onClose={setOpen}>...</Modal>
+</div>
+```
+
+**3. Reusable component — forwarding `data-testid`**
+```tsx
+// Component definition
+type SelectCardProps = {
+  label: string;
+  'data-testid'?: string;
+};
+
+function SelectCard({ label, 'data-testid': testId }: SelectCardProps) {
+  return (
+    <button data-testid={testId} className="...">
+      {label}
+    </button>
+  );
+}
+
+// Caller overrides the testid
+<SelectCard label="Bitcoin" data-testid="crypto-bitcoin-card" />
+```
+
+**4. Using in a Playwright e2e test**
+```ts
+// Locate by testid
+await page.getByTestId('deposit-submit-button').click();
+await expect(page.getByTestId('deposit-error-message')).toBeVisible();
+await expect(page.getByTestId('deposit-modal')).toBeVisible();
+```
+
+---
+
 > By following these rules, our frontend codebase will stay organized, scalable, and consistent across multiple applications.
