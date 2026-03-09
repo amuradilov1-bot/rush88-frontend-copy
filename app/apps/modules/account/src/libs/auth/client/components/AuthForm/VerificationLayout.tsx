@@ -43,6 +43,7 @@ export const VerificationLayout = ({
             aria-label={backAriaLabel}
             onClick={onBack}
             className={cn(theme.verificationBackButtonClassName)}
+            data-testid="account-verification-back-button"
           >
             <ChevronLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </Button>
@@ -61,6 +62,7 @@ export const VerificationLayout = ({
             aria-label={closeAriaLabel}
             onClick={onClose}
             className={cn(theme.closeButtonClassName)}
+            data-testid="account-verification-close-button"
           >
             <Close className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </Button>

@@ -60,6 +60,7 @@ export const Fields = ({
               autoComplete="email"
               prefixElement={<Email className="-mt-1 size-4 sm:size-6" />}
               suffixAriaLabel={ariaLabels.submitEmail}
+              inputProps={{ 'data-testid': 'account-auth-email-input' }}
             />
           ) : (
             <Form.PhoneNumberInput
@@ -67,6 +68,7 @@ export const Fields = ({
               countryCodeName="countryCode"
               placeholder={placeholders.phone}
               suffixAriaLabel={ariaLabels.submitPhone}
+              data-testid="account-auth-phone-input"
             />
           )}
         </div>
@@ -81,6 +83,7 @@ export const Fields = ({
               prefixElement={
                 <LockPassword className="-mt-1 size-4 sm:size-6" />
               }
+              inputProps={{ 'data-testid': 'account-auth-password-input' }}
             />
           </div>
         )}

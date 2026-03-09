@@ -37,6 +37,7 @@ export default async function initTranslations(
         order: ['path', 'htmlTag', 'cookie', 'navigator'],
       },
       preload: runsOnServerSide ? [locale] : [],
+      showSupportNotice: false,
     });
 
   i18nInstance.addResourceBundle('en', ERROR_NAMESPACE, errorsEn, true, true);

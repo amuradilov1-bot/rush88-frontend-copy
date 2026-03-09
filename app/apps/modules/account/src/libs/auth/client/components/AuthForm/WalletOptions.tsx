@@ -26,6 +26,7 @@ export const WalletOptions = ({
         className={cn(buttonClassName)}
         aria-label={option.ariaLabel}
         onClick={() => onItemClick?.(option)}
+        data-testid={`account-wallet-${option.label.toLowerCase().replace(/\s+/g, '-')}-button`}
       >
         <span className={cn(badgeContainerClassName)}>{option.badge}</span>
         <Text variant="bodySm" className={cn(labelClassName)}>

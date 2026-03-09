@@ -20,6 +20,7 @@ export const SocialLoginGrid = ({
         className={cn(buttonClassName)}
         aria-label={item.ariaLabel}
         onClick={() => onItemClick?.(item)}
+        data-testid={`account-social-${item.label.toLowerCase().replace(/\s+/g, '-')}-button`}
       >
         {item.badge}
       </Button>

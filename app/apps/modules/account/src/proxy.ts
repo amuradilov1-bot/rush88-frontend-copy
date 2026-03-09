@@ -2,6 +2,8 @@ import type { NextRequest } from 'next/server';
 import { i18nRouter } from 'next-i18n-router';
 import { resolveTheme } from '@rush88/theme';
 
+const APP_NAME = 'account';
+
 export function proxy(request: NextRequest) {
   resolveTheme(request);
 
@@ -9,11 +11,16 @@ export function proxy(request: NextRequest) {
   const res = i18nRouter(request, {
     locales: ['en', 'nl'],
     defaultLocale: 'en',
+    basePath: `/${APP_NAME}`,
   });
 
   return res;
 }
 
+//TODO move to shared config
 export const config = {
-  matcher: ['/((?!api|health|_next/static|_next/image|images|favicon.ico).*)'],
+  matcher: [
+    '/((?!api|health|_next/static|_next/image|images|favicon.ico).*)',
+    '/',
+  ],
 };

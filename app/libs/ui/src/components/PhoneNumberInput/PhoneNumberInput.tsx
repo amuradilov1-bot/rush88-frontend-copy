@@ -16,6 +16,7 @@ type PhoneNumberInputProps = {
   placeholder?: string;
   onInputChange: (newValue: string) => void;
   onCountryCodeChange: (newCountryCode: PhoneCountryCode | null) => void;
+  'data-testid'?: string;
 };
 
 export const PhoneNumberInput = ({
@@ -24,6 +25,7 @@ export const PhoneNumberInput = ({
   placeholder,
   onInputChange,
   onCountryCodeChange,
+  'data-testid': dataTestId,
 }: PhoneNumberInputProps) => {
   const [isPopoverVisible, setIsPopoverVisible] = useState(false);
   const { t } = useTranslation('common');
@@ -139,6 +141,7 @@ export const PhoneNumberInput = ({
         onChange={handlePhoneChange}
         className="bg-tertiary-700 placeholder:text-brand-text-100 w-full rounded-sm font-medium text-white"
         disabled={!selectedCountry}
+        data-testid={dataTestId}
       />
     </div>
   );

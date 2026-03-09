@@ -10,7 +10,7 @@ Adding authentication to a new consumer app requires:
 
 1. Create `src/auth.ts` — import `createAuthConfig` from `@rush88/auth/server`, use `isAuthApp: false`
 2. Export `auth` with explicit typing: `export const auth: NextAuthResult['auth'] = nextAuth.auth`
-3. Add `SessionProvider` to root layout
+3. Add `SessionProvider` to root layout — fetch session with `await auth()` and pass as `session` prop to avoid a client round-trip
 4. Add `/api/auth/:path*` rewrites in docker-compose.yaml
 5. Set `AUTH_SECRET` env var (same as other apps)
 6. Import `auth` function for server-side session reading
@@ -236,6 +236,25 @@ export const auth: NextAuthResult["auth"] = nextAuth.auth;
 ```
 
 Note the explicit `NextAuthResult['auth']` typing — this is required because NextAuth's return type inference doesn't carry through the async config factory.
+
+Root layout — pre-fetch session server-side and pass to `SessionProvider` to avoid a redundant client request:
+
+```typescript
+// apps/rush88/src/app/layout.tsx
+import { auth } from "@/auth";
+import { BaseRootLayout } from "@rush88/layouts";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth();
+  return (
+    <html lang="en">
+      <body>
+        <BaseRootLayout session={session}>{children}</BaseRootLayout>
+      </body>
+    </html>
+  );
+}
+```
 
 #### 7. Traefik Routing (Development)
 

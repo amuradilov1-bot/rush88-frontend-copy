@@ -9,6 +9,7 @@ import { PrimaryVectorTop, PrimaryVectorBottom } from '../../icons';
 export type ToggleOption = {
   value: string;
   label: string;
+  testId?: string;
 };
 
 export type ToggleProps = ToggleContainerVariantsProps & {
@@ -40,6 +41,7 @@ export const Toggle = ({
         return (
           <div
             key={option.value}
+            data-testid={option.testId}
             className={cn(
               toggleItemVariants({ variant, size, active: isActive }),
               optionClassName,

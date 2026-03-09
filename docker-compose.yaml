@@ -29,66 +29,29 @@ services:
       - npmcache:/home/app/.npm
     env_file:
       - .env
-    expose:
-      - "3000"
-      - "3001"
     labels:
       - "traefik.enable=true"
 
-      # Account app routes (assets)
-      - "traefik.http.routers.account-assets.rule=PathPrefix(`/account/_next`) || PathPrefix(`/account/api`) || PathPrefix(`/account-static`)"
-      - "traefik.http.routers.account-assets.entrypoints=web"
-      - "traefik.http.routers.account-assets.service=account"
-      - "traefik.http.routers.account-assets.priority=100"
-      - "traefik.http.routers.account-assets.middlewares=account-assets-stripprefix"
-      - "traefik.http.middlewares.account-assets-stripprefix.stripprefix.prefixes=/account"
-
-      # Account app pages
+      # Account app
+      - "traefik.http.services.account.loadbalancer.server.port=3001"
       - "traefik.http.routers.account.rule=PathPrefix(`/account`)"
       - "traefik.http.routers.account.entrypoints=web"
       - "traefik.http.routers.account.service=account"
       - "traefik.http.routers.account.priority=50"
-      - "traefik.http.routers.account.middlewares=account-stripprefix"
-      - "traefik.http.middlewares.account-stripprefix.stripprefix.prefixes=/account"
 
-      # MULTI-ZONE AUTH: CRITICAL - Auth API routes to account service ONLY.
-      # Priority=90 ensures /api/auth matches before main app's catch-all (priority=1).
-      # Account app is the ONLY app with CredentialsProvider configured.
-      # Without this: Main app would handle /api/auth with no providers, creating
-      # empty sessions that overwrite valid tokens from account app.
-      - "traefik.http.routers.auth-api.rule=PathPrefix(`/api/auth`)"
-      - "traefik.http.routers.auth-api.entrypoints=web"
-      - "traefik.http.routers.auth-api.service=account"
-      - "traefik.http.routers.auth-api.priority=90"
-
-      # Account service definition
-      - "traefik.http.services.account.loadbalancer.server.port=3001"
-
-      # Profile app routes (assets)
-      - "traefik.http.routers.profile-assets.rule=PathPrefix(`/profile/_next`) || PathPrefix(`/profile/api`) || PathPrefix(`/profile-static`)"
-      - "traefik.http.routers.profile-assets.entrypoints=web"
-      - "traefik.http.routers.profile-assets.service=profile"
-      - "traefik.http.routers.profile-assets.priority=100"
-      - "traefik.http.routers.profile-assets.middlewares=profile-assets-stripprefix"
-      - "traefik.http.middlewares.profile-assets-stripprefix.stripprefix.prefixes=/profile"
-
-      # Profile app pages
+      # Profile app
+      - "traefik.http.services.profile.loadbalancer.server.port=3002"
       - "traefik.http.routers.profile.rule=PathPrefix(`/profile`)"
       - "traefik.http.routers.profile.entrypoints=web"
       - "traefik.http.routers.profile.service=profile"
       - "traefik.http.routers.profile.priority=50"
-      - "traefik.http.routers.profile.middlewares=profile-stripprefix"
-      - "traefik.http.middlewares.profile-stripprefix.stripprefix.prefixes=/profile"
-
-      # Profile service definition
-      - "traefik.http.services.profile.loadbalancer.server.port=3002"
 
       # Main app (lowest priority)
+      - "traefik.http.services.main.loadbalancer.server.port=3000"
       - "traefik.http.routers.main.rule=PathPrefix(`/`)"
       - "traefik.http.routers.main.entrypoints=web"
       - "traefik.http.routers.main.service=main"
       - "traefik.http.routers.main.priority=1"
-      - "traefik.http.services.main.loadbalancer.server.port=3000"
     networks:
       - rush88-network
     entrypoint: /bin/sh -c "tail -F /dev/null"

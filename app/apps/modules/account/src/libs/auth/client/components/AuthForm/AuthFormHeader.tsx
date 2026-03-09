@@ -33,6 +33,7 @@ export const AuthFormHeader = ({
         aria-label={closeAriaLabel}
         onClick={onClose}
         className={cn(closeButtonClassName)}
+        data-testid="account-auth-close-button"
       >
         <Close className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
       </Button>
