@@ -28,6 +28,7 @@ type InternalInputProps<TElement extends ElementType> = {
   inputClassName?: string;
   prefixClassName?: string;
   suffixClassName?: string;
+  'data-testid'?: string;
 };
 
 export type InputProps<TElement extends ElementType = 'input'> =

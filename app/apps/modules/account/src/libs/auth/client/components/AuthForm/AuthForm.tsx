@@ -243,10 +243,12 @@ export const AuthForm = ({
                 {
                   value: AuthSigningProcessMethod.password,
                   label: texts.signinPasswordLabel ?? '',
+                  testId: 'account-auth-signing-method-password-button',
                 },
                 {
                   value: AuthSigningProcessMethod.otp,
                   label: texts.signinOtpLabel ?? '',
+                  testId: 'account-auth-signing-method-otp-button',
                 },
               ]}
               value={signingProcessMethod}
@@ -266,10 +268,12 @@ export const AuthForm = ({
               {
                 value: AuthLoginMethod.email,
                 label: texts.toggleEmailLabel ?? '',
+                testId: 'account-auth-login-method-email-button',
               },
               {
                 value: AuthLoginMethod.phone,
                 label: texts.togglePhoneLabel ?? '',
+                testId: 'account-auth-login-method-phone-button',
               },
             ]}
             value={loginMethod}

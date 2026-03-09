@@ -12,6 +12,7 @@ type AuthCodeInputProps = {
   length?: number;
   className?: string;
   errorVariant?: ErrorMessageProps['variant'];
+  'data-testid'?: string;
 };
 
 export const AuthCodeInput = ({
@@ -21,6 +22,7 @@ export const AuthCodeInput = ({
   length = 6,
   className,
   errorVariant = 'transparent',
+  'data-testid': dataTestId,
 }: AuthCodeInputProps) => {
   const { control, formState } = useFormContext();
   const hasError = !!formState.errors[name];
@@ -43,6 +45,7 @@ export const AuthCodeInput = ({
               value={field.value ?? ''}
               onChange={field.onChange}
               autoFocus
+              data-testid={dataTestId}
             >
               <InputOTP.Group>
                 {Array.from({ length }).map((_, i) => (

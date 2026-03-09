@@ -18,6 +18,7 @@ type PhoneNumberInputProps = {
   >['buttonProps'];
   errorVariant?: React.ComponentProps<typeof Field>['errorVariant'];
   className?: string;
+  'data-testid'?: string;
 } & Omit<ComponentProps<typeof Field>, 'children'>;
 
 export const PhoneNumberInput = ({
@@ -28,6 +29,7 @@ export const PhoneNumberInput = ({
   submitButtonProps,
   errorVariant,
   className,
+  'data-testid': dataTestId,
   ...props
 }: PhoneNumberInputProps) => {
   const { control, watch, formState } = useFormContext();
@@ -61,6 +63,7 @@ export const PhoneNumberInput = ({
                     onCountryCodeChange={code =>
                       countryField.onChange(code ?? '')
                     }
+                    data-testid={dataTestId}
                   />
                 )}
               />

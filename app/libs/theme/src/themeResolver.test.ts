@@ -41,7 +41,7 @@ describe('resolveTheme', () => {
 
       resolveTheme(mockRequest as NextRequest);
 
-      expect(mockRequest.nextUrl?.pathname).toBe('/rush88/');
+      expect(mockRequest.nextUrl?.pathname).toBe('/rush88');
       expect(mockHeaders.set).toHaveBeenCalledWith('x-theme', 'rush88');
     });
 
@@ -93,7 +93,7 @@ describe('resolveTheme', () => {
 
       resolveTheme(mockRequest as NextRequest);
 
-      expect(mockRequest.nextUrl?.pathname).toBe('/themeB/');
+      expect(mockRequest.nextUrl?.pathname).toBe('/themeB');
       expect(mockHeaders.set).toHaveBeenCalledWith('x-theme', 'themeB');
     });
 

@@ -1,7 +1,14 @@
+import type { Session } from 'next-auth';
 import { QueryProvider } from '@rush88/api';
 import { SessionProvider } from 'next-auth/react';
 
-export const BaseRootLayout = ({ children }: { children: React.ReactNode }) => {
+export const BaseRootLayout = ({
+  children,
+  session,
+}: {
+  children: React.ReactNode;
+  session?: Session | null;
+}) => {
   return (
     <>
       <head>
@@ -14,7 +21,7 @@ export const BaseRootLayout = ({ children }: { children: React.ReactNode }) => {
           />
         )}
       </head>
-      <SessionProvider>
+      <SessionProvider basePath="/account/api/auth" session={session}>
         <QueryProvider>{children}</QueryProvider>
       </SessionProvider>
     </>

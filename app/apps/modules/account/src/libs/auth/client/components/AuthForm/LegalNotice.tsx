@@ -23,12 +23,20 @@ export const LegalNotice = ({
 }: LegalNoticeProps) => (
   <Text variant="bodyXs" className={cn(textClassName)}>
     {prefix}&nbsp;
-    <a href={termsUrl} className={cn(linkClassName)}>
+    <a
+      href={termsUrl}
+      className={cn(linkClassName)}
+      data-testid="account-legal-terms-link"
+    >
       {termsLabel}
     </a>
     &nbsp;
     {andLabel}&nbsp;
-    <a href={privacyUrl} className={cn(linkClassName)}>
+    <a
+      href={privacyUrl}
+      className={cn(linkClassName)}
+      data-testid="account-legal-privacy-link"
+    >
       {privacyLabel}
     </a>
   </Text>

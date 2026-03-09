@@ -132,12 +132,17 @@ export const VerificationCodeScreen = ({
             </div>
 
             <div className="my-3.5 flex justify-center sm:my-7.5">
-              <Form.AuthCodeInput name="code" length={CODE_LENGTH} />
+              <Form.AuthCodeInput
+                name="code"
+                length={CODE_LENGTH}
+                data-testid="account-verification-code-input"
+              />
             </div>
 
             <Form.Submit
               variant="primary"
               className={cn(theme.verificationButtonClassName)}
+              data-testid="account-verification-submit-button"
             >
               {texts.verifyButton}
             </Form.Submit>
@@ -149,6 +154,7 @@ export const VerificationCodeScreen = ({
                   type="button"
                   onClick={handleResend}
                   className="text-primary-1400 my-auto text-sm underline"
+                  data-testid="account-verification-resend-button"
                 >
                   {texts.resendLink}
                 </Button>
