@@ -7,26 +7,34 @@ import { WalletContent } from './WalletContent';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: (key: string, params?: Record<string, unknown>) => {
+      if (params?.name) return `${key}:${params.name}`;
+      return key;
+    },
     i18n: { resolvedLanguage: 'en' },
   }),
 }));
 
 jest.mock('@rush88/ui', () => ({
+  cn: (...classes: (string | boolean | undefined)[]) =>
+    classes.filter(Boolean).join(' '),
+  WarningIcon: () => null,
   SelectCard: ({
     text,
     active,
     toggleChecked,
     onClick,
     onToggle,
-    activeLabel,
+    className,
+    label,
   }: {
     text?: string;
     active?: boolean;
     toggleChecked?: boolean;
     onClick?: () => void;
     onToggle?: (checked: boolean) => void;
-    activeLabel?: string;
+    className?: string;
+    label?: string;
   }) => (
     <div
       data-text={text}
@@ -34,20 +42,63 @@ jest.mock('@rush88/ui', () => ({
       data-toggle-checked={
         toggleChecked !== undefined ? String(toggleChecked) : undefined
       }
-      data-active-label={active ? activeLabel : undefined}
+      data-label={label}
+      className={className}
       onClick={onClick}
     >
-      {text}
+      <span>{text}</span>
       {onToggle && (
-        <button onClick={() => onToggle(!toggleChecked)}>toggle</button>
+        <button
+          onClick={e => {
+            e.stopPropagation();
+            onToggle(!toggleChecked);
+          }}
+        >
+          toggle
+        </button>
       )}
     </div>
   ),
+  Modal: ({
+    children,
+    isVisible,
+    onClose,
+    'data-testid': dataTestId,
+  }: {
+    children?: React.ReactNode;
+    isVisible?: boolean;
+    onClose: (value: boolean) => void;
+    'data-testid'?: string;
+  }) => {
+    if (!isVisible) return null;
+    // Derive accessible name from the first <p> child (title rendered by BaseModal)
+    let ariaLabel: string | undefined;
+    React.Children.forEach(children, child => {
+      if (!ariaLabel && React.isValidElement(child) && child.type === 'p') {
+        ariaLabel = String(
+          (child.props as Record<string, unknown>).children ?? '',
+        );
+      }
+    });
+    return (
+      <div role="dialog" aria-label={ariaLabel} data-testid={dataTestId}>
+        {children}
+        <button onClick={() => onClose(false)}>Close modal</button>
+      </div>
+    );
+  },
+  Button: ({
+    children,
+    onClick,
+  }: {
+    children: React.ReactNode;
+    onClick?: () => void;
+  }) => <button onClick={onClick}>{children}</button>,
   Text: ({ children }: { children: React.ReactNode }) => (
     <span>{children}</span>
   ),
   Separator: () => <hr />,
-  toast: { success: jest.fn() },
+  toast: { success: jest.fn(), error: jest.fn(), warning: jest.fn() },
 }));
 
 jest.mock('@rush88/utils', () => ({
@@ -59,13 +110,15 @@ describe('WalletContent', () => {
 
   beforeEach(() => {
     (toast.success as jest.Mock).mockClear();
+    (toast.error as jest.Mock).mockClear();
+    (toast.warning as jest.Mock).mockClear();
   });
 
   it('renders all ACTIVE_MONEY names (EUR, DBP, USD)', () => {
     renderComponent();
     const activeSection = screen
       .getByText('walletContent.activeCurrency')
-      .closest('section')!;
+      .closest('section');
     expect(within(activeSection).getByText('EUR')).toBeInTheDocument();
     expect(within(activeSection).getByText('DBP')).toBeInTheDocument();
     expect(within(activeSection).getByText('USD')).toBeInTheDocument();
@@ -75,7 +128,7 @@ describe('WalletContent', () => {
     renderComponent();
     const activeSection = screen
       .getByText('walletContent.activeCurrency')
-      .closest('section')!;
+      .closest('section');
     expect(within(activeSection).getAllByText('BNB')).toHaveLength(5);
   });
 
@@ -83,7 +136,7 @@ describe('WalletContent', () => {
     renderComponent();
     const availableSection = screen
       .getByText('walletContent.otherAvailableCurrencies')
-      .closest('section')!;
+      .closest('section');
     for (const name of ['EUR', 'DBP', 'USD', 'TRY', 'RUB', 'UAH']) {
       expect(within(availableSection).getByText(name)).toBeInTheDocument();
     }
@@ -93,7 +146,7 @@ describe('WalletContent', () => {
     renderComponent();
     const availableSection = screen
       .getByText('walletContent.otherAvailableCurrencies')
-      .closest('section')!;
+      .closest('section');
     expect(within(availableSection).getAllByText('BNB')).toHaveLength(8);
   });
 
@@ -101,118 +154,381 @@ describe('WalletContent', () => {
     renderComponent();
     const activeSection = screen
       .getByText('walletContent.activeCurrency')
-      .closest('section')!;
+      .closest('section');
     const eurCard = within(activeSection)
       .getByText('EUR')
       .closest('[data-active]');
     expect(eurCard).toHaveAttribute('data-active', 'true');
   });
 
-  it('clicking a different active card updates selection (eur → dbp)', async () => {
-    const user = userEvent.setup();
+  it('only the selected active card has data-label=activeLabel', () => {
     renderComponent();
     const activeSection = screen
       .getByText('walletContent.activeCurrency')
-      .closest('section')!;
-    const dbpCard = within(activeSection)
-      .getByText('DBP')
-      .closest('[data-active]')!;
-    expect(dbpCard).toHaveAttribute('data-active', 'false');
-
-    await user.click(dbpCard);
-
-    expect(dbpCard).toHaveAttribute('data-active', 'true');
-    const eurCard = within(activeSection)
-      .getByText('EUR')
-      .closest('[data-active]');
-    expect(eurCard).toHaveAttribute('data-active', 'false');
-  });
-
-  it('available currencies with isEnabled: true start with data-toggle-checked="true"', () => {
-    renderComponent();
-    const toggleButtons = screen.getAllByRole('button', { name: /toggle/i });
-    const enabledCards = toggleButtons.filter(
-      btn =>
-        btn
-          .closest('[data-toggle-checked]')
-          ?.getAttribute('data-toggle-checked') === 'true',
+      .closest('section');
+    const cards = activeSection.querySelectorAll(
+      '[data-label="walletContent.activeLabel"]',
     );
-    // 3 money (eur-a, usd-a, rub-a) + 4 crypto (bnb-a1, bnb-a3, bnb-a5, bnb-a7) = 7
-    expect(enabledCards).toHaveLength(7);
-  });
-
-  it('available currencies with isEnabled: false start with data-toggle-checked="false"', () => {
-    renderComponent();
-    const toggleButtons = screen.getAllByRole('button', { name: /toggle/i });
-    const disabledCards = toggleButtons.filter(
-      btn =>
-        btn
-          .closest('[data-toggle-checked]')
-          ?.getAttribute('data-toggle-checked') === 'false',
-    );
-    // 3 money (dbp-a, try-a, uah-a) + 4 crypto (bnb-a2, bnb-a4, bnb-a6, bnb-a8) = 7
-    expect(disabledCards).toHaveLength(7);
-  });
-
-  it('toggling an available currency flips its data-toggle-checked', async () => {
-    const user = userEvent.setup();
-    renderComponent();
-    // First toggle button belongs to eur-a (isEnabled: true → "true")
-    const toggleButtons = screen.getAllByRole('button', { name: /toggle/i });
-    const cardContainer = toggleButtons[0].closest('[data-toggle-checked]');
-    expect(cardContainer).toHaveAttribute('data-toggle-checked', 'true');
-
-    await user.click(toggleButtons[0]);
-
-    expect(cardContainer).toHaveAttribute('data-toggle-checked', 'false');
-  });
-
-  it('only the selected active card has data-active-label', () => {
-    renderComponent();
-    const activeSection = screen
-      .getByText('walletContent.activeCurrency')
-      .closest('section')!;
-    const cards = activeSection.querySelectorAll('[data-active-label]');
     expect(cards).toHaveLength(1);
-    expect(cards[0]).toHaveAttribute(
-      'data-active-label',
-      'walletContent.activeLabel',
-    );
-    // The labelled card is EUR (default selection)
-    expect(cards[0]).toHaveAttribute('data-active', 'true');
   });
 
-  it('available section cards have no data-active-label', () => {
+  it('available section cards have no data-label=activeLabel', () => {
     renderComponent();
     const availableSection = screen
       .getByText('walletContent.otherAvailableCurrencies')
-      .closest('section')!;
-    const cards = availableSection.querySelectorAll('[data-active-label]');
-    // 6 money + 8 crypto = 14, none should have activeLabel
+      .closest('section');
+    const cards = availableSection.querySelectorAll(
+      '[data-label="walletContent.activeLabel"]',
+    );
     expect(cards).toHaveLength(0);
   });
 
-  it('clicking an active money card calls toast.success', async () => {
+  it('clicking a restricted available card opens restricted modal', async () => {
     const user = userEvent.setup();
     renderComponent();
-    const activeSection = screen
-      .getByText('walletContent.activeCurrency')
-      .closest('section')!;
-    const eurCard = within(activeSection).getByText('EUR');
-    await user.click(eurCard);
-    expect(toast.success).toHaveBeenCalledTimes(1);
-    expect(toast.success).toHaveBeenCalledWith('walletContent.setAsDefault');
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section');
+    // TRY is restricted
+    await user.click(within(availableSection).getByText('TRY'));
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.restricted.title',
+      }),
+    ).toBeInTheDocument();
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('clicking an active crypto card calls toast.success', async () => {
+  it('clicking a temporarily-disabled available card calls toast.warning, no modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section');
+    // DBP is temporarily-disabled
+    await user.click(within(availableSection).getByText('DBP'));
+    expect(toast.warning).toHaveBeenCalledTimes(1);
+    expect(toast.warning).toHaveBeenCalledWith(
+      'walletContent.toasts.activationFailed',
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('clicking a regular available card opens confirm-activate modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section');
+    // EUR (eur-a) is regular
+    await user.click(within(availableSection).getByText('EUR'));
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.confirmActivate.title:EUR',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('confirming activation shows toast success and closes modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section');
+    await user.click(within(availableSection).getByText('EUR'));
+
+    const modal = screen.getByRole('dialog');
+    await user.click(
+      within(modal).getByRole('button', {
+        name: 'walletContent.modals.confirmActivate.confirm',
+      }),
+    );
+
+    expect(toast.success).toHaveBeenCalledWith(
+      'walletContent.toasts.activated:EUR',
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('cancelling activation closes modal with no toast', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const availableSection = screen
+      .getByText('walletContent.otherAvailableCurrencies')
+      .closest('section');
+    await user.click(within(availableSection).getByText('EUR'));
+
+    const modal = screen.getByRole('dialog');
+    await user.click(
+      within(modal).getByRole('button', {
+        name: 'walletContent.modals.confirmActivate.cancel',
+      }),
+    );
+
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('clicking an active card opens confirm-set-default modal', async () => {
     const user = userEvent.setup();
     renderComponent();
     const activeSection = screen
       .getByText('walletContent.activeCurrency')
-      .closest('section')!;
-    const cryptoCards = within(activeSection).getAllByText('BNB');
-    await user.click(cryptoCards[0]);
-    expect(toast.success).toHaveBeenCalledTimes(1);
-    expect(toast.success).toHaveBeenCalledWith('walletContent.setAsDefault');
+      .closest('section');
+    // DBP is not default — click its card body (the data-active div)
+    const dbpCard = within(activeSection)
+      .getByText('DBP')
+      .closest('[data-active]');
+    await user.click(dbpCard);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.confirmSetDefault.title:DBP',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('confirming set-default updates selectedId and shows toast', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    const dbpCard = within(activeSection)
+      .getByText('DBP')
+      .closest('[data-active]');
+    expect(dbpCard).toHaveAttribute('data-active', 'false');
+
+    await user.click(dbpCard);
+    const modal = screen.getByRole('dialog');
+    await user.click(
+      within(modal).getByRole('button', {
+        name: 'walletContent.modals.confirmSetDefault.confirm',
+      }),
+    );
+
+    expect(toast.success).toHaveBeenCalledWith(
+      'walletContent.setAsDefault:DBP',
+    );
+    expect(dbpCard).toHaveAttribute('data-active', 'true');
+  });
+
+  it('toggling OFF active currency with balance opens cannot-deactivate modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // bnb-2 is second BNB in active section and has balance > 0
+    const bnbCards = within(activeSection).getAllByText('BNB');
+    const bnb2Card = bnbCards[1].closest('div');
+    const bnb2Toggle = within(bnb2Card).getByRole('button', {
+      name: /toggle/i,
+    });
+    await user.click(bnb2Toggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.cannotDeactivate.title',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('toggling OFF default active currency WITH BALANCE opens cannot-deactivate modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // EUR is default with balance 10000 — hard block takes priority
+    const eurCard = within(activeSection).getByText('EUR').closest('div');
+    const eurToggle = within(eurCard).getByRole('button', { name: /toggle/i });
+    await user.click(eurToggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.cannotDeactivate.title',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('toggling OFF default active currency with zero balance opens select-new-default modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // First set DBP as default (balance 0, no pending, no compliance)
+    const dbpCard = within(activeSection)
+      .getByText('DBP')
+      .closest('[data-active]');
+    await user.click(dbpCard);
+    const setDefaultModal = screen.getByRole('dialog');
+    await user.click(
+      within(setDefaultModal).getByRole('button', {
+        name: 'walletContent.modals.confirmSetDefault.confirm',
+      }),
+    );
+    // DBP is now default — toggle it off → default-has-others → select-new-default
+    const dbpToggle = within(dbpCard.closest('div')).getByRole('button', {
+      name: /toggle/i,
+    });
+    await user.click(dbpToggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.selectNewDefault.title',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('toggling OFF bnb-3 (hasActiveWagering:true) opens cannot-deactivate modal', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // bnb-3 is the 3rd BNB in active section (index 2), has hasActiveWagering:true
+    const bnbCards = within(activeSection).getAllByText('BNB');
+    const bnb3Card = bnbCards[2].closest('div');
+    const bnb3Toggle = within(bnb3Card).getByRole('button', {
+      name: /toggle/i,
+    });
+    await user.click(bnb3Toggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.cannotDeactivate.title',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('toggling OFF bnb-1 (isLockedByCompliance:true, balance=0) opens cannot-deactivate modal with reason compliance', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // bnb-1 is the first BNB in active section (index 0), has isLockedByCompliance:true
+    const bnbCards = within(activeSection).getAllByText('BNB');
+    const bnb1Card = bnbCards[0].closest('div');
+    const bnb1Toggle = within(bnb1Card).getByRole('button', {
+      name: /toggle/i,
+    });
+    await user.click(bnb1Toggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.cannotDeactivate.title',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('toggling OFF clean active currency opens confirm-deactivate modal with correct title', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // DBP has balance 0, not default, not pending, not compliance-locked
+    const dbpCard = within(activeSection).getByText('DBP').closest('div');
+    const dbpToggle = within(dbpCard).getByRole('button', { name: /toggle/i });
+    await user.click(dbpToggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.confirmDeactivate.title:DBP',
+      }),
+    ).toBeInTheDocument();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('toggling OFF clean active currency deactivates it and shows toast after confirming', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // DBP has balance 0, not default, not pending, not compliance-locked
+    const dbpCard = within(activeSection).getByText('DBP').closest('div');
+    const dbpToggle = within(dbpCard).getByRole('button', { name: /toggle/i });
+    await user.click(dbpToggle);
+
+    const modal = screen.getByRole('dialog');
+    await user.click(
+      within(modal).getByRole('button', {
+        name: 'walletContent.modals.confirmDeactivate.confirm',
+      }),
+    );
+
+    expect(toast.success).toHaveBeenCalledWith(
+      'walletContent.toasts.deactivated:DBP',
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('cancelling confirm-deactivate closes modal with no toast and currency stays active', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+    // DBP has balance 0, not default, not pending, not compliance-locked
+    const dbpCard = within(activeSection).getByText('DBP').closest('div');
+    const dbpToggle = within(dbpCard).getByRole('button', { name: /toggle/i });
+    await user.click(dbpToggle);
+
+    const modal = screen.getByRole('dialog');
+    await user.click(
+      within(modal).getByRole('button', {
+        name: 'walletContent.modals.confirmDeactivate.cancel',
+      }),
+    );
+
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    // DBP card should still be in active section
+    expect(within(activeSection).getByText('DBP')).toBeInTheDocument();
+  });
+
+  it('full selectNewDefault flow: set DBP as default, toggle off DBP, pick new default, confirm', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    const activeSection = screen
+      .getByText('walletContent.activeCurrency')
+      .closest('section');
+
+    // Step 1: set DBP as default
+    const dbpCard = within(activeSection)
+      .getByText('DBP')
+      .closest('[data-active]');
+    await user.click(dbpCard);
+    const setDefaultModal = screen.getByRole('dialog');
+    await user.click(
+      within(setDefaultModal).getByRole('button', {
+        name: 'walletContent.modals.confirmSetDefault.confirm',
+      }),
+    );
+
+    // Step 2: toggle off DBP (now default, balance=0, others exist) → select-new-default modal
+    const dbpToggle = within(dbpCard.closest('div')).getByRole('button', {
+      name: /toggle/i,
+    });
+    await user.click(dbpToggle);
+    expect(
+      screen.getByRole('dialog', {
+        name: 'walletContent.modals.selectNewDefault.title',
+      }),
+    ).toBeInTheDocument();
+
+    // Step 3: pick EUR as new default (click first SelectCard in the modal)
+    const selectModal = screen.getByRole('dialog');
+    const cards = within(selectModal).getAllByText('EUR');
+    await user.click(cards[0]);
+
+    // Step 4: confirm
+    await user.click(
+      within(selectModal).getByRole('button', {
+        name: 'walletContent.modals.selectNewDefault.confirm',
+      }),
+    );
+
+    expect(toast.success).toHaveBeenCalledWith(
+      'walletContent.toasts.deactivated:DBP',
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

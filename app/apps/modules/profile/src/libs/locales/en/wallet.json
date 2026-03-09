@@ -9,6 +9,52 @@
     "crypto": "Crypto",
     "activeMethods": "Active methods: {{count}}",
     "activeLabel": "Default",
-    "setAsDefault": "{{name}} set as default"
+    "setAsDefault": "{{name}} set as default",
+    "modals": {
+      "restricted": {
+        "title": "Currency not available",
+        "description": "This currency is not supported in your region.",
+        "confirm": "Got it"
+      },
+      "cannotDeactivate": {
+        "title": "Cannot disable currency",
+        "description": "This currency has an available balance or pending transactions.",
+        "descriptionBalance": "This currency has an available balance.",
+        "descriptionPending": "This currency has pending transactions.",
+        "descriptionDefaultOnly": "You must keep at least one default currency active.",
+        "descriptionWagering": "This currency is currently used in active wagering.",
+        "descriptionCompliance": "This currency is locked by compliance and cannot be disabled.",
+        "confirm": "Got it"
+      },
+      "confirmActivate": {
+        "title": "Activate {{name}}?",
+        "confirm": "Activate",
+        "cancel": "Cancel"
+      },
+      "confirmSetDefault": {
+        "title": "Set {{name}} as default?",
+        "confirm": "Set default",
+        "cancel": "Cancel"
+      },
+      "confirmDeactivate": {
+        "title": "Deactivate {{name}}?",
+        "confirm": "Deactivate",
+        "cancel": "Cancel"
+      },
+      "selectNewDefault": {
+        "title": "Select new default currency",
+        "description": "Choose a new default currency before deactivating {{name}}.",
+        "confirm": "Select new",
+        "cancel": "Cancel"
+      }
+    },
+    "toasts": {
+      "activationFailed": "Activation failed. Please try again.",
+      "activated": "{{name}} activated successfully.",
+      "deactivated": "{{name}} deactivated successfully."
+    },
+    "labels": {
+      "unavailable": "Unavailable"
+    }
   }
 }

@@ -28,6 +28,7 @@ export type ModalProps = {
   titleClassName?: string;
   showOnlyChildren?: boolean;
   closeOnOverlayClick?: boolean;
+  'data-testid'?: string;
 } & ModalVariantsProps;
 
 /** @TODO Add re-usable ModalProvider with active modal state management
@@ -44,6 +45,7 @@ export const Modal = ({
   showOnlyChildren,
   variant = 'default',
   closeOnOverlayClick = true,
+  'data-testid': dataTestId,
 }: ModalProps) => {
   const handleOnClose = useCallback(() => {
     onClose(false);
@@ -70,6 +72,7 @@ export const Modal = ({
     <div
       data-state={isVisible ? 'open' : 'closed'}
       className={cn(modalContainer({ className }))}
+      data-testid={dataTestId}
     >
       <div
         className={modalOverlay()}
