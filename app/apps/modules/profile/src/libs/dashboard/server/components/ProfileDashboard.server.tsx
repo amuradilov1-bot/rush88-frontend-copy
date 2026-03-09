@@ -1,11 +1,11 @@
 // TODO: Replace mocked data with real data when backend ready
 
-import ProfileDashboardAvatar from '../components/ProfileDashboardAvatar';
-import ProfileDashboardProgress from '../components/ProfileDashboardProgress';
-import ProfileDashboardStatistic from '../components/ProfileDashboardStatistic';
-import ProfileDashboardCashback from '../components/ProfileDashboardCashback';
-import ProfileDashboardBonuses from '../components/ProfileDashboardBonuses';
-import ProfileDashboardCompetitions from '../components/ProfileDashboardCompetitions';
+import ProfileDashboardAvatar from '../../client/components/ProfileDashboardAvatar';
+import ProfileDashboardProgress from '../../client/components/ProfileDashboardProgress';
+import ProfileDashboardStatistic from '../../client/components/ProfileDashboardStatistic';
+import ProfileDashboardCashback from '../../client/components/ProfileDashboardCashback';
+import ProfileDashboardBonuses from '../../client/components/ProfileDashboardBonuses';
+import ProfileDashboardCompetitions from '../../client/components/ProfileDashboardCompetitions';
 import ProfileDashboardMostWageredGamesServer from './ProfileDashboardMostWageredGames.server';
 import ProfileDashboardTransactionsServer from './ProfileDashboardTransactions.server';
 import ProfileDashboardVipCarousel from '@/libs/dashboard/client/components/ProfileDashboardVipCarousel';
@@ -27,7 +27,7 @@ const USER_INFO = {
   nextLevel: 3,
   rank: 'scavenger',
   rankLevel: 2,
-  currentXP: 321,
+  currentXP: 885,
   requiredXP: 999,
   total_bets: 77,
   wagered: '$770',
@@ -340,13 +340,17 @@ const DashboardServer = () => {
   return (
     <div className="bg-gradient-form-100 mt-5 max-w-7xl overflow-hidden px-4 py-3 md:rounded-lg md:py-10 lg:px-11">
       <div className="flex w-full">
-        <ProfileDashboardAvatar userId={USER_INFO.userId} />
+        <ProfileDashboardAvatar
+          userId={USER_INFO.userId}
+          userRank={USER_INFO.rank}
+        />
         <ProfileDashboardProgress
           userName={USER_INFO.userName}
           currentLevel={USER_INFO.currentLevel}
           nextLevel={USER_INFO.nextLevel}
           currentXP={USER_INFO.currentXP}
           requiredXP={USER_INFO.requiredXP}
+          userRank={USER_INFO.rank}
         />
       </div>
 

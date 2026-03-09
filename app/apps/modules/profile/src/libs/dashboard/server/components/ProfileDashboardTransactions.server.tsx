@@ -1,7 +1,7 @@
-import ProfileDashboardBlockTitle from '../components/ProfileDashboardBlockTitle';
+import ProfileDashboardBlockTitle from '../../client/components/ProfileDashboardBlockTitle';
 import { getTranslation } from '@/libs/i18n/getTranslation';
 import { SandClockIcon } from '@rush88/ui';
-import ProfileDashboardTransactions from '../components/ProfileDashboardTransactions';
+import ProfileDashboardTransactions from '../../client/components/ProfileDashboardTransactions';
 import { Transaction } from '../../shared';
 
 // TODO: replace TRANSACTIONS with real data.

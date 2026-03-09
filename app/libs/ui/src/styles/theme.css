@@ -39,7 +39,9 @@
   --color-primary-300: rgb(59, 213, 41);
   --color-primary-310: rgb(1, 210, 40);
   --color-primary-315: rgb(58, 209, 36);
+  --color-primary-317: rgb(57, 208, 36);
   --color-primary-320: rgb(57, 207, 52);
+  --color-primary-325: rgb(57, 207, 36);
   --color-primary-350: rgb(22, 179, 8);
   --color-primary-400: rgb(14, 161, 88);
   --color-primary-500: rgb(48, 145, 32);
@@ -54,7 +56,7 @@
   --color-primary-900: rgb(3, 69, 37);
   --color-primary-1000: rgb(3, 69, 37);
   --color-primary-1050: rgb(0, 111, 40);
-  --color-primary-1075: rgb(8, 107, 599);
+  --color-primary-1075: rgb(8, 107, 59);
   --color-primary-1100: rgb(9, 41, 8);
   --color-primary-1200: rgb(13, 45, 49);
   --color-primary-1250: rgb(47, 93, 95);
@@ -87,11 +89,16 @@
   --color-purple-150: rgb(139, 15, 248);
   --color-purple-200: rgb(228, 52, 255);
   --color-purple-225: rgb(186, 66, 255);
+  --color-purple-235: rgb(170, 62, 233);
+  --color-purple-240: rgb(162, 0, 255);
+  --color-purple-245: rgb(96, 26, 136);
   --color-purple-250: rgb(93, 34, 128);
 
   /* Blue colors */
   --color-blue-100: rgb(0, 200, 231);
   --color-blue-150: rgb(3, 222, 226);
+  --color-blue-160: rgb(11, 152, 199);
+  --color-blue-175: rgb(10, 86, 111);
   --color-blue-200: rgb(26, 183, 223);
   --color-blue-250: rgba(1, 95, 105);
 
@@ -101,8 +108,11 @@
   --color-secondary-110: rgb(255, 242, 0);
   --color-secondary-112: rgb(77, 73, 0);
   --color-secondary-115: rgb(244, 255, 35);
+  --color-secondary-120: rgb(239, 160, 0);
   --color-secondary-125: rgb(114, 114, 30);
   --color-secondary-150: rgb(251, 236, 1);
+  --color-secondary-175: rgb(214, 242, 12);
+  --color-secondary-185: rgb(214, 121, 11);
   --color-secondary-200: rgb(213, 183, 5);
   --color-secondary-300: rgb(195, 159, 0);
   --color-secondary-325: rgb(245, 196, 15);
@@ -115,6 +125,8 @@
   --color-secondary-500: rgb(245, 23, 3);
   --color-secondary-600: rgb(179, 24, 10);
   --color-secondary-700: rgb(146, 51, 58);
+  --color-secondary-725: rgb(139, 96, 10);
+  --color-secondary-750: rgb(135, 149, 26);
   --color-secondary-800: rgb(94, 35, 35);
 
   /* Tertiary palette */
@@ -230,16 +242,34 @@
     var(--color-tertiary-417) 100%
   );
 
+  --background-image-gradient-purple-150: linear-gradient(
+    90deg,
+    var(--color-purple-245) 0%,
+    var(--color-tertiary-240) 100%
+  );
+
   --background-image-gradient-orange-100: linear-gradient(
     0deg,
     var(--color-secondary-380) 0%,
     var(--color-tertiary-417) 100%
   );
 
+  --background-image-gradient-orange-150: linear-gradient(
+    90deg,
+    var(--color-secondary-725) 0%,
+    var(--color-secondary-120) 100%
+  );
+
   --background-image-gradient-blue-100: linear-gradient(
     0deg,
     var(--color-blue-200) 0%,
     var(--color-tertiary-417) 100%
+  );
+
+  --background-image-gradient-blue-150: linear-gradient(
+    90deg,
+    var(--color-blue-175) 0%,
+    var(--color-blue-160) 100%
   );
 
   /* Primary gradients */
@@ -259,6 +289,12 @@
     90deg,
     var(--color-primary-750) 0%,
     var(--color-primary-320) 100%
+  );
+
+  --background-image-gradient-primary-115: linear-gradient(
+    90deg,
+    var(--color-primary-770) 0%,
+    var(--color-primary-325) 100%
   );
 
   --background-image-gradient-primary-120: linear-gradient(
@@ -321,6 +357,12 @@
     0deg,
     var(--color-secondary-105) 0%,
     var(--color-tertiary-417) 100%
+  );
+
+  --background-image-gradient-secondary-85: linear-gradient(
+    90deg,
+    var(--color-secondary-750) 0%,
+    var(--color-secondary-175) 100%
   );
 
   --background-image-gradient-secondary-100: linear-gradient(
