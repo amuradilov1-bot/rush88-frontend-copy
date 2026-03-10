@@ -49,7 +49,7 @@ import {
  * TODO: Replace promo/menu configs with backend/CMS once available.
  */
 
-export function useMobileSidemenuData() {
+export const useMobileSidemenuData = () => {
   const { t } = useTranslation('common');
 
   const mobileSidemenuMenuItems = [
@@ -294,4 +294,4 @@ export function useMobileSidemenuData() {
     mobileSidemenuLabels,
     mobileSidemenuBottomContent,
   };
-}
+};

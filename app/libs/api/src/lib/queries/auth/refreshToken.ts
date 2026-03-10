@@ -11,9 +11,9 @@ type RefreshTokenResponse = {
   token_type: string;
 };
 
-export async function refreshAccessToken(
+export const refreshAccessToken = async (
   refreshToken: string,
-): Promise<AuthTokens | null> {
+): Promise<AuthTokens | null> => {
   const response = await fetchWrapper<JsonData<RefreshTokenResponse>>(
     `${AUTH_API_BASE_URL}/refresh`,
     {
@@ -30,4 +30,4 @@ export async function refreshAccessToken(
     tokenType: response.data.token_type,
     accessTokenExpires: getExpiresAt(response.data.expires_in),
   };
-}
+};

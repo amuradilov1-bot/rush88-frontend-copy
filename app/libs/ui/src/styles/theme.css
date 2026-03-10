@@ -199,7 +199,7 @@
 
   /* Dark colors */
   --color-dark-green-500: rgb(22, 60, 65);
-  --color-dark-500: rgb(11, 10, 22, 0.88);
+  --color-dark-500: rgba(11, 10, 22, 0.88);
 
   --color-orange-border: rgb(254, 90, 28);
   --color-green-border: rgb(84, 206, 35);
@@ -348,9 +348,9 @@
   /* Secondary gradients */
   --background-image-gradient-secondary-50: linear-gradient(
     180deg,
-    #72721E 0%,
-    #FFF81F 26.49%,
-    #EBEB24 46.63%
+    #72721e 0%,
+    #fff81f 26.49%,
+    #ebeb24 46.63%
   );
 
   --background-image-gradient-secondary-75: linear-gradient(
@@ -412,7 +412,7 @@
   --background-image-gradient-simple-left: linear-gradient(
     90deg,
     var(--color-black) 0%,
-    transparent 30px,
+    transparent 30px
   );
 
   --background-image-gradient-simple-right: linear-gradient(

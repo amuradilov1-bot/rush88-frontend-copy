@@ -11,9 +11,9 @@ type ExtractedError = {
   response?: ApiErrorResponse;
 };
 
-async function extractErrorResponse(
+const extractErrorResponse = async (
   response: Response,
-): Promise<ExtractedError> {
+): Promise<ExtractedError> => {
   try {
     const data = await response.json();
     const errorResponse: ApiErrorResponse = {
@@ -33,10 +33,10 @@ async function extractErrorResponse(
   } catch {
     return { code: API_ERROR_CODES.UNKNOWN_ERROR };
   }
-}
+};
 
 // TODO: Replace with proper logging system
-function logError(url: string, status: number, error: ExtractedError): void {
+const logError = (url: string, status: number, error: ExtractedError): void => {
   console.log('[API Error]', {
     url,
     status,
@@ -45,14 +45,14 @@ function logError(url: string, status: number, error: ExtractedError): void {
     type: error.response?.type,
     debug: error.response?.debug,
   });
-}
+};
 
 const DEFAULT_TIMEOUT_15_SECONDS = 15_000;
 
-export async function fetchWrapper<T>(
+export const fetchWrapper = async <T>(
   url: string,
   options: FetchOptions = {},
-): Promise<T> {
+): Promise<T> => {
   const {
     method = 'GET',
     headers = {},
@@ -114,4 +114,4 @@ export async function fetchWrapper<T>(
       );
     }
   }
-}
+};

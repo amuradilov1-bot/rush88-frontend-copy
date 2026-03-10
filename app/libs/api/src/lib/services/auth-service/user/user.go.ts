@@ -2,7 +2,7 @@ import { AUTH_SERVICE_BASE_URL } from '../config';
 import { normalizer, type User } from './user.php';
 import { fetchWrapper } from '../../../fetch/fetchWrapper';
 
-export async function getUser(): Promise<User> {
+export const getUser = async (): Promise<User> => {
   const response = await fetchWrapper<unknown>(
     `${AUTH_SERVICE_BASE_URL}/auth-service/v2/user`,
     {
@@ -11,4 +11,4 @@ export async function getUser(): Promise<User> {
   );
 
   return normalizer(response);
-}
+};

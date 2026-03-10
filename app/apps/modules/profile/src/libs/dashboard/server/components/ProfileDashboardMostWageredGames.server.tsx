@@ -1,7 +1,7 @@
 import { WageredGame } from '../../shared';
-import { getTranslation } from '@/libs/i18n/getTranslation';
 import ProfileDashboardBlockTitle from '../../client/components/ProfileDashboardBlockTitle';
 import ProfileMostWageredGames from '../../client/components/ProfileMostWageredGames';
+import { getTranslation } from '@/libs/i18n';
 import { StarIcon } from '@rush88/ui';
 
 import GameIcon from 'public/images/game.png';

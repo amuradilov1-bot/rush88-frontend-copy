@@ -1,4 +1,4 @@
-import { getTranslation } from '../../i18n/getTranslation';
+import { getTranslation } from '../../i18n';
 import { ProfileTabs } from '../client/ProfileTabs';
 
 export type ProfileTabsServerProps = {

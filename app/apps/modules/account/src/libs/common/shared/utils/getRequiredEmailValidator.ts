@@ -6,15 +6,14 @@ type EmailValidationMessages = {
   invalid: string;
 };
 
-export function getRequiredEmailValidator(
+export const getRequiredEmailValidator = (
   messages: EmailValidationMessages = {
     required: DEFAULT_VALIDATION_MESSAGES.emailRequired,
     invalid: DEFAULT_VALIDATION_MESSAGES.emailInvalid,
   },
-) {
-  return z
+) =>
+  z
     .string({
       required_error: messages.required,
     })
     .email(messages.invalid);
-}

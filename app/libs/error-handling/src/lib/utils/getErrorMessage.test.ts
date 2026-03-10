@@ -2,6 +2,7 @@ import { ApiError } from '@rush88/api';
 import { getErrorMessage } from './getErrorMessage';
 
 const mockT = ((key: string, opts?: Record<string, unknown>) => {
+  if (opts?.['ns'] !== 'errors') return key;
   if (key === 'errors.AUTH_FAILED') return 'Invalid credentials';
   if (key === 'errors.VALIDATION_ERROR')
     return `The ${opts?.['contact'] ?? ''} has already been taken`;

@@ -6,10 +6,10 @@ import {
   removeSessionItem,
 } from '@rush88/utils';
 
-export function useStateWithSessionStorage<T>(
+export const useStateWithSessionStorage = <T>(
   key: string,
   fallback: T,
-): [T, (value: T) => void, () => void] {
+): [T, (value: T) => void, () => void] => {
   const [state, setState] = useState<T>(
     () => getSessionItem<T>(key) ?? fallback,
   );
@@ -28,4 +28,4 @@ export function useStateWithSessionStorage<T>(
   }, [key, fallback]);
 
   return [state, set, remove];
-}
+};

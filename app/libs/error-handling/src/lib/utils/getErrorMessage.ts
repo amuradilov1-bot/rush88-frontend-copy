@@ -1,5 +1,6 @@
 import { TFunction } from 'i18next';
 import { isApiError } from '@rush88/api';
+import { ERROR_NAMESPACE } from '../locales';
 
 export const getErrorMessage = (
   error: unknown,
@@ -10,12 +11,13 @@ export const getErrorMessage = (
     // TODO: Log the error to an external service for further analysis
 
     return t(`errors.${error.code}`, {
-      defaultValue: t('errors.UNKNOWN_ERROR'),
+      ns: ERROR_NAMESPACE,
+      defaultValue: t('errors.UNKNOWN_ERROR', { ns: ERROR_NAMESPACE }),
       ...interpolation,
     });
   }
 
   // TODO: Log the error to an external service for further analysis
 
-  return t('errors.UNKNOWN_ERROR');
+  return t('errors.UNKNOWN_ERROR', { ns: ERROR_NAMESPACE });
 };

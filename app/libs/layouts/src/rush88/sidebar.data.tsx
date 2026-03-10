@@ -7,7 +7,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { getTranslation } from '@/libs/i18n/getTranslation';
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-ignore - wrong path import that does not exist in this package
+// it relies on importing from the app package which has the correct path alias configured
+// TODO: Think for better solution to fix this problem
+import { getTranslation } from '@/libs/i18n';
 import { SidebarPromo, SidebarPromoAlt, type MenuItem } from '@rush88/ui';
 
 import {
@@ -75,8 +79,8 @@ const SocialLink = <TComponent extends ElementType = typeof Link>({
   );
 };
 
-export async function getRush88SidebarProps() {
-  const { t } = await getTranslation(['common']);
+export const getRush88SidebarProps = async () => {
+  const { t } = await getTranslation(['shell']);
 
   const menuItems: MenuItem[] = [
     {
@@ -282,4 +286,4 @@ export async function getRush88SidebarProps() {
   );
 
   return { menuItems, bottomContent, promoContent };
-}
+};

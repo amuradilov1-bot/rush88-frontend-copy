@@ -44,7 +44,7 @@ describe('WalletTabsRoot', () => {
   });
 
   it('sets value to "transactions" for a sub-path of transactions', () => {
-    mockUsePathname.mockReturnValue('/profile/wallet/transactions/123');
+    mockUsePathname.mockReturnValue(`${PROFILE_ROUTES.transactions}/123`);
     render(<WalletTabsRoot>content</WalletTabsRoot>);
     expect(screen.getByTestId('tabs')).toHaveAttribute(
       'data-value',

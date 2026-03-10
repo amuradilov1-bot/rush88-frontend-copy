@@ -52,10 +52,19 @@
       "path": "../../../libs/theme"
     },
     {
-      "path": "../../../libs/constants"
+      "path": "../../../libs/api"
     },
     {
       "path": "../../../libs/utils"
+    },
+    {
+      "path": "../../../libs/constants"
+    },
+    {
+      "path": "../../../libs/i18n"
+    },
+    {
+      "path": "../../../libs/locales"
     },
     {
       "path": "../../../libs/hooks"

@@ -1,3 +1,1 @@
-export function isServer() {
-  return typeof window === 'undefined';
-}
+export const isServer = () => typeof window === 'undefined';

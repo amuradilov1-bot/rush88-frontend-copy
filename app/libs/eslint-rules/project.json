@@ -1,0 +1,11 @@
+{
+  "name": "eslint-rules",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/eslint-rules/src",
+  "projectType": "library",
+  "tags": ["type:eslint-rules"],
+  "targets": {
+    "test": {},
+    "lint": {}
+  }
+}

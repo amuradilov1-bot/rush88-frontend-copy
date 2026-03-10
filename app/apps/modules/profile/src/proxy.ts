@@ -4,7 +4,7 @@ import { resolveTheme } from '@rush88/theme';
 
 const APP_NAME = 'profile';
 
-export function proxy(request: NextRequest) {
+export const proxy = (request: NextRequest) => {
   resolveTheme(request);
 
   // TODO: keep this i18nROuter locales and defaultLocale in some shared config to avoid copy paste per app
@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
   });
 
   return res;
-}
+};
 
 export const config = {
   matcher: [

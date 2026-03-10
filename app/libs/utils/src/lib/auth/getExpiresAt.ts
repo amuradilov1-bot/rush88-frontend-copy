@@ -4,11 +4,11 @@ type GetExpiresAtOptions = {
   multiplierMs?: number;
 };
 
-export function getExpiresAt(
+export const getExpiresAt = (
   value: number,
   options?: GetExpiresAtOptions,
-): number {
+): number => {
   const multiplierMs = options?.multiplierMs ?? MILLISECONDS_IN_SECOND;
 
   return Date.now() + value * multiplierMs;
-}
+};

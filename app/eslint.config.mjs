@@ -6,6 +6,7 @@ import { FlatCompat } from '@eslint/eslintrc';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import preferArrowFunctions from 'eslint-plugin-prefer-arrow-functions';
+import rushEslintRules from './libs/eslint-rules/src/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -34,7 +35,13 @@ const config = [
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    plugins: {
+      '@rush88': rushEslintRules,
+    },
     rules: {
+      '@rush88/no-restricted-fetch': 'error',
+      '@rush88/prefer-auth-fetch': 'warn',
+      '@rush88/prefer-auth-fetch-with-retry': 'warn',
       '@nx/enforce-module-boundaries': [
         'error',
         {

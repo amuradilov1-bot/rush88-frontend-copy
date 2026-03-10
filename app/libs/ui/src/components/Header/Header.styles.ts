@@ -1,5 +1,5 @@
 export const headerVariants =
-  'flex items-center justify-between bg-black text-white px-5 ' +
+  'flex items-center justify-between bg-[var(--color-dark-500)] text-white px-5 ' +
   'text-sm h-14.5 ' +
   'md:text-base md:h-15 ' +
   'lg:text-lg lg:h-22.5';

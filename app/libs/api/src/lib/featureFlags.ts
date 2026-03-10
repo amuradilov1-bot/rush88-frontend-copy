@@ -23,10 +23,10 @@ const IN_FLIGHT = new Map<string, Promise<boolean>>();
 const FEATURE_FLAGS_URL = process.env.NEXT_PUBLIC_GITLAB_FEATURE_FLAGS_URL;
 const FEATURE_FLAGS_TOKEN = process.env.NEXT_PUBLIC_GITLAB_FEATURE_FLAGS_TOKEN;
 
-function resolveFlagValue(
+const resolveFlagValue = (
   flagKey: string,
   data: UnleashResponse,
-): boolean | undefined {
+): boolean | undefined => {
   if (typeof data?.[flagKey] === 'boolean') return data[flagKey];
   if (data?.flags && typeof data.flags[flagKey] === 'boolean')
     return data.flags[flagKey];
@@ -38,12 +38,12 @@ function resolveFlagValue(
   }
 
   return undefined;
-}
+};
 
-async function fetchFeatureFlag(
+const fetchFeatureFlag = async (
   flagKey: string,
   options?: FeatureFlagOptions,
-): Promise<boolean> {
+): Promise<boolean> => {
   if (!FEATURE_FLAGS_URL) return options?.defaultValue ?? false;
 
   const response = await fetch(FEATURE_FLAGS_URL, {
@@ -59,12 +59,12 @@ async function fetchFeatureFlag(
   const resolved = resolveFlagValue(flagKey, data);
 
   return resolved ?? options?.defaultValue ?? false;
-}
+};
 
-export async function isFeatureEnabled(
+export const isFeatureEnabled = async (
   flagKey: string,
   options?: FeatureFlagOptions,
-): Promise<boolean> {
+): Promise<boolean> => {
   const cacheTtlMs = options?.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
   const cached = FLAG_CACHE.get(flagKey);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
@@ -86,4 +86,4 @@ export async function isFeatureEnabled(
 
   IN_FLIGHT.set(flagKey, request);
   return request;
-}
+};

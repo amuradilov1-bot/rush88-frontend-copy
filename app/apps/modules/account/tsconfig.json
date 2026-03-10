@@ -50,6 +50,12 @@
   ],
   "references": [
     {
+      "path": "../../../libs/i18n"
+    },
+    {
+      "path": "../../../libs/locales"
+    },
+    {
       "path": "../../../libs/hooks"
     },
     {
@@ -62,16 +68,16 @@
       "path": "../../../libs/ui"
     },
     {
-      "path": "../../../libs/auth"
-    },
-    {
       "path": "../../../libs/api"
     },
     {
-      "path": "../../../libs/theme"
+      "path": "../../../libs/auth"
     },
     {
       "path": "../../../libs/layouts"
+    },
+    {
+      "path": "../../../libs/theme"
     },
     {
       "path": "./tsconfig.spec.json"

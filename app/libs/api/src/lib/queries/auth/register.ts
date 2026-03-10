@@ -2,12 +2,12 @@ import { AuthResponse } from './types';
 import { AUTH_API_BASE_URL } from './baseUrl';
 import { fetchWrapper } from '../../fetch';
 
-export async function register(data: {
+export const register = async (data: {
   email?: string;
   phone?: string;
   password: string;
-}): Promise<AuthResponse> {
-  return fetchWrapper<AuthResponse>(`${AUTH_API_BASE_URL}/register`, {
+}): Promise<AuthResponse> =>
+  fetchWrapper<AuthResponse>(`${AUTH_API_BASE_URL}/register`, {
     method: 'POST',
     body: {
       email: data.email,
@@ -17,4 +17,3 @@ export async function register(data: {
       country_id: 1,
     },
   });
-}

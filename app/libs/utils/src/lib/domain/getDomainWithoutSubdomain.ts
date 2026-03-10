@@ -1,10 +1,8 @@
-function removePort(hostname: string) {
-  return hostname.split(':')[0];
-}
+const removePort = (hostname: string) => hostname.split(':')[0];
 
-export function getDomainWithoutSubdomain(
+export const getDomainWithoutSubdomain = (
   hostname: string,
-): string | undefined {
+): string | undefined => {
   const host = removePort(hostname);
 
   if (host.includes('localhost') || !host.includes('.')) {
@@ -14,4 +12,4 @@ export function getDomainWithoutSubdomain(
   const parts = host.split('.');
 
   return `.${parts.slice(-2).join('.')}`;
-}
+};

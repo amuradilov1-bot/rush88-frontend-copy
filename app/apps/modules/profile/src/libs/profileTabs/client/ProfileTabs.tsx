@@ -78,8 +78,7 @@ export const ProfileTabs = ({
             const href = tabById.get(nextId as TabId)?.path;
             if (!href) return;
 
-            const nextPath = locale ? `/${locale}${href}` : href;
-            router.push(nextPath);
+            router.push(href);
           }}
         >
           <TabsList>

@@ -1,5 +1,5 @@
 import ProfileDashboardBlockTitle from '../../client/components/ProfileDashboardBlockTitle';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 import { SandClockIcon } from '@rush88/ui';
 import ProfileDashboardTransactions from '../../client/components/ProfileDashboardTransactions';
 import { Transaction } from '../../shared';

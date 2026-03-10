@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button, MakeDepositIcon } from '@rush88/ui';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 import { PROFILE_ROUTES } from '@/libs/common/shared/routes';
 
 export const DepositButton = async () => {

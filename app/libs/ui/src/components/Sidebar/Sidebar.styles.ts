@@ -1,6 +1,8 @@
 const baseSidebarStyles =
-  'flex flex-col bg-gradient-sidebar-primary-100 text-white text-left min-h-screen overflow-y-auto overflow-x-hidden border-r border-slate-700 transition-all duration-300 relative sidebar-scrollbar';
-export const sidebarStyles = `${baseSidebarStyles} w-15 md:w-44.5 lg:w-64`;
+  'flex flex-col bg-gradient-sidebar-primary-100 text-white text-left overflow-y-auto overflow-x-hidden border-r border-slate-700 transition-all duration-300 relative sidebar-scrollbar';
+export const sidebarStyles = `${baseSidebarStyles} w-15 min-w-15
+  md:w-44.5 md:min-w-44.5
+  lg:w-64 lg:min-w-64`;
 
 export const contentStyles =
   'flex-1 overflow-y-auto overflow-x-hidden sidebar-scrollbar ' +
