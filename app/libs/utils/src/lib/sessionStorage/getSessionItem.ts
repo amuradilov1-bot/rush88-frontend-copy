@@ -1,6 +1,6 @@
 import { isServer } from '../isServer';
 
-export function getSessionItem<T>(key: string): T | null {
+export const getSessionItem = <T>(key: string): T | null => {
   if (isServer()) return null;
   const item = sessionStorage.getItem(key);
   if (!item) return null;
@@ -9,4 +9,4 @@ export function getSessionItem<T>(key: string): T | null {
   } catch {
     return null;
   }
-}
+};

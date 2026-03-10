@@ -1,7 +1,7 @@
 import { Text } from '@rush88/ui';
 import { ProfileInfoForm } from '../../client/components';
 import { getProfileInfo } from '../__mock__';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 
 export const ProfileInfoSection = async () => {
   const [{ t }, profileInfo] = await Promise.all([

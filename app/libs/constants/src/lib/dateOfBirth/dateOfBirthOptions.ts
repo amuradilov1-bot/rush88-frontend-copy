@@ -15,13 +15,12 @@ export const DATE_OF_BIRTH_MONTH_OPTIONS: { label: string; value: string }[] =
     return { label, value };
   });
 
-export function getDateOfBirthYearOptions(
+export const getDateOfBirthYearOptions = (
   currentYear: number = new Date().getFullYear(),
   range = 100,
-): { label: string; value: string }[] {
-  return Array.from({ length: range }, (_, i) => {
+): { label: string; value: string }[] =>
+  Array.from({ length: range }, (_, i) => {
     const year = currentYear - i;
     const value = String(year);
     return { label: value, value };
   });
-}

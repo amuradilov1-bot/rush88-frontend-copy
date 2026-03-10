@@ -16,7 +16,7 @@ import {
 } from '../utils/walletOptions';
 import { defaultAuthFormConfig } from '../utils/defaultAuthConfig';
 
-export function useDefaultAuthConfig(): AuthFormConfig {
+export const useDefaultAuthConfig = (): AuthFormConfig => {
   const { t } = useTranslation(['common']);
 
   return useMemo(() => {
@@ -136,4 +136,4 @@ export function useDefaultAuthConfig(): AuthFormConfig {
       },
     };
   }, [t]);
-}
+};

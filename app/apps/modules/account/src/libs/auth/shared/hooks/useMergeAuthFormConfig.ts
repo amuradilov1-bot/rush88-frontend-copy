@@ -5,9 +5,9 @@ import { useMemo } from 'react';
 import { AuthFormConfig } from '../../client/components/AuthForm/types';
 import { useDefaultAuthConfig } from './useDefaultAuthConfig';
 
-export function useMergeAuthFormConfig(
+export const useMergeAuthFormConfig = (
   overrides?: Partial<AuthFormConfig>,
-): AuthFormConfig {
+): AuthFormConfig => {
   const defaultConfig = useDefaultAuthConfig();
 
   return useMemo(
@@ -43,4 +43,4 @@ export function useMergeAuthFormConfig(
     }),
     [defaultConfig, overrides],
   );
-}
+};

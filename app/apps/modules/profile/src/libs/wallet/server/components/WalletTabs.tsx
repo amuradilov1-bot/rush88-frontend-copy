@@ -1,5 +1,5 @@
 import { TabsList } from '@rush88/ui';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 import { DepositButton } from './DepositButton';
 import { WalletTabItem } from './WalletTabItem';
 import {

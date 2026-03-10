@@ -2,8 +2,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { WalletTabs } from './WalletTabs';
+import { PROFILE_ROUTES } from '@/libs/common/shared/routes';
 
-jest.mock('../../../i18n/getTranslation', () => ({
+jest.mock('../../../i18n', () => ({
   getTranslation: jest.fn().mockResolvedValue({ t: (key: string) => key }),
 }));
 
@@ -62,7 +63,7 @@ describe('WalletTabs', () => {
     const jsx = await WalletTabs({});
     render(jsx);
     const walletLink = screen.getByText('myWallet').closest('a');
-    expect(walletLink).toHaveAttribute('href', '/profile/wallet');
+    expect(walletLink).toHaveAttribute('href', PROFILE_ROUTES.wallet);
   });
 
   it('transactions tab link href equals PROFILE_ROUTES.transactions', async () => {
@@ -73,7 +74,7 @@ describe('WalletTabs', () => {
       .closest('a');
     expect(transactionsLink).toHaveAttribute(
       'href',
-      '/profile/wallet/transactions',
+      PROFILE_ROUTES.transactions,
     );
   });
 });

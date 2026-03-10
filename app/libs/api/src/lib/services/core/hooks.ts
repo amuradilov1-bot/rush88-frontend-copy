@@ -9,10 +9,10 @@ import type {
 /**
  * Creates a generic query hook factory
  */
-export function createQueryHook<TResponse, TParams = void>(
+export const createQueryHook = <TResponse, TParams = void>(
   queryKeyPrefix: string[],
   fetcher: (params: TParams, options?: EndpointOptions) => Promise<TResponse>,
-) {
+) => {
   const getQueryKey = (
     params?: TParams,
     options?: EndpointOptions,
@@ -50,18 +50,19 @@ export function createQueryHook<TResponse, TParams = void>(
   };
 
   return { useQuery: useEndpointQuery, getQueryKey };
-}
+};
 
 /**
  * Creates a generic mutation hook factory
  */
-export function createMutationHook<TResponse, TParams = void>(
-  mutationFn: (
-    params: TParams,
-    options?: EndpointOptions,
-  ) => Promise<TResponse>,
-) {
-  return (options?: MutationHookOptions<TResponse, TParams>) => {
+export const createMutationHook =
+  <TResponse, TParams = void>(
+    mutationFn: (
+      params: TParams,
+      options?: EndpointOptions,
+    ) => Promise<TResponse>,
+  ) =>
+  (options?: MutationHookOptions<TResponse, TParams>) => {
     const { request, mutation } = options || {};
 
     return useMutation<TResponse, ApiError, TParams>({
@@ -71,15 +72,13 @@ export function createMutationHook<TResponse, TParams = void>(
       onMutate: mutation?.onMutate,
     });
   };
-}
 
 /**
  * Creates a mutation hook for endpoints without parameters
  */
-export function createSimpleMutationHook<TResponse>(
-  mutationFn: (options?: EndpointOptions) => Promise<TResponse>,
-) {
-  return (options?: MutationHookOptions<TResponse, void>) => {
+export const createSimpleMutationHook =
+  <TResponse>(mutationFn: (options?: EndpointOptions) => Promise<TResponse>) =>
+  (options?: MutationHookOptions<TResponse, void>) => {
     const { request, mutation } = options || {};
 
     return useMutation<TResponse, ApiError, void>({
@@ -88,4 +87,3 @@ export function createSimpleMutationHook<TResponse>(
       onError: mutation?.onError,
     });
   };
-}

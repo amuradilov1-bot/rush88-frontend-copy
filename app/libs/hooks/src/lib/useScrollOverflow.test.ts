@@ -24,12 +24,12 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-function setElementScroll(
+const setElementScroll = (
   element: HTMLElement,
   scrollLeft: number,
   clientWidth: number,
   scrollWidth: number,
-) {
+) => {
   Object.defineProperty(element, 'scrollLeft', {
     get: () => scrollLeft,
     configurable: true,
@@ -42,10 +42,10 @@ function setElementScroll(
     get: () => scrollWidth,
     configurable: true,
   });
-}
+};
 
 // Test component that uses the hook and exposes state via data attributes
-function TestComponent() {
+const TestComponent = () => {
   const { scrollRef, canScrollLeft, canScrollRight } =
     useScrollOverflow<HTMLDivElement>();
   return React.createElement(
@@ -58,16 +58,16 @@ function TestComponent() {
     },
     'content',
   );
-}
+};
 
-function getState() {
+const getState = () => {
   const el = screen.getByTestId('scroll-container');
   return {
     element: el,
     canScrollLeft: el.getAttribute('data-can-scroll-left') === 'true',
     canScrollRight: el.getAttribute('data-can-scroll-right') === 'true',
   };
-}
+};
 
 describe('useScrollOverflow', () => {
   it('should initialize with no overflow', () => {

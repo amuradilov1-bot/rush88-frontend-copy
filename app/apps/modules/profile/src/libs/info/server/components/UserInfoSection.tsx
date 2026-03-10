@@ -1,5 +1,5 @@
 import { Text } from '@rush88/ui';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 import { UserInfoForms } from '../../client/components';
 import { getUserInfo } from '../__mock__';
 

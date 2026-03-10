@@ -2,11 +2,11 @@ import { authFetch, type AuthFetchOptions } from '../../fetch';
 import { AUTH_API_BASE_URL } from './baseUrl';
 import { AuthLoginMethod } from './types';
 
-export async function sendCode(
+export const sendCode = async (
   emailOrPhone: string,
   type: AuthLoginMethod,
   options?: Pick<AuthFetchOptions, 'tokenProvider' | 'isServer'>,
-) {
+) => {
   const endpoint =
     type === AuthLoginMethod.email ? '/email/send-code' : '/phone/send-code';
 
@@ -20,4 +20,4 @@ export async function sendCode(
     body,
     ...options,
   });
-}
+};

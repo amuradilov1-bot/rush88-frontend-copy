@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 // @TODO: Missing logging method
-export async function copyToClipboard(value: string): Promise<boolean> {
+export const copyToClipboard = async (value: string): Promise<boolean> => {
   if (typeof window === 'undefined') {
     return false;
   }
@@ -37,10 +37,10 @@ export async function copyToClipboard(value: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
+};
 
-export function useCopyToClipboard() {
+export const useCopyToClipboard = () => {
   const copy = useCallback((value: string) => copyToClipboard(value), []);
 
   return { copyToClipboard: copy };
-}
+};

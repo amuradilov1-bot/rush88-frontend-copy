@@ -19,31 +19,28 @@ export class BackendAuthError extends CredentialsSignin {
   }
 }
 
-function mapAuthResponseToUser(result: AuthResponse): User {
-  return {
-    id: result.user.id,
-    email: result.user.email,
-    phone: result.user.phone,
-    auth: {
-      accessToken: result.auth.access_token,
-      refreshToken: result.auth.refresh_token,
-      sessionUuid: result.auth.session_uuid,
-      tokenType: result.auth.token_type,
-      expiresIn: result.auth.expires_in,
-    },
-    name: result.user.name,
-    firstName: result.user.first_name,
-    lastName: result.user.last_name,
-    language: result.user.language,
-    kycLevelType: result.user.kyc_level_type,
-    blocked: result.user.blocked,
-    avatar: result.user.avatar,
-  };
-}
+const mapAuthResponseToUser = (result: AuthResponse): User => ({
+  id: result.user.id,
+  email: result.user.email,
+  phone: result.user.phone,
+  auth: {
+    accessToken: result.auth.access_token,
+    refreshToken: result.auth.refresh_token,
+    sessionUuid: result.auth.session_uuid,
+    tokenType: result.auth.token_type,
+    expiresIn: result.auth.expires_in,
+  },
+  name: result.user.name,
+  firstName: result.user.first_name,
+  lastName: result.user.last_name,
+  language: result.user.language,
+  kycLevelType: result.user.kyc_level_type,
+  blocked: result.user.blocked,
+  avatar: result.user.avatar,
+});
 
-function isValidPayload(payload: string | undefined): payload is string {
-  return Boolean(payload && payload !== 'undefined');
-}
+const isValidPayload = (payload: string | undefined): payload is string =>
+  Boolean(payload && payload !== 'undefined');
 
 // MULTI-ZONE AUTH: This is the ONLY app that creates sessions.
 // All other apps (rush88, etc.) use isAuthApp: false = read-only access.

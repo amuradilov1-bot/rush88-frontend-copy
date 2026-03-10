@@ -9,10 +9,10 @@ import { HTTP_STATUS_CODES } from './httpStatusCodes';
 /**
  * Simple auth fetch - injects access token into Authorization header.
  */
-export async function authFetch<T>(
+export const authFetch = async <T>(
   url: string,
   options: AuthFetchOptions = {},
-): Promise<T> {
+): Promise<T> => {
   const { tokenProvider, isServer: _isServer, ...fetchOptions } = options;
   const accessToken = await tokenProvider?.getAccessToken?.();
 
@@ -23,15 +23,15 @@ export async function authFetch<T>(
       ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
     },
   });
-}
+};
 
 // Mutex keyed by refresh token to prevent concurrent refreshes
 // while avoiding cross-user token leaks on the server
 const refreshPromises = new Map<string, Promise<AuthTokens | null>>();
 
-async function refreshTokenWithLock(
+const refreshTokenWithLock = async (
   refreshToken: string,
-): Promise<AuthTokens | null> {
+): Promise<AuthTokens | null> => {
   const existing = refreshPromises.get(refreshToken);
   if (existing) return existing;
 
@@ -44,14 +44,14 @@ async function refreshTokenWithLock(
   } finally {
     refreshPromises.delete(refreshToken);
   }
-}
+};
 
 /**
  * Handle auth failure - logout and redirect to login.
  * Server-side: redirect() to logout route, which clears cookie, logs user out and redirects to login
  * Client-side: next-auth signOut() redirects and logs out user, clearing cookie
  */
-async function handleAuthFailure(isServer: boolean) {
+const handleAuthFailure = async (isServer: boolean) => {
   if (isServer) {
     const [{ redirect }, { headers }] = await Promise.all([
       import('next/navigation'),
@@ -66,7 +66,7 @@ async function handleAuthFailure(isServer: boolean) {
       callbackUrl: `${window.location.origin}${AUTH_ROUTES.LOGIN}`,
     });
   }
-}
+};
 
 /**
  * Auth fetch with 401 refresh + retry logic.
@@ -77,10 +77,10 @@ async function handleAuthFailure(isServer: boolean) {
  * 3. If refresh succeeds: retry request with new token
  * 4. If refresh fails: sign out and redirect to login
  */
-export async function authFetchWithRetry<T>(
+export const authFetchWithRetry = async <T>(
   url: string,
   options: AuthFetchOptions = {},
-): Promise<T | undefined> {
+): Promise<T | undefined> => {
   const { tokenProvider, isServer = false, ...fetchOptions } = options;
 
   try {
@@ -119,4 +119,4 @@ export async function authFetchWithRetry<T>(
       },
     });
   }
-}
+};

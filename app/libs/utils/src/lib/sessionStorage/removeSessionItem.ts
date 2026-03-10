@@ -1,6 +1,6 @@
 import { isServer } from '../isServer';
 
-export function removeSessionItem(key: string): void {
+export const removeSessionItem = (key: string): void => {
   if (isServer()) return;
   sessionStorage.removeItem(key);
-}
+};

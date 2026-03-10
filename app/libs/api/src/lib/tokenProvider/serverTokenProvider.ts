@@ -9,17 +9,17 @@ type ServerTokenProviderOptions = {
   } | null>;
 };
 
-export function createServerTokenProvider(
+export const createServerTokenProvider = (
   options: ServerTokenProviderOptions,
-): { provider: TokenProvider; resetCache: () => void } {
+): { provider: TokenProvider; resetCache: () => void } => {
   let cachedSession: Awaited<ReturnType<typeof options.auth>> | null = null;
 
-  async function getSession() {
+  const getSession = async () => {
     if (!cachedSession) {
       cachedSession = await options.auth();
     }
     return cachedSession;
-  }
+  };
 
   const provider: TokenProvider = {
     getAccessToken: async () => {
@@ -41,4 +41,4 @@ export function createServerTokenProvider(
       cachedSession = null;
     },
   };
-}
+};

@@ -1,6 +1,6 @@
 import { WalletContent } from '@/libs/wallet/client/components';
 
-const WalletPage = async () => {
+const WalletPage = () => {
   return <WalletContent />;
 };
 

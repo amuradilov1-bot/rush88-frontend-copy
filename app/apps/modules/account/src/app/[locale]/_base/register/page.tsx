@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { AuthModal, AuthMode } from '@/libs';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 
 import RushLogo from '@/libs/images/rush88.avif';
 import RushLogoFallback from '@/libs/images/rush88Fallback.png';

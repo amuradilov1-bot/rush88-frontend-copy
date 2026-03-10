@@ -24,6 +24,7 @@ import {
   depositWrapSpacer,
   giftNotificationWrapper,
 } from './Rush88Header.styles';
+import Link from 'next/link';
 
 export type Rush88HeaderProps = {
   isAuthenticated?: boolean;
@@ -55,7 +56,7 @@ export const Rush88Header = ({
   const [selectedValue, setSelectedValue] =
     useState<string>(TOGGLE_DEFAULT_VALUE);
   const [isDepositOpen, setIsDepositOpen] = useState(false);
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('shell');
 
   const toggleDepositDropdown = () => setIsDepositOpen(v => !v);
 
@@ -91,12 +92,18 @@ export const Rush88Header = ({
 
       {!isAuthenticated && (
         <div className={signInOutButtonWrapper}>
-          <Button variant="primary" vector>
-            {t('header.signin')}
-          </Button>
-          <Button variant="secondary" vector>
-            {t('header.signup')}
-          </Button>
+          {/* TODO: Add proper link from some routes config file */}
+          <Link href="/account/login">
+            <Button variant="primary" vector>
+              {t('header.signin')}
+            </Button>
+          </Link>
+          {/* TODO: Add proper link from some routes config file */}
+          <Link href="/account/register">
+            <Button variant="secondary" vector>
+              {t('header.signup')}
+            </Button>
+          </Link>
         </div>
       )}
 

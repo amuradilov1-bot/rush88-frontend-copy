@@ -2,7 +2,7 @@ import {
   ReferralShare,
   type ReferralShareLabels,
 } from '@/libs/referral/client/components/ReferralShare/ReferralShare';
-import { getTranslation } from '@/libs/i18n/getTranslation';
+import { getTranslation } from '@/libs/i18n';
 
 export default async function ReferralPage() {
   const { t } = await getTranslation(['common']);

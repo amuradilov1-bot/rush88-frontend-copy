@@ -3,7 +3,11 @@
  * TODO: Badge href values are placeholders; wire to correct destinations.
  * NOTE: Text labels are already translated via t().
  */
-import { getTranslation } from '@/libs/i18n/getTranslation';
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-ignore - wrong path import that does not exist in this package
+// it relies on importing from the app package which has the correct path alias configured
+// TODO: Think for better solution to fix this problem
+import { getTranslation } from '@/libs/i18n';
 import { contactsConfig } from './config';
 import {
   BeGambleAwareIcon,
@@ -13,8 +17,8 @@ import {
 } from './icons';
 import Image from 'next/image';
 
-export async function getRush88FooterProps() {
-  const { t } = await getTranslation(['common']);
+export const getRush88FooterProps = async () => {
+  const { t } = await getTranslation(['shell']);
 
   return {
     size: 'lg' as const,
@@ -27,13 +31,13 @@ export async function getRush88FooterProps() {
 
     // TODO: Replace all '/' placeholders with actual route paths.
     links: [
-      { label: t('footer.links.about'), href: '/' },
-      { label: t('footer.links.terms'), href: '/' },
-      { label: t('footer.links.privacy'), href: '/' },
-      { label: t('footer.links.faq'), href: '/' },
-      { label: t('footer.links.bonus'), href: '/' },
-      { label: t('footer.links.sportsGuide'), href: '/' },
-      { label: t('footer.links.responsible'), href: '/' },
+      { label: t('footer.links.about'), href: '/about-us' },
+      { label: t('footer.links.terms'), href: '/terms-and-conditions' },
+      { label: t('footer.links.privacy'), href: '/privacy-policy' },
+      { label: t('footer.links.faq'), href: '/faq' },
+      { label: t('footer.links.bonus'), href: '/bonus-policy' },
+      { label: t('footer.links.sportsGuide'), href: '/sports-guide' },
+      { label: t('footer.links.responsible'), href: '/responsible-gambling' },
     ],
 
     contacts: Object.entries(contactsConfig).map(([key, contact]) => ({
@@ -73,4 +77,4 @@ export async function getRush88FooterProps() {
       },
     ],
   };
-}
+};

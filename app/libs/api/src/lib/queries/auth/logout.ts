@@ -1,11 +1,11 @@
 import { authFetch, type AuthFetchOptions } from '../../fetch';
 import { AUTH_API_BASE_URL } from './baseUrl';
 
-export async function logout(
+export const logout = async (
   options?: Pick<AuthFetchOptions, 'tokenProvider' | 'isServer'>,
-): Promise<void> {
+): Promise<void> => {
   await authFetch(`${AUTH_API_BASE_URL}/logout`, {
     method: 'POST',
     ...options,
   });
-}
+};

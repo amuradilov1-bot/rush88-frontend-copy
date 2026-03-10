@@ -1,9 +1,11 @@
 // import the original type declarations
 import 'i18next';
 
-import * as resources from '@/locales';
+import type { ShellResources } from '@casino/locales';
+import * as appLocales from '@/locales';
 
-type Resources = typeof resources;
+type AppResources = typeof appLocales;
+type Resources = ShellResources & AppResources;
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -19,9 +21,7 @@ declare module 'i18next' {
     KPrefix = undefined,
   > {
     /**
-     * Case A — explicit namespace in the key string (e.g. "auth:some.path").
-     * This overload lets TS accept and infer keys with "namespace:rest" form
-     * without requiring the user to set the generic Ns.
+     * Case A — explicit namespace in the key string (e.g. "shell:footer.supportButton").
      */
     <K extends `${ResourceNamespaces}:${string}`>(
       key: K,
@@ -30,7 +30,6 @@ declare module 'i18next' {
 
     /**
      * Case B — keys that rely on the generic/default namespace (no explicit prefix).
-     * This preserves your stricter KeyPrefix-based typing for keys without prefix.
      */
     <K extends KeyPrefix<KPrefix, Ns>>(
       key: K,

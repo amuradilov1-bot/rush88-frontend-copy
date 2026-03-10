@@ -9,7 +9,7 @@ import { HTTP_STATUS_CODES } from '../fetch';
 const STALE_TIME_1_MINUTE = 60 * 1_000;
 const GC_TIME_5_MINUTES = 5 * 60 * 1_000;
 
-function getRetryDelay(attemptIndex: number): number {
+const getRetryDelay = (attemptIndex: number): number => {
   const BASE_DELAY_1_SECOND = 1_000;
   const EXPONENTIAL_FACTOR = 2;
   const MAX_DELAY_30_SECONDS = 30_000;
@@ -17,10 +17,10 @@ function getRetryDelay(attemptIndex: number): number {
   const exponentialDelay =
     BASE_DELAY_1_SECOND * EXPONENTIAL_FACTOR ** attemptIndex;
   return Math.min(exponentialDelay, MAX_DELAY_30_SECONDS);
-}
+};
 
-function createQueryClient(): QueryClient {
-  return new QueryClient({
+const createQueryClient = (): QueryClient =>
+  new QueryClient({
     defaultOptions: {
       queries: {
         staleTime: STALE_TIME_1_MINUTE,
@@ -53,7 +53,6 @@ function createQueryClient(): QueryClient {
       },
     },
   });
-}
 
 let browserQueryClient: QueryClient | undefined = undefined;
 
@@ -62,7 +61,7 @@ let browserQueryClient: QueryClient | undefined = undefined;
  * - Server: Always creates new client (no caching across requests)
  * - Browser: Reuses singleton to preserve cache across navigations
  */
-export function getQueryClient(): QueryClient {
+export const getQueryClient = (): QueryClient => {
   if (isServer()) {
     return createQueryClient();
   }
@@ -70,4 +69,4 @@ export function getQueryClient(): QueryClient {
     browserQueryClient = createQueryClient();
   }
   return browserQueryClient;
-}
+};

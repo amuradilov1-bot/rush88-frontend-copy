@@ -2,12 +2,12 @@ import { authFetch, type AuthFetchOptions } from '../../fetch';
 import { AUTH_API_BASE_URL } from './baseUrl';
 import { AuthLoginMethod } from './types';
 
-export async function verifyCode(
+export const verifyCode = async (
   emailOrPhone: string,
   code: string,
   type: AuthLoginMethod,
   options?: Pick<AuthFetchOptions, 'tokenProvider' | 'isServer'>,
-) {
+) => {
   const endpoint =
     type === AuthLoginMethod.email ? '/email/verify' : '/phone/verify';
 
@@ -25,4 +25,4 @@ export async function verifyCode(
     body,
     ...options,
   });
-}
+};

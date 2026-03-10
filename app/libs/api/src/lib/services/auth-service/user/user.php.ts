@@ -6,7 +6,7 @@ export type User = {
   email: string;
 };
 
-export async function getUser(): Promise<User> {
+export const getUser = async (): Promise<User> => {
   const response = await fetchWrapper<unknown>(
     `${AUTH_SERVICE_BASE_URL}/auth-service/v1/user`,
     {
@@ -15,7 +15,7 @@ export async function getUser(): Promise<User> {
   );
 
   return normalizer(response);
-}
+};
 
 export const normalizer = (data: unknown): User => {
   if (typeof data === 'object' && data !== null) {
