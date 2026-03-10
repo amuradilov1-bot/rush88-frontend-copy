@@ -1,0 +1,2 @@
+# Ignoring e2e tests as they are not needed in this Nx monorepo at the moment.
+e2e-tests/
