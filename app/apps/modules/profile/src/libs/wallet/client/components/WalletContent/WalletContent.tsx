@@ -1,6 +1,6 @@
 'use client';
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   AvailableCurrency,
   CurrencyStatus,
 } from '@/libs/wallet/shared/types';
@@ -10,9 +10,10 @@ import { useWalletContent } from './hooks';
 import { ActiveCurrencyCard } from './ActiveCurrencyCard';
 import { AvailableCurrencyCard } from './AvailableCurrencyCard';
 import { WalletModals } from './WalletModals';
+import { DisplayModeControls } from './DisplayModeControls';
 import { CurrencyGroup as CurrencyGroupType } from '@/libs/wallet/shared/types';
 
-const ACTIVE_MONEY: ActiveCurrencyMock[] = [
+const ACTIVE_MONEY: ActiveCurrency[] = [
   {
     id: 'eur',
     name: 'EUR',
@@ -48,7 +49,7 @@ const ACTIVE_MONEY: ActiveCurrencyMock[] = [
   },
 ];
 
-const ACTIVE_CRYPTO: ActiveCurrencyMock[] = [
+const ACTIVE_CRYPTO: ActiveCurrency[] = [
   {
     id: 'bnb-1',
     name: 'BNB',
@@ -111,7 +112,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'eur-a',
     name: 'EUR',
     icon: '🇪🇺',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: true,
     group: CurrencyGroupType.money,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -120,7 +122,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'dbp-a',
     name: 'DBP',
     icon: '🏴',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.money,
     isEnabled: false,
     status: CurrencyStatus.temporarilyDisabled,
@@ -129,7 +132,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'usd-a',
     name: 'USD',
     icon: '🇺🇸',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: false,
     group: CurrencyGroupType.money,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -138,7 +142,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'try-a',
     name: 'TRY',
     icon: '🇹🇷',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.money,
     isEnabled: false,
     status: CurrencyStatus.restricted,
@@ -147,7 +152,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'rub-a',
     name: 'RUB',
     icon: '🇷🇺',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: true,
     group: CurrencyGroupType.money,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -156,7 +162,8 @@ const AVAILABLE_MONEY: AvailableCurrency[] = [
     id: 'uah-a',
     name: 'UAH',
     icon: '🇺🇦',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.money,
     isEnabled: false,
     status: CurrencyStatus.temporarilyDisabled,
@@ -168,7 +175,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a1',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: true,
     group: CurrencyGroupType.crypto,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -177,7 +185,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a2',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.crypto,
     isEnabled: false,
     status: CurrencyStatus.restricted,
@@ -186,7 +195,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a3',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: false,
     group: CurrencyGroupType.crypto,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -195,7 +205,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a4',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.crypto,
     isEnabled: false,
     status: CurrencyStatus.temporarilyDisabled,
@@ -204,7 +215,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a5',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: true,
     group: CurrencyGroupType.crypto,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -213,7 +225,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a6',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: false,
+    canWithdraw: false,
     group: CurrencyGroupType.crypto,
     isEnabled: false,
     status: CurrencyStatus.restricted,
@@ -222,7 +235,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a7',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: true,
     group: CurrencyGroupType.crypto,
     isEnabled: true,
     status: CurrencyStatus.regular,
@@ -231,7 +245,8 @@ const AVAILABLE_CRYPTO: AvailableCurrency[] = [
     id: 'bnb-a8',
     name: 'BNB',
     icon: '🔶',
-    activeMethods: 16,
+    canDeposit: true,
+    canWithdraw: false,
     group: CurrencyGroupType.crypto,
     isEnabled: false,
     status: CurrencyStatus.temporarilyDisabled,
@@ -257,6 +272,10 @@ export const WalletContent = () => {
     handleConfirmActivate,
     handleConfirmSetDefault,
     handleConfirmSelectNewDefault,
+    displayMode,
+    fiatCurrency,
+    setDisplayMode,
+    setFiatCurrency,
   } = useWalletContent(
     ACTIVE_MONEY,
     ACTIVE_CRYPTO,
@@ -266,7 +285,18 @@ export const WalletContent = () => {
 
   return (
     <main className="space-y-3 px-4 py-2 sm:space-y-4 sm:p-4 sm:px-8">
-      <CurrencySection title={t('walletContent.activeCurrency')}>
+      <div className="flex justify-start sm:justify-end">
+        <DisplayModeControls
+          displayMode={displayMode}
+          fiatCurrency={fiatCurrency}
+          onDisplayModeChange={setDisplayMode}
+          onFiatCurrencyChange={setFiatCurrency}
+        />
+      </div>
+      <CurrencySection
+        title={t('walletContent.activeCurrency')}
+        description={t('walletContent.activeCurrencyDescription')}
+      >
         <CurrencyGroup label={t('walletContent.money')}>
           {activeMoney.map(money => (
             <ActiveCurrencyCard
@@ -288,6 +318,8 @@ export const WalletContent = () => {
               fractionDigits={8}
               onCardClick={handleActiveCardClick}
               onToggleOff={handleActiveToggleOff}
+              displayMode={displayMode}
+              fiatCurrency={fiatCurrency}
             />
           ))}
         </CurrencyGroup>
@@ -317,12 +349,12 @@ export const WalletContent = () => {
       <WalletModals
         modal={modal}
         otherActives={otherActives}
-        closeModal={closeModal}
-        handleSelectNewDefaultId={handleSelectNewDefaultId}
-        handleConfirmDeactivate={handleConfirmDeactivate}
-        handleConfirmActivate={handleConfirmActivate}
-        handleConfirmSetDefault={handleConfirmSetDefault}
-        handleConfirmSelectNewDefault={handleConfirmSelectNewDefault}
+        onClose={closeModal}
+        onSelectNewDefaultId={handleSelectNewDefaultId}
+        onConfirmDeactivate={handleConfirmDeactivate}
+        onConfirmActivate={handleConfirmActivate}
+        onConfirmSetDefault={handleConfirmSetDefault}
+        onConfirmSelectNewDefault={handleConfirmSelectNewDefault}
       />
     </main>
   );

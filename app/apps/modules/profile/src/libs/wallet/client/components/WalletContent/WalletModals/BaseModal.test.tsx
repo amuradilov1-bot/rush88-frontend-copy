@@ -28,7 +28,7 @@ jest.mock('@rush88/ui', () => ({
 describe('BaseModal', () => {
   const baseProps = {
     isVisible: true,
-    closeModal: jest.fn(),
+    onClose: jest.fn(),
     title: 'Test Title',
   };
 
@@ -70,12 +70,12 @@ describe('BaseModal', () => {
     expect(screen.getByText('child content')).toBeInTheDocument();
   });
 
-  it('passes closeModal as onClose to Modal', async () => {
-    const closeModal = jest.fn();
+  it('passes onClose to Modal', async () => {
+    const onClose = jest.fn();
     const user = userEvent.setup();
-    render(<BaseModal {...baseProps} closeModal={closeModal} />);
+    render(<BaseModal {...baseProps} onClose={onClose} />);
     await user.click(screen.getByRole('button', { name: 'Close modal' }));
-    expect(closeModal).toHaveBeenCalledWith(false);
+    expect(onClose).toHaveBeenCalledWith(false);
   });
 
   it('renders nothing when modal is not visible', () => {

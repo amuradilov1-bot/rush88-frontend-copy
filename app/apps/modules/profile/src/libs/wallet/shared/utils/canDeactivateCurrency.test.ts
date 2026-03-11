@@ -1,10 +1,10 @@
 import { canDeactivateCurrency } from './canDeactivateCurrency';
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   CannotDeactivateReason,
 } from '@/libs/wallet/shared/types';
 
-const baseCurrency: ActiveCurrencyMock = {
+const baseCurrency: ActiveCurrency = {
   id: 'test',
   name: 'TEST',
   icon: '🔵',
@@ -60,7 +60,7 @@ describe('canDeactivateCurrency', () => {
   });
 
   it('returns allowed: false with reason default-has-others when isDefault and other actives exist', () => {
-    const others: ActiveCurrencyMock[] = [
+    const others: ActiveCurrency[] = [
       { ...baseCurrency, id: 'other1', name: 'OTHER' },
     ];
     const result = canDeactivateCurrency(
@@ -82,7 +82,7 @@ describe('canDeactivateCurrency', () => {
   });
 
   it('prioritizes balance over default-has-others when isDefault and balance > 0', () => {
-    const others: ActiveCurrencyMock[] = [
+    const others: ActiveCurrency[] = [
       { ...baseCurrency, id: 'other1', name: 'OTHER' },
     ];
     const result = canDeactivateCurrency(
@@ -96,7 +96,7 @@ describe('canDeactivateCurrency', () => {
   });
 
   it('prioritizes pending over default-has-others when isDefault and hasPendingTransactions', () => {
-    const others: ActiveCurrencyMock[] = [
+    const others: ActiveCurrency[] = [
       { ...baseCurrency, id: 'other1', name: 'OTHER' },
     ];
     const result = canDeactivateCurrency(
@@ -110,7 +110,7 @@ describe('canDeactivateCurrency', () => {
   });
 
   it('prioritizes compliance over default-has-others when isDefault and isLockedByCompliance', () => {
-    const others: ActiveCurrencyMock[] = [
+    const others: ActiveCurrency[] = [
       { ...baseCurrency, id: 'other1', name: 'OTHER' },
     ];
     const result = canDeactivateCurrency(
@@ -157,7 +157,7 @@ describe('canDeactivateCurrency', () => {
   });
 
   it('prioritizes wagering over default checks when isDefault and hasActiveWagering', () => {
-    const others: ActiveCurrencyMock[] = [
+    const others: ActiveCurrency[] = [
       { ...baseCurrency, id: 'other1', name: 'OTHER' },
     ];
     const result = canDeactivateCurrency(

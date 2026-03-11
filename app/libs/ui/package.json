@@ -11,6 +11,7 @@
     },
     "./styles/globals.css": "./src/styles/globals.css",
     "./rush88/theme.css": "./src/styles/rush88/theme.css",
+    "./fonts": "./src/fonts.ts",
     "./package.json": "./package.json"
   }
 }

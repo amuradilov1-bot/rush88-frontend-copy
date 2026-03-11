@@ -5,20 +5,20 @@ import type { BaseModalProps } from './types';
 
 export const RestrictedCurrencyModal = ({
   isVisible,
-  closeModal,
+  onClose,
 }: BaseModalProps) => {
   const { t } = useTranslation('wallet');
 
   return (
     <BaseModal
       isVisible={isVisible}
-      closeModal={closeModal}
+      onClose={onClose}
       title={t('walletContent.modals.restricted.title')}
       description={t('walletContent.modals.restricted.description')}
       data-testid="wallet-restricted-currency-modal"
     >
       <ConfirmModalActions
-        onConfirm={closeModal}
+        onConfirm={onClose}
         confirmLabel={t('walletContent.modals.restricted.confirm')}
         confirmTestId="wallet-restricted-currency-modal-confirm-button"
       />

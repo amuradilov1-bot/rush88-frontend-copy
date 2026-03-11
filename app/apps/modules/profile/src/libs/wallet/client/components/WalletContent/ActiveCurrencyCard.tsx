@@ -1,14 +1,22 @@
 import { SelectCard } from '@rush88/ui';
 import { formatNumber } from '@rush88/utils';
 import { useTranslation } from 'react-i18next';
-import { ActiveCurrencyMock } from '@/libs/wallet/shared/types';
+import {
+  ActiveCurrency,
+  CurrencyGroup,
+  DisplayMode,
+  FiatCurrency,
+} from '@/libs/wallet/shared/types';
+import { convertCryptoToFiat } from '@/libs/wallet/shared/utils';
 
 type ActiveCurrencyCardProps = {
-  currency: ActiveCurrencyMock;
+  currency: ActiveCurrency;
   selectedId: string;
   fractionDigits: number;
-  onCardClick: (currency: ActiveCurrencyMock) => void;
-  onToggleOff: (currency: ActiveCurrencyMock) => void;
+  displayMode?: DisplayMode;
+  fiatCurrency?: FiatCurrency;
+  onCardClick: (currency: ActiveCurrency) => void;
+  onToggleOff: (currency: ActiveCurrency) => void;
 };
 
 export const ActiveCurrencyCard = ({
@@ -17,11 +25,22 @@ export const ActiveCurrencyCard = ({
   fractionDigits,
   onCardClick,
   onToggleOff,
+  displayMode = DisplayMode.crypto,
+  fiatCurrency = FiatCurrency.EUR,
 }: ActiveCurrencyCardProps) => {
   const { t, i18n } = useTranslation('wallet');
   const locale = i18n.resolvedLanguage ?? 'en';
 
   const isActive = selectedId === currency.id;
+
+  const isCrypto = currency.group === CurrencyGroup.crypto;
+  const showFiat = displayMode === DisplayMode.fiat && isCrypto;
+  const converted = showFiat
+    ? convertCryptoToFiat(currency.name, currency.balance, fiatCurrency)
+    : null;
+  const displayBalance = converted !== null ? converted : currency.balance;
+  const displayFractionDigits =
+    showFiat && converted !== null ? 2 : fractionDigits;
 
   return (
     <SelectCard
@@ -33,9 +52,9 @@ export const ActiveCurrencyCard = ({
       toggleChecked
       icon={currency.icon}
       text={currency.name}
-      value={formatNumber(currency.balance, locale, {
-        minimumFractionDigits: fractionDigits,
-        maximumFractionDigits: fractionDigits,
+      value={formatNumber(displayBalance, locale, {
+        minimumFractionDigits: displayFractionDigits,
+        maximumFractionDigits: displayFractionDigits,
       })}
       data-testid={`wallet-active-currency-card-${currency.id}`}
     />

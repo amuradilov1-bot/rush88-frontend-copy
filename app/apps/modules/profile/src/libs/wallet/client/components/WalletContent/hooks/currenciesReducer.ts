@@ -1,20 +1,20 @@
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   AvailableCurrency,
   CurrencyGroup,
   CurrencyStatus,
 } from '@/libs/wallet/shared/types';
 
 export type WalletCurrenciesState = {
-  activeMoney: ActiveCurrencyMock[];
-  activeCrypto: ActiveCurrencyMock[];
+  activeMoney: ActiveCurrency[];
+  activeCrypto: ActiveCurrency[];
   availableMoney: AvailableCurrency[];
   availableCrypto: AvailableCurrency[];
 };
 
 export type CurrenciesAction =
   | { type: 'ACTIVATE_CURRENCY'; id: string }
-  | { type: 'DEACTIVATE_CURRENCY'; currency: ActiveCurrencyMock };
+  | { type: 'DEACTIVATE_CURRENCY'; currency: ActiveCurrency };
 
 export const currenciesReducer = (
   state: WalletCurrenciesState,
@@ -81,7 +81,8 @@ export const currenciesReducer = (
         id: currency.id,
         name: currency.name,
         icon: currency.icon,
-        activeMethods: 0,
+        canDeposit: true,
+        canWithdraw: true,
         group: currency.group,
         isEnabled: false,
         status: CurrencyStatus.regular,

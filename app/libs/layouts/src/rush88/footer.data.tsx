@@ -16,6 +16,8 @@ import {
   GCBIcon,
 } from './icons';
 import Image from 'next/image';
+import logoSrc from './public/images/logo.svg';
+import mobileLogoSrc from './public/images/mobile-logo.svg';
 
 export const getRush88FooterProps = async () => {
   const { t } = await getTranslation(['shell']);
@@ -23,10 +25,10 @@ export const getRush88FooterProps = async () => {
   return {
     size: 'lg' as const,
 
-    logo: <Image src="/images/logo.svg" alt="Logo" width={160} height={44} />,
+    logo: <Image src={logoSrc} alt="Logo" width={160} height={44} />,
 
     mobileLogo: (
-      <Image src="/images/mobile-logo.svg" alt="Logo" width={120} height={32} />
+      <Image src={mobileLogoSrc} alt="Logo" width={120} height={32} />
     ),
 
     // TODO: Replace all '/' placeholders with actual route paths.

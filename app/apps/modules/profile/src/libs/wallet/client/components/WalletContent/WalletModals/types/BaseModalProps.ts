@@ -1,4 +1,4 @@
 export type BaseModalProps = {
   isVisible: boolean;
-  closeModal: () => void;
+  onClose: () => void;
 };

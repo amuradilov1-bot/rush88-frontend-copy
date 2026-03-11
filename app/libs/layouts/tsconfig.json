@@ -9,7 +9,7 @@
     "jsx": "preserve",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "types": ["node"],
+    "types": ["node", "@nx/react/typings/image.d.ts"],
     "tsBuildInfoFile": "../../dist/out-tsc/libs/layouts/tsconfig.tsbuildinfo"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

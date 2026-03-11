@@ -1,4 +1,4 @@
-import type { ActiveCurrencyMock } from '@/libs/wallet/shared/types';
+import type { ActiveCurrency } from '@/libs/wallet/shared/types';
 import type { ActiveModal } from '../types';
 import { ModalType } from '../types';
 import { RestrictedCurrencyModal } from './RestrictedCurrencyModal';
@@ -10,30 +10,30 @@ import { SelectNewDefaultCurrencyModal } from './SelectNewDefaultCurrencyModal';
 
 type WalletModalsProps = {
   modal: ActiveModal;
-  otherActives: ActiveCurrencyMock[];
-  closeModal: () => void;
-  handleSelectNewDefaultId: (id: string) => void;
-  handleConfirmDeactivate: () => void;
-  handleConfirmActivate: () => void;
-  handleConfirmSetDefault: () => void;
-  handleConfirmSelectNewDefault: () => void;
+  otherActives: ActiveCurrency[];
+  onClose: () => void;
+  onSelectNewDefaultId: (id: string) => void;
+  onConfirmDeactivate: () => void;
+  onConfirmActivate: () => void;
+  onConfirmSetDefault: () => void;
+  onConfirmSelectNewDefault: () => void;
 };
 
 export const WalletModals = ({
   modal,
   otherActives,
-  closeModal,
-  handleSelectNewDefaultId,
-  handleConfirmDeactivate,
-  handleConfirmActivate,
-  handleConfirmSetDefault,
-  handleConfirmSelectNewDefault,
+  onClose,
+  onSelectNewDefaultId,
+  onConfirmDeactivate,
+  onConfirmActivate,
+  onConfirmSetDefault,
+  onConfirmSelectNewDefault,
 }: WalletModalsProps) => {
   return (
     <>
       <RestrictedCurrencyModal
         isVisible={modal.type === ModalType.restricted}
-        closeModal={closeModal}
+        onClose={onClose}
       />
       <CannotDeactivateCurrencyModal
         isVisible={modal.type === ModalType.cannotDeactivate}
@@ -42,7 +42,7 @@ export const WalletModals = ({
             ? modal.cannotDeactivateReason
             : undefined
         }
-        closeModal={closeModal}
+        onClose={onClose}
       />
       <ConfirmDeactivateCurrencyModal
         isVisible={modal.type === ModalType.confirmDeactivate}
@@ -51,8 +51,8 @@ export const WalletModals = ({
             ? modal.currency
             : undefined
         }
-        closeModal={closeModal}
-        handleConfirmDeactivate={handleConfirmDeactivate}
+        onClose={onClose}
+        onConfirm={onConfirmDeactivate}
       />
       <ConfirmActivateCurrencyModal
         isVisible={modal.type === ModalType.confirmActivate}
@@ -61,8 +61,8 @@ export const WalletModals = ({
             ? modal.currencyName
             : undefined
         }
-        closeModal={closeModal}
-        handleConfirmActivate={handleConfirmActivate}
+        onClose={onClose}
+        onConfirm={onConfirmActivate}
       />
       <ConfirmSetDefaultCurrencyModal
         isVisible={modal.type === ModalType.confirmSetDefault}
@@ -71,8 +71,8 @@ export const WalletModals = ({
             ? modal.currencyName
             : undefined
         }
-        closeModal={closeModal}
-        handleConfirmSetDefault={handleConfirmSetDefault}
+        onClose={onClose}
+        onConfirm={onConfirmSetDefault}
       />
       <SelectNewDefaultCurrencyModal
         isVisible={modal.type === ModalType.selectNewDefault}
@@ -84,9 +84,9 @@ export const WalletModals = ({
             ? modal.selectedNewDefaultId
             : null
         }
-        closeModal={closeModal}
-        handleSelectNewDefaultId={handleSelectNewDefaultId}
-        handleConfirmSelectNewDefault={handleConfirmSelectNewDefault}
+        onClose={onClose}
+        onSelectNewDefaultId={onSelectNewDefaultId}
+        onConfirm={onConfirmSelectNewDefault}
       />
     </>
   );

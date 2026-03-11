@@ -37,7 +37,7 @@ const getCannotDeactivateDescriptionKey = (
 export const CannotDeactivateCurrencyModal = ({
   isVisible,
   cannotDeactivateReason,
-  closeModal,
+  onClose,
 }: Props) => {
   const { t } = useTranslation('wallet');
   const savedReason = useStableModalValue(
@@ -49,13 +49,13 @@ export const CannotDeactivateCurrencyModal = ({
   return (
     <BaseModal
       isVisible={isVisible}
-      closeModal={closeModal}
+      onClose={onClose}
       title={t('walletContent.modals.cannotDeactivate.title')}
       description={t(getCannotDeactivateDescriptionKey(savedReason))}
       data-testid="wallet-cannot-deactivate-currency-modal"
     >
       <ConfirmModalActions
-        onConfirm={closeModal}
+        onConfirm={onClose}
         confirmLabel={t('walletContent.modals.cannotDeactivate.confirm')}
         confirmTestId="wallet-cannot-deactivate-currency-modal-confirm-button"
       />

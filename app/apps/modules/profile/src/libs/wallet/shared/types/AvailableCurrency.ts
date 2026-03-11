@@ -6,7 +6,8 @@ export type AvailableCurrency = {
   id: string;
   name: string;
   icon: string;
-  activeMethods: number;
+  canDeposit: boolean;
+  canWithdraw: boolean;
   group: CurrencyGroup;
   isEnabled: boolean;
   status: CurrencyStatus;

@@ -5,6 +5,9 @@
  */
 
 @theme {
+  /* Typography - font family */
+  --font-montserrat: var(--font-montserrat, 'Montserrat', sans-serif);
+
   /* Base colors */
   --color-white: rgb(255, 255, 255);
   --color-black: rgb(0, 0, 0);

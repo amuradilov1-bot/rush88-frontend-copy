@@ -1,5 +1,8 @@
 import { ElementType, HTMLAttributes, ReactNode } from 'react';
 import Image from 'next/image';
+import sidebarPromoAltBgSrc from '../../../public/images/SidebarPromoAltBg.svg';
+import sidebarPromoAltBgLaptopSrc from '../../../public/images/SidebarPromoAltBg-laptop.svg';
+import sidebarPromoAltBgMobileSrc from '../../../public/images/SidebarPromoAltBg-mobile.svg';
 
 import { cn } from '../../utils';
 import { SidebarPromoAltStyles } from './SidebarPromoAlt.styles';
@@ -36,7 +39,7 @@ export const SidebarPromoAlt = ({
         return (
           <div className={cn(SidebarPromoAltStyles.desktop.wrapper)}>
             <div className={cn(SidebarPromoAltStyles.desktop.bg)}>
-              <Image alt="img" src="/images/SidebarPromoAltBg.svg" fill />
+              <Image alt="img" src={sidebarPromoAltBgSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoAltStyles.desktop.textSection)}>
@@ -58,11 +61,7 @@ export const SidebarPromoAlt = ({
         return (
           <div className={cn(SidebarPromoAltStyles.laptop.wrapper)}>
             <div className={cn(SidebarPromoAltStyles.laptop.bg)}>
-              <Image
-                alt="img"
-                src="/images/SidebarPromoAltBg-laptop.svg"
-                fill
-              />
+              <Image alt="img" src={sidebarPromoAltBgLaptopSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoAltStyles.laptop.textSection)}>
@@ -84,11 +83,7 @@ export const SidebarPromoAlt = ({
         return (
           <div className={cn(SidebarPromoAltStyles.mobile.wrapper)}>
             <div className={cn(SidebarPromoAltStyles.mobile.bg)}>
-              <Image
-                alt="img"
-                src="/images/SidebarPromoAltBg-mobile.svg"
-                fill
-              />
+              <Image alt="img" src={sidebarPromoAltBgMobileSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoAltStyles.mobile.textSection)}>

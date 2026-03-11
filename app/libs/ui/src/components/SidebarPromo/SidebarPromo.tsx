@@ -1,6 +1,9 @@
 import { HTMLAttributes, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import sidebarPromoBgSrc from '../../../public/images/SidebarPromoBg.svg';
+import sidebarPromoBgLaptopSrc from '../../../public/images/SidebarPromoBg-laptop.svg';
+import sidebarPromoBgMobileSrc from '../../../public/images/SidebarPromoBg-mobile.svg';
 
 import { cn } from '../../utils';
 import { SidebarPromoStyles } from './SidebarPromo.styles';
@@ -57,7 +60,7 @@ export const SidebarPromo = ({
         return (
           <div className={cn(SidebarPromoStyles.desktop.wrapper)}>
             <div className={cn(SidebarPromoStyles.desktop.bg)}>
-              <Image alt="img" src="/images/SidebarPromoBg.svg" fill />
+              <Image alt="img" src={sidebarPromoBgSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoStyles.desktop.textSection)}>
@@ -86,7 +89,7 @@ export const SidebarPromo = ({
         return (
           <div className={cn(SidebarPromoStyles.laptop.wrapper)}>
             <div className={cn(SidebarPromoStyles.laptop.bg)}>
-              <Image alt="img" src="/images/SidebarPromoBg-laptop.svg" fill />
+              <Image alt="img" src={sidebarPromoBgLaptopSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoStyles.laptop.textSection)}>
@@ -117,7 +120,7 @@ export const SidebarPromo = ({
         return (
           <div className={cn(SidebarPromoStyles.mobile.wrapper)}>
             <div className={cn(SidebarPromoStyles.mobile.bg)}>
-              <Image alt="img" src="/images/SidebarPromoBg-mobile.svg" fill />
+              <Image alt="img" src={sidebarPromoBgMobileSrc} fill />
             </div>
 
             <div className={cn(SidebarPromoStyles.mobile.textSection)}>
