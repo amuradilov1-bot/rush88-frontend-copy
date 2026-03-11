@@ -1,3 +1,5 @@
+import { Text } from '@rush88/ui';
+
 type StatisticBlockProps = {
   title?: string;
   children?: React.ReactNode;
@@ -10,9 +12,13 @@ const ProfileDashboardInfoBlock = ({
   return (
     <div className="mt-3 md:mt-4">
       {title && (
-        <p className="text-body-sm md:text-body-lg mb-2 font-semibold text-white md:mb-3.5">
+        <Text
+          variant="bodySm"
+          weight="semibold"
+          className="md:text-body-xlg mb-2 text-white md:mb-3.5"
+        >
           {title}
-        </p>
+        </Text>
       )}
       <div className="flex flex-wrap gap-1 md:gap-6 lg:flex-nowrap">
         {children}

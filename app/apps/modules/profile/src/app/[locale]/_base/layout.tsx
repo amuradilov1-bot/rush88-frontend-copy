@@ -20,7 +20,7 @@ export default async function Layout({
   return (
     <TranslationsProvider locale={locale}>
       <AppShell locale={locale} isAuthenticated={!!session?.user}>
-        <div className="mx-auto flex w-full max-w-7xl flex-col px-4">
+        <div className="mx-auto flex w-full max-w-7xl flex-col pr-4">
           <Text
             variant="heading6xl"
             className="my-2.5 flex items-center gap-1.5 text-xs font-semibold text-white uppercase sm:my-5 sm:gap-2 sm:text-lg"

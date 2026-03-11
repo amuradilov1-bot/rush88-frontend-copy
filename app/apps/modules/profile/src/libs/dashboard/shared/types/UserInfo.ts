@@ -2,12 +2,12 @@
 
 import { UserRank } from './UserRank';
 
-export type TUserInfo = {
+export type UserInfo = {
   userId: string;
   userName: string;
   currentLevel: number;
   nextLevel: number;
-  rank: UserRank | undefined;
+  rank: UserRank;
   rankLevel: number;
   currentXP: number;
   requiredXP: number;

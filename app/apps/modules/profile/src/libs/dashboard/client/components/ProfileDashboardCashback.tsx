@@ -1,6 +1,6 @@
 'use client';
 
-import { StatisticTile } from '@rush88/ui';
+import { StatisticTile, Text } from '@rush88/ui';
 import Image from 'next/image';
 import ProfileDashboardInfoBlock from './ProfileDashboardInfoBlock';
 
@@ -9,12 +9,14 @@ import GrowArrow from 'public/images/GrowArrow.svg';
 import ClockIcon from 'public/images/clock-icon.svg';
 import CashbackIcon from 'public/images/cashback-icon.svg';
 import { useTranslation } from 'next-i18next';
+import clsx from 'clsx';
 
 type ProfileDashboardCashbackProps = {
   currentCashbackRate: number | string;
   nextLevel: number | string;
   cashbackAmount: number | string;
   nextLevelCashbackRate: number | string;
+  currentXp: number;
 };
 
 const ProfileDashboardCashback = ({
@@ -22,6 +24,7 @@ const ProfileDashboardCashback = ({
   nextLevel,
   cashbackAmount,
   nextLevelCashbackRate,
+  currentXp,
 }: ProfileDashboardCashbackProps) => {
   const { t } = useTranslation('common');
 
@@ -33,14 +36,27 @@ const ProfileDashboardCashback = ({
         <StatisticTile highlighted className="min-w-full lg:min-w-auto">
           <Image src={MainCoin.src} alt="Coin" width={50} height={50} />
           <div className="ml-2 grow">
-            <p className="text-body-xs lg:text-body-md flex justify-between leading-none font-semibold text-white/67 md:text-white">
-              {t('profile.dashboard.rate', { defaultValue: 'Cashback rate' })}{' '}
-              <span className="text-body-xs lg:text-body-sm">
-                {t('profile.dashboard.level', { defaultValue: 'Level' })}{' '}
-                {nextLevel}
+            <Text
+              variant="bodyXs"
+              weight="semibold"
+              className={clsx(
+                'lg:text-body-md flex justify-between leading-none text-white',
+                currentXp > 0 ? 'md:text-white' : 'text-white/67',
+              )}
+            >
+              {t('profile.dashboard.rate', { defaultValue: 'Cashback rate' })}
+              <span className="lg:text-body-sm">
+                {t('profile.dashboard.level', {
+                  level: nextLevel,
+                  defaultValue: `Level ${nextLevel}`,
+                })}
               </span>
-            </p>
-            <div className="text-body-lg mt-1 flex justify-between leading-none font-bold lg:mt-2 lg:text-xl">
+            </Text>
+            <Text
+              variant="bodyLg"
+              weight="bold"
+              className="mt-1 flex justify-between leading-none lg:mt-2 lg:text-xl"
+            >
               <span className="text-primary-250 mr-auto">
                 {currentCashbackRate}%
               </span>
@@ -48,10 +64,11 @@ const ProfileDashboardCashback = ({
               <span className="text-secondary-150 ml-7">
                 {nextLevelCashbackRate}%
               </span>
-            </div>
+            </Text>
           </div>
         </StatisticTile>
         <StatisticTile
+          className="min-w-37.5"
           description={t('profile.dashboard.cashback_amount', {
             defaultValue: 'Cashback Amount',
           })}
@@ -64,6 +81,7 @@ const ProfileDashboardCashback = ({
           }
         />
         <StatisticTile
+          className="min-w-37.5"
           description={t('profile.dashboard.payout', {
             defaultValue: 'Cashback Payout',
           })}

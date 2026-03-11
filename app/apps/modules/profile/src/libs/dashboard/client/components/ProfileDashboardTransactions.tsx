@@ -73,7 +73,7 @@ const ProfileDashboardTransactions = ({
 
         <Table.Body>
           {visibleTransactions.map(transaction => {
-            const { action, amount, status, date } = transaction;
+            const { action, amount, status, date, currency } = transaction;
 
             return (
               <Table.Row key={transaction.id} className="odd:bg-tertiary-710">
@@ -81,7 +81,9 @@ const ProfileDashboardTransactions = ({
                   {action}
                 </Table.Cell>
 
-                <Table.Cell className="whitespace-nowrap">{amount}</Table.Cell>
+                <Table.Cell className="whitespace-nowrap">
+                  {amount} {currency}
+                </Table.Cell>
 
                 <Table.Cell
                   className={`whitespace-nowrap capitalize ${
@@ -91,7 +93,10 @@ const ProfileDashboardTransactions = ({
                   {status}
                 </Table.Cell>
 
-                <Table.Cell className="rounded-r-md whitespace-nowrap">
+                <Table.Cell
+                  width={'12%'}
+                  className="rounded-r-md whitespace-nowrap"
+                >
                   {date}
                 </Table.Cell>
               </Table.Row>

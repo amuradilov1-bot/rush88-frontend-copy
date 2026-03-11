@@ -2,7 +2,6 @@ import { WageredGame } from '../../shared';
 import ProfileDashboardBlockTitle from '../../client/components/ProfileDashboardBlockTitle';
 import ProfileMostWageredGames from '../../client/components/ProfileMostWageredGames';
 import { getTranslation } from '@/libs/i18n';
-import { StarIcon } from '@rush88/ui';
 
 import GameIcon from 'public/images/game.png';
 
@@ -47,7 +46,6 @@ const ProfileDashboardMostWageredGamesServer = async () => {
   return (
     <div className="mt-10 gap-2">
       <ProfileDashboardBlockTitle
-        icon={<StarIcon />}
         text={t('profile.dashboard.wagered_games', {
           defaultValue: 'Most wagered games',
         })}
