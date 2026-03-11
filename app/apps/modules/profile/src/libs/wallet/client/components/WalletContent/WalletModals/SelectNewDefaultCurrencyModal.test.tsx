@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { SelectNewDefaultCurrencyModal } from './SelectNewDefaultCurrencyModal';
 import { CurrencyGroup } from '@/libs/wallet/shared/types';
-import type { ActiveCurrencyMock } from '@/libs/wallet/shared/types';
+import type { ActiveCurrency } from '@/libs/wallet/shared/types';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -72,7 +72,7 @@ jest.mock('./BaseModal', () => ({
   ),
 }));
 
-const mockCurrencies: ActiveCurrencyMock[] = [
+const mockCurrencies: ActiveCurrency[] = [
   {
     id: 'eur',
     name: 'EUR',
@@ -100,10 +100,10 @@ const mockCurrencies: ActiveCurrencyMock[] = [
 describe('SelectNewDefaultCurrencyModal', () => {
   const baseProps = {
     isVisible: true,
-    closeModal: jest.fn(),
+    onClose: jest.fn(),
     newDefaultId: null as string | null,
-    handleSelectNewDefaultId: jest.fn(),
-    handleConfirmSelectNewDefault: jest.fn(),
+    onSelectNewDefaultId: jest.fn(),
+    onConfirm: jest.fn(),
     otherActives: mockCurrencies,
   };
 
@@ -128,17 +128,17 @@ describe('SelectNewDefaultCurrencyModal', () => {
     expect(screen.queryAllByTestId('select-card')).toHaveLength(0);
   });
 
-  it('clicking a card calls handleSelectNewDefaultId with correct id', async () => {
-    const handleSelectNewDefaultId = jest.fn();
+  it('clicking a card calls onSelectNewDefaultId with correct id', async () => {
+    const onSelectNewDefaultId = jest.fn();
     const user = userEvent.setup();
     render(
       <SelectNewDefaultCurrencyModal
         {...baseProps}
-        handleSelectNewDefaultId={handleSelectNewDefaultId}
+        onSelectNewDefaultId={onSelectNewDefaultId}
       />,
     );
     await user.click(screen.getByText('EUR'));
-    expect(handleSelectNewDefaultId).toHaveBeenCalledWith('eur');
+    expect(onSelectNewDefaultId).toHaveBeenCalledWith('eur');
   });
 
   it('card with id matching newDefaultId has data-active="true"', () => {
@@ -170,14 +170,14 @@ describe('SelectNewDefaultCurrencyModal', () => {
     ).not.toBeDisabled();
   });
 
-  it('clicking confirm calls handleConfirmSelectNewDefault with newDefaultId', async () => {
-    const handleConfirmSelectNewDefault = jest.fn();
+  it('clicking confirm calls onConfirm with newDefaultId', async () => {
+    const onConfirm = jest.fn();
     const user = userEvent.setup();
     render(
       <SelectNewDefaultCurrencyModal
         {...baseProps}
         newDefaultId="eur"
-        handleConfirmSelectNewDefault={handleConfirmSelectNewDefault}
+        onConfirm={onConfirm}
       />,
     );
     await user.click(
@@ -185,20 +185,18 @@ describe('SelectNewDefaultCurrencyModal', () => {
         name: 'walletContent.modals.selectNewDefault.confirm',
       }),
     );
-    expect(handleConfirmSelectNewDefault).toHaveBeenCalled();
+    expect(onConfirm).toHaveBeenCalled();
   });
 
-  it('clicking cancel calls closeModal', async () => {
-    const closeModal = jest.fn();
+  it('clicking cancel calls onClose', async () => {
+    const onClose = jest.fn();
     const user = userEvent.setup();
-    render(
-      <SelectNewDefaultCurrencyModal {...baseProps} closeModal={closeModal} />,
-    );
+    render(<SelectNewDefaultCurrencyModal {...baseProps} onClose={onClose} />);
     await user.click(
       screen.getByRole('button', {
         name: 'walletContent.modals.selectNewDefault.cancel',
       }),
     );
-    expect(closeModal).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

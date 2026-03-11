@@ -2,22 +2,22 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmModalActions } from './ConfirmModalActions';
 import { BaseModal } from './BaseModal';
 import { useStableModalValue } from './hooks';
-import type { ActiveCurrencyMock } from '@/libs/wallet/shared/types';
+import type { ActiveCurrency } from '@/libs/wallet/shared/types';
 import type { BaseModalProps } from './types';
 
 type Props = BaseModalProps & {
-  currency?: ActiveCurrencyMock | null;
-  handleConfirmDeactivate: () => void;
+  currency?: ActiveCurrency | null;
+  onConfirm: () => void;
 };
 
 export const ConfirmDeactivateCurrencyModal = ({
   isVisible,
   currency,
-  closeModal,
-  handleConfirmDeactivate,
+  onClose,
+  onConfirm,
 }: Props) => {
   const { t } = useTranslation('wallet');
-  const savedCurrency = useStableModalValue<ActiveCurrencyMock | null>(
+  const savedCurrency = useStableModalValue<ActiveCurrency | null>(
     isVisible,
     currency,
     null,
@@ -26,7 +26,7 @@ export const ConfirmDeactivateCurrencyModal = ({
   return (
     <BaseModal
       isVisible={isVisible}
-      closeModal={closeModal}
+      onClose={onClose}
       showIcon={false}
       title={t('walletContent.modals.confirmDeactivate.title', {
         name: savedCurrency?.name,
@@ -34,8 +34,8 @@ export const ConfirmDeactivateCurrencyModal = ({
       data-testid="wallet-confirm-deactivate-currency-modal"
     >
       <ConfirmModalActions
-        onConfirm={handleConfirmDeactivate}
-        onCancel={closeModal}
+        onConfirm={onConfirm}
+        onCancel={onClose}
         confirmLabel={t('walletContent.modals.confirmDeactivate.confirm')}
         cancelLabel={t('walletContent.modals.confirmDeactivate.cancel')}
         confirmTestId="wallet-confirm-deactivate-currency-modal-confirm-button"

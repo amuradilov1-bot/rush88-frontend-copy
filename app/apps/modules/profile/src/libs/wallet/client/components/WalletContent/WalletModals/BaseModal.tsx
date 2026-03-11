@@ -12,14 +12,14 @@ type Props = BaseModalProps & {
 
 export const BaseModal = ({
   isVisible,
-  closeModal,
+  onClose,
   title,
   description,
   children,
   showIcon = true,
   'data-testid': dataTestId,
 }: Props) => (
-  <Modal isVisible={isVisible} onClose={closeModal} data-testid={dataTestId}>
+  <Modal isVisible={isVisible} onClose={onClose} data-testid={dataTestId}>
     {showIcon && (
       <WarningIcon className="mx-auto mb-5.5 size-[35px] sm:mb-6.5 sm:size-[75px]" />
     )}

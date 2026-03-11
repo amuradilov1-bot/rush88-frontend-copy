@@ -6,14 +6,14 @@ import type { BaseModalProps } from './types';
 
 type Props = BaseModalProps & {
   currencyName?: string;
-  handleConfirmActivate: () => void;
+  onConfirm: () => void;
 };
 
 export const ConfirmActivateCurrencyModal = ({
   isVisible,
   currencyName,
-  closeModal,
-  handleConfirmActivate,
+  onClose,
+  onConfirm,
 }: Props) => {
   const { t } = useTranslation('wallet');
   const savedName = useStableModalValue(isVisible, currencyName, '');
@@ -21,7 +21,7 @@ export const ConfirmActivateCurrencyModal = ({
   return (
     <BaseModal
       isVisible={isVisible}
-      closeModal={closeModal}
+      onClose={onClose}
       showIcon={false}
       title={t('walletContent.modals.confirmActivate.title', {
         name: savedName,
@@ -29,8 +29,8 @@ export const ConfirmActivateCurrencyModal = ({
       data-testid="wallet-confirm-activate-currency-modal"
     >
       <ConfirmModalActions
-        onConfirm={handleConfirmActivate}
-        onCancel={closeModal}
+        onConfirm={onConfirm}
+        onCancel={onClose}
         confirmLabel={t('walletContent.modals.confirmActivate.confirm')}
         cancelLabel={t('walletContent.modals.confirmActivate.cancel')}
         confirmTestId="wallet-confirm-activate-currency-modal-confirm-button"

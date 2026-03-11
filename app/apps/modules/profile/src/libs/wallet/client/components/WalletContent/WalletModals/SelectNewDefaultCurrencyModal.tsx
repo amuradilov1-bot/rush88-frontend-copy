@@ -3,24 +3,24 @@ import { formatNumber } from '@rush88/utils';
 import { useTranslation } from 'react-i18next';
 import { ConfirmModalActions } from './ConfirmModalActions';
 import { useStableModalValue } from './hooks';
-import type { ActiveCurrencyMock } from '@/libs/wallet/shared/types';
+import type { ActiveCurrency } from '@/libs/wallet/shared/types';
 import type { BaseModalProps } from './types';
 import { BaseModal } from './BaseModal';
 
 type Props = BaseModalProps & {
-  otherActives?: ActiveCurrencyMock[];
+  otherActives?: ActiveCurrency[];
   newDefaultId: string | null;
-  handleSelectNewDefaultId: (id: string) => void;
-  handleConfirmSelectNewDefault: () => void;
+  onSelectNewDefaultId: (id: string) => void;
+  onConfirm: () => void;
 };
 
 export const SelectNewDefaultCurrencyModal = ({
   isVisible,
   otherActives,
   newDefaultId,
-  closeModal,
-  handleSelectNewDefaultId,
-  handleConfirmSelectNewDefault,
+  onClose,
+  onSelectNewDefaultId,
+  onConfirm,
 }: Props) => {
   const { t, i18n } = useTranslation('wallet');
   const locale = i18n.resolvedLanguage ?? 'en';
@@ -30,7 +30,7 @@ export const SelectNewDefaultCurrencyModal = ({
     <BaseModal
       isVisible={isVisible}
       title={t('walletContent.modals.selectNewDefault.title')}
-      closeModal={closeModal}
+      onClose={onClose}
       showIcon={false}
       data-testid="wallet-select-new-default-currency-modal"
     >
@@ -46,14 +46,14 @@ export const SelectNewDefaultCurrencyModal = ({
                 maximumFractionDigits: 2,
               })}
               active={newDefaultId === otherActivity.id}
-              onClick={() => handleSelectNewDefaultId(otherActivity.id)}
+              onClick={() => onSelectNewDefaultId(otherActivity.id)}
               data-testid={`wallet-select-new-default-card-${otherActivity.id}`}
             />
           ))}
         </div>
         <ConfirmModalActions
-          onConfirm={handleConfirmSelectNewDefault}
-          onCancel={closeModal}
+          onConfirm={onConfirm}
+          onCancel={onClose}
           confirmLabel={t('walletContent.modals.selectNewDefault.confirm')}
           cancelLabel={t('walletContent.modals.selectNewDefault.cancel')}
           confirmDisabled={newDefaultId === null}

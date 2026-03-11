@@ -3,10 +3,12 @@ import { useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@rush88/ui';
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   AvailableCardAction,
   AvailableCurrency,
   CannotDeactivateReason,
+  DisplayMode,
+  FiatCurrency,
 } from '@/libs/wallet/shared/types';
 import {
   canDeactivateCurrency,
@@ -16,8 +18,8 @@ import { ModalType, ActiveModal } from '../types';
 import { currenciesReducer } from './currenciesReducer';
 
 export const useWalletContent = (
-  initialMoney: ActiveCurrencyMock[],
-  initialCrypto: ActiveCurrencyMock[],
+  initialMoney: ActiveCurrency[],
+  initialCrypto: ActiveCurrency[],
   initialAvailableMoney: AvailableCurrency[],
   initialAvailableCrypto: AvailableCurrency[],
 ) => {
@@ -35,6 +37,12 @@ export const useWalletContent = (
 
   const [selectedId, setSelectedId] = useState<string>('eur');
   const [modal, setModal] = useState<ActiveModal>({ type: null });
+  const [displayMode, setDisplayMode] = useState<DisplayMode>(
+    DisplayMode.crypto,
+  );
+  const [fiatCurrency, setFiatCurrency] = useState<FiatCurrency>(
+    FiatCurrency.EUR,
+  );
 
   const closeModal = () => {
     setModal({ type: null });
@@ -55,7 +63,7 @@ export const useWalletContent = (
     }
   };
 
-  const handleActiveCardClick = (currency: ActiveCurrencyMock) => {
+  const handleActiveCardClick = (currency: ActiveCurrency) => {
     setModal({
       type: ModalType.confirmSetDefault,
       currencyId: currency.id,
@@ -63,7 +71,7 @@ export const useWalletContent = (
     });
   };
 
-  const handleActiveToggleOff = (currency: ActiveCurrencyMock) => {
+  const handleActiveToggleOff = (currency: ActiveCurrency) => {
     const allActive = [...activeMoney, ...activeCrypto];
     const others = allActive.filter(
       activeCurrency => activeCurrency.id !== currency.id,
@@ -172,5 +180,9 @@ export const useWalletContent = (
     handleConfirmSetDefault,
     handleSelectNewDefaultId,
     handleConfirmSelectNewDefault,
+    displayMode,
+    fiatCurrency,
+    setDisplayMode,
+    setFiatCurrency,
   };
 };

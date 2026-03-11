@@ -1,3 +1,4 @@
+import { montserrat } from '@rush88/ui/fonts';
 import './global.css';
 
 // TODO: Adjust page title and description
@@ -14,7 +15,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.className}>
       <body>{children}</body>
     </html>
   );

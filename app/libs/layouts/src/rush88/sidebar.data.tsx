@@ -5,6 +5,8 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
+import sidebarPromoIconSrc from './public/images/SidebarPromoIcon-laptop.png';
+import sidebarPromoAltSrc from './public/images/SidebarPromoAlt.png';
 import type { ReactNode } from 'react';
 
 /* eslint-disable @typescript-eslint/ban-ts-comment */
@@ -259,12 +261,8 @@ export const getRush88SidebarProps = async () => {
         balance={2000}
         label={t('sidebar.promo.rush')}
         labelNumber={t('sidebar.promo.eightyEight')}
-        coinIcon={
-          <Image alt="img" src="/images/SidebarPromoIcon-laptop.png" fill />
-        }
-        coinIconsmall={
-          <Image alt="img" src="/images/SidebarPromoIcon-laptop.png" fill />
-        }
+        coinIcon={<Image alt="img" src={sidebarPromoIconSrc} fill />}
+        coinIconsmall={<Image alt="img" src={sidebarPromoIconSrc} fill />}
       />
 
       <SidebarPromoAlt
@@ -274,12 +272,7 @@ export const getRush88SidebarProps = async () => {
         label={t('sidebar.promo.lucky')}
         labelNumber={t('sidebar.promo.spin')}
         coinIcon={
-          <Image
-            alt="img"
-            src="/images/SidebarPromoAlt.png"
-            width={90}
-            height={70}
-          />
+          <Image alt="img" src={sidebarPromoAltSrc} width={90} height={70} />
         }
       />
     </>

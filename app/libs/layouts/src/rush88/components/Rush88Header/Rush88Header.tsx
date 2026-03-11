@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
+import logoSrc from '../../public/images/logo.svg';
+import giftIconSrc from '../../public/images/gift-icon.png';
 
 import { Header, Toggle, Button } from '@rush88/ui';
 import { BTCIcon, Deposit, DropdownIcon, AddIcon } from '@rush88/ui';
@@ -42,9 +44,7 @@ const TOGGLE_OPTIONS = [
 
 const TOGGLE_DEFAULT_VALUE = 'casino';
 
-const logo = (
-  <Image src="/images/logo.svg" alt="Rush88 Logo" width={263} height={50} />
-);
+const logo = <Image src={logoSrc} alt="Rush88 Logo" width={263} height={50} />;
 
 export const Rush88Header = ({
   isAuthenticated,
@@ -147,12 +147,7 @@ export const Rush88Header = ({
 
           <button className={`${iconBoxWrapper} bg-side-menu-300`}>
             <div className="relative">
-              <Image
-                src="/images/gift-icon.png"
-                alt="Gift Icon"
-                width={34}
-                height={34}
-              />
+              <Image src={giftIconSrc} alt="Gift Icon" width={34} height={34} />
               <span className={giftNotificationWrapper}>12</span>
             </div>
           </button>

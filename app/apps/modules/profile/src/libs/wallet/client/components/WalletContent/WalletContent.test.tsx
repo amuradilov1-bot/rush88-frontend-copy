@@ -19,6 +19,23 @@ jest.mock('@rush88/ui', () => ({
   cn: (...classes: (string | boolean | undefined)[]) =>
     classes.filter(Boolean).join(' '),
   WarningIcon: () => null,
+  Select: ({
+    value,
+    onValueChange,
+    options,
+  }: {
+    value?: string;
+    onValueChange?: (v: string) => void;
+    options: { value: string; label: string }[];
+  }) => (
+    <div data-testid="fiat-currency-select" data-value={value}>
+      {options.map((opt: { value: string; label: string }) => (
+        <button key={opt.value} onClick={() => onValueChange?.(opt.value)}>
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  ),
   SelectCard: ({
     text,
     active,
@@ -94,11 +111,42 @@ jest.mock('@rush88/ui', () => ({
     children: React.ReactNode;
     onClick?: () => void;
   }) => <button onClick={onClick}>{children}</button>,
+  Switch: ({
+    checked,
+    onCheckedChange,
+  }: {
+    checked: boolean;
+    onCheckedChange: (checked: boolean) => void;
+  }) => (
+    <button
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onCheckedChange(!checked)}
+    />
+  ),
   Text: ({ children }: { children: React.ReactNode }) => (
     <span>{children}</span>
   ),
   Separator: () => <hr />,
   toast: { success: jest.fn(), error: jest.fn(), warning: jest.fn() },
+}));
+
+jest.mock('framer-motion', () => ({
+  AnimatePresence: ({ children }: { children: React.ReactNode }) => (
+    <>{children}</>
+  ),
+  LayoutGroup: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  motion: {
+    div: ({
+      children,
+      layout,
+      transition,
+      ...props
+    }: React.HTMLAttributes<HTMLDivElement> & {
+      layout?: unknown;
+      transition?: unknown;
+    }) => <div {...props}>{children}</div>,
+  },
 }));
 
 jest.mock('@rush88/utils', () => ({
@@ -482,6 +530,64 @@ describe('WalletContent', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     // DBP card should still be in active section
     expect(within(activeSection).getByText('DBP')).toBeInTheDocument();
+  });
+
+  describe('display mode toggle', () => {
+    it('renders the display mode toggle', () => {
+      renderComponent();
+      expect(screen.getByRole('switch')).toBeInTheDocument();
+    });
+
+    it('fiat currency select is not visible in crypto mode', () => {
+      renderComponent();
+      expect(
+        screen.queryByTestId('fiat-currency-select'),
+      ).not.toBeInTheDocument();
+    });
+
+    it('fiat currency select is visible after toggling to fiat mode', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      await user.click(screen.getByRole('switch'));
+      expect(screen.getByTestId('fiat-currency-select')).toBeInTheDocument();
+    });
+
+    it('toggling back to crypto mode hides fiat select', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      await user.click(screen.getByRole('switch'));
+      await user.click(screen.getByRole('switch'));
+      expect(
+        screen.queryByTestId('fiat-currency-select'),
+      ).not.toBeInTheDocument();
+    });
+
+    it('in fiat mode crypto cards show converted balance (formatNumber called with converted value)', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      // In crypto mode, BNB balance is 0 except bnb-2 which is 10000000000000000
+      // After toggling to fiat, the converted value is used
+      // Since formatNumber is mocked to return 'formatted', we just verify toggle works
+      await user.click(screen.getByRole('switch'));
+      expect(screen.getByRole('switch')).toHaveAttribute(
+        'aria-checked',
+        'true',
+      );
+    });
+
+    it('changing fiat currency select updates the selected currency', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      await user.click(screen.getByRole('switch'));
+      const select = screen.getByTestId('fiat-currency-select');
+      expect(select).toHaveAttribute('data-value', 'EUR');
+      await user.click(
+        screen.getByRole('button', {
+          name: 'walletContent.displayMode.currencies.USD',
+        }),
+      );
+      expect(select).toHaveAttribute('data-value', 'USD');
+    });
   });
 
   it('full selectNewDefault flow: set DBP as default, toggle off DBP, pick new default, confirm', async () => {

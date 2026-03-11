@@ -8,6 +8,25 @@ type AvailableCurrencyCardProps = {
   onClick: (currency: AvailableCurrency) => void;
 };
 
+const getCapabilityLabel = (
+  currency: AvailableCurrency,
+  t: (key: string) => string,
+): string => {
+  if (currency.status !== CurrencyStatus.regular) {
+    return t('walletContent.labels.unavailable');
+  }
+  if (currency.canDeposit && currency.canWithdraw) {
+    return t('walletContent.labels.depositWithdraw');
+  }
+  if (currency.canDeposit) {
+    return t('walletContent.labels.depositOnly');
+  }
+  if (currency.canWithdraw) {
+    return t('walletContent.labels.withdrawOnly');
+  }
+  return t('walletContent.labels.unavailable');
+};
+
 export const AvailableCurrencyCard = ({
   currency,
   onClick,
@@ -18,14 +37,7 @@ export const AvailableCurrencyCard = ({
     <SelectCard
       icon={currency.icon}
       text={currency.name}
-      value={t('walletContent.activeMethods', {
-        count: currency.activeMethods,
-      })}
-      label={
-        currency.status === CurrencyStatus.restricted
-          ? t('walletContent.labels.unavailable')
-          : undefined
-      }
+      value={getCapabilityLabel(currency, t)}
       onClick={() => onClick(currency)}
       onToggle={() => onClick(currency)}
       toggleChecked={false}

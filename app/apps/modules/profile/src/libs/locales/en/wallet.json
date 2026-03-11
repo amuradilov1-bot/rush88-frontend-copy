@@ -3,11 +3,11 @@
   "transactionHistory": "Transaction History",
   "deposit": "Deposit",
   "walletContent": {
-    "activeCurrency": "Active Currency",
+    "activeCurrency": "Active Currencies",
+    "activeCurrencyDescription": "Active currencies are shown in your wallet and can be used for deposits and gameplay.",
     "otherAvailableCurrencies": "Other Available Currencies",
     "money": "Money",
     "crypto": "Crypto",
-    "activeMethods": "Active methods: {{count}}",
     "activeLabel": "Default",
     "setAsDefault": "{{name}} set as default",
     "modals": {
@@ -48,13 +48,24 @@
         "cancel": "Cancel"
       }
     },
+    "displayMode": {
+      "showInFiat": "Show crypto balance in fiat",
+      "fiatCurrencyPlaceholder": "Currency",
+      "currencies": {
+        "EUR": "🇪🇺 EUR",
+        "USD": "🇺🇸 USD"
+      }
+    },
     "toasts": {
       "activationFailed": "Activation failed. Please try again.",
       "activated": "{{name}} activated successfully.",
       "deactivated": "{{name}} deactivated successfully."
     },
     "labels": {
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "depositWithdraw": "Deposit & Withdraw",
+      "depositOnly": "Deposit only",
+      "withdrawOnly": "Withdraw only"
     }
   }
 }

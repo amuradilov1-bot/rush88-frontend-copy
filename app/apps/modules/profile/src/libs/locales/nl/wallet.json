@@ -4,10 +4,10 @@
   "deposit": "Storten",
   "walletContent": {
     "activeCurrency": "Actieve Valuta",
+    "activeCurrencyDescription": "Actieve valuta's zijn zichtbaar in uw portemonnee en kunnen worden gebruikt voor stortingen en gameplay.",
     "otherAvailableCurrencies": "Andere Beschikbare Valuta's",
     "money": "Geld",
     "crypto": "Crypto",
-    "activeMethods": "Actieve methoden: {{count}}",
     "activeLabel": "Standaard",
     "setAsDefault": "{{name}} ingesteld als standaard",
     "modals": {
@@ -48,13 +48,24 @@
         "cancel": "Annuleren"
       }
     },
+    "displayMode": {
+      "showInFiat": "Toon crypto saldo in fiat",
+      "fiatCurrencyPlaceholder": "Valuta",
+      "currencies": {
+        "EUR": "🇪🇺 EUR",
+        "USD": "🇺🇸 USD"
+      }
+    },
     "toasts": {
       "activationFailed": "Activering mislukt. Probeer het opnieuw.",
       "activated": "{{name}} succesvol geactiveerd.",
       "deactivated": "{{name}} succesvol gedeactiveerd."
     },
     "labels": {
-      "unavailable": "Niet beschikbaar"
+      "unavailable": "Niet beschikbaar",
+      "depositWithdraw": "Storten & Opnemen",
+      "depositOnly": "Alleen storten",
+      "withdrawOnly": "Alleen opnemen"
     }
   }
 }

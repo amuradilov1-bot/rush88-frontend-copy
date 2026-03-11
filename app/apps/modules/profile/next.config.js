@@ -16,10 +16,7 @@ const nextConfig = {
    * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix
    */
   basePath: '/profile',
-  transpilePackages: ['@rush88/ui'],
-  images: {
-    loaderFile: './src/image-loader.ts',
-  },
+  transpilePackages: ['@rush88/ui', '@rush88/layouts'],
 };
 
 const plugins = [withNx];

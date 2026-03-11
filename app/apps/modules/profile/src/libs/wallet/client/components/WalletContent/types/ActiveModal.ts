@@ -1,5 +1,5 @@
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   CannotDeactivateReason,
 } from '@/libs/wallet/shared/types';
 import { ModalType } from './ModalType';
@@ -26,4 +26,4 @@ export type ActiveModal =
       deactivatingId: string;
       selectedNewDefaultId: string | null;
     }
-  | { type: typeof ModalType.confirmDeactivate; currency: ActiveCurrencyMock };
+  | { type: typeof ModalType.confirmDeactivate; currency: ActiveCurrency };

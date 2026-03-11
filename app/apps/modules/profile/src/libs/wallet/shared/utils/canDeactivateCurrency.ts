@@ -1,12 +1,12 @@
 import {
-  ActiveCurrencyMock,
+  ActiveCurrency,
   CanDeactivateResult,
   CannotDeactivateReason,
 } from '@/libs/wallet/shared/types';
 
 export const canDeactivateCurrency = (
-  currency: ActiveCurrencyMock,
-  otherActiveCurrencies: ActiveCurrencyMock[] = [],
+  currency: ActiveCurrency,
+  otherActiveCurrencies: ActiveCurrency[] = [],
 ): CanDeactivateResult => {
   if (currency.balance > 0)
     return {

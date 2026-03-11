@@ -1,7 +1,7 @@
 // TODO: Remove/replace with actual API response types once backend integration is added.
 import { CurrencyGroup } from './CurrencyGroup';
 
-export type ActiveCurrencyMock = {
+export type ActiveCurrency = {
   id: string;
   name: string;
   icon: string;

@@ -1,5 +1,6 @@
 import { auth } from '@/auth';
 import { BaseRootLayout } from '@rush88/layouts';
+import { montserrat } from '@rush88/ui/fonts';
 import './global.css';
 
 export const metadata = {
@@ -15,7 +16,7 @@ export default async function RootLayout({
   const session = await auth();
 
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.className}>
       <body>
         <BaseRootLayout session={session}>{children}</BaseRootLayout>
       </body>
