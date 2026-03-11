@@ -30,7 +30,7 @@ const ProfileDashboardVipCard = ({
     const text = isClaimed
       ? t('profile.dashboard.claimed', { defaultValue: 'Claimed' })
       : t('profile.dashboard.claim', { defaultValue: 'Claim' });
-    const reachLevelText = t('profile.dashboard.reach_level', {
+    const reachLevelText = t('profile.dashboard.reachLevel', {
       itemLevel: item.level,
       defaultValue: `Reach level ${item.level}`,
     });
@@ -137,7 +137,7 @@ const ProfileDashboardVipCard = ({
       >
         {item.level === userLevel + 1 && (
           <div className="bg-reach-gradient absolute top-0 left-0 -z-7 h-full w-full rounded-t-md p-2 px-2 pt-1 text-center text-[6px] leading-none font-bold text-white md:pt-2 md:text-[10px]">
-            {t('profile.dashboard.xp_left', {
+            {t('profile.dashboard.xpLeft', {
               xpLeft: requiredXP - currentXP,
               defaultValue: `${requiredXP - currentXP}XP left to reach this level`,
             })}
@@ -214,7 +214,7 @@ const ProfileDashboardVipCard = ({
           variant="bodyXs"
           weight="bold"
           as="span"
-          className={`absolute -top-1.25 -left-1.5 z-2 h-4 w-4 rounded-full text-center text-[10px] ${item.level <= userLevel ? 'bg-gradient-primary-600 text-white' : 'bg-disabled-130 text-white/50'}`}
+          className={`absolute -top-1.25 -left-1.5 z-2 h-4 w-4 rounded-full p-0.5 text-center text-[10px] leading-none ${item.level <= userLevel ? 'bg-gradient-primary-600 text-white' : 'bg-disabled-130 text-white/50'}`}
         >
           {item.level}
         </Text>

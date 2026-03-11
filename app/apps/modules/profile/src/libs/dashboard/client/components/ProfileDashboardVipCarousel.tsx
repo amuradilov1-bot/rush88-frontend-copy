@@ -7,7 +7,7 @@ import SwiperArrow from '@/libs/dashboard/client/components/SwiperArrow';
 import { useState } from 'react';
 import type { Swiper as SwiperType } from 'swiper';
 import { useTranslation } from 'react-i18next';
-import { Text } from '@rush88/ui';
+import ProfileDashboardBlockTitle from './ProfileDashboardBlockTitle';
 
 type ProfileDashboardVipCarouselProps = {
   items: VipLevel[];
@@ -30,13 +30,12 @@ const ProfileDashboardVipCarousel = ({
   return (
     <section className="mt-7">
       <div className="flex flex-row items-center justify-between">
-        <Text
-          variant="bodyLg"
-          weight="semibold"
-          className="text-body-lg font-semibold text-white"
-        >
-          {t('profile.dashboard.vip_levels', { defaultValue: 'VIP Levels' })}
-        </Text>
+        <ProfileDashboardBlockTitle
+          text={t('profile.dashboard.vipLevels', {
+            defaultValue: 'VIP Levels',
+          })}
+        />
+
         <div className="flex-roww flex gap-1">
           <SwiperArrow
             onClick={() => swiper?.slidePrev()}
@@ -95,7 +94,7 @@ const ProfileDashboardVipCarousel = ({
             },
           }}
         >
-          {items.map((item, index) => {
+          {items?.map((item, index) => {
             return (
               <SwiperSlide key={item.id}>
                 <ProfileDashboardVipCard

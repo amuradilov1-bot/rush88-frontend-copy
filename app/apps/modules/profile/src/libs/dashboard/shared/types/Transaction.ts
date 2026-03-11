@@ -12,4 +12,5 @@ export type Transaction = {
   amount: string;
   status: TransactionStatus;
   date: string;
+  currency: string;
 };

@@ -27,7 +27,7 @@ export const Rush88AppShell = async ({
           {...sidebarProps}
           topContent={<LanguageSwitcherClient locale={locale} />}
         />
-        <div className="flex-1 pr-4">
+        <div className="min-w-0 flex-1 pr-4">
           {children}
           <Footer {...footerProps} />
         </div>
