@@ -1,11 +1,10 @@
-export function formatNumber(
+export const formatNumber = (
   value: number,
   locale: string,
   options: Intl.NumberFormatOptions = {},
-): string {
-  return new Intl.NumberFormat(locale, {
+): string =>
+  new Intl.NumberFormat(locale, {
     style: 'decimal',
     useGrouping: true,
     ...options,
   }).format(value);
-}

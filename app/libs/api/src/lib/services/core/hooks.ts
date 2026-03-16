@@ -10,22 +10,37 @@ import type {
  * Creates a generic query hook factory
  */
 export const createQueryHook = <TResponse, TParams = void>(
-  queryKeyPrefix: string[],
+  queryKeyPrefix:
+    | string[]
+    | ((params?: TParams, options?: EndpointOptions) => unknown[]),
   fetcher: (params: TParams, options?: EndpointOptions) => Promise<TResponse>,
 ) => {
   const getQueryKey = (
     params?: TParams,
     options?: EndpointOptions,
-  ): QueryKey => [
-    ...queryKeyPrefix,
-    params,
-    options?.forceNew ? 'new' : options?.forceLegacy ? 'legacy' : 'flag',
-  ];
+  ): QueryKey => {
+    const prefix =
+      typeof queryKeyPrefix === 'function'
+        ? queryKeyPrefix(params, options)
+        : [...queryKeyPrefix, params];
+    return [
+      ...prefix,
+      options?.forceNew ? 'new' : options?.forceLegacy ? 'legacy' : 'flag',
+    ];
+  };
 
   const useEndpointQuery = (options?: QueryHookOptions<TResponse, TParams>) => {
     const { request, query, select } = options || {};
-    const { forceLegacy, forceNew, flagKey, flagDefault, signal, ...params } =
-      (request || {}) as EndpointOptions & TParams;
+    const {
+      forceLegacy,
+      forceNew,
+      flagKey,
+      flagDefault,
+      signal,
+      tokenProvider,
+      isServer,
+      ...params
+    } = (request || {}) as EndpointOptions & TParams;
 
     const endpointOptions: EndpointOptions = {
       forceLegacy,
@@ -33,6 +48,8 @@ export const createQueryHook = <TResponse, TParams = void>(
       flagKey,
       flagDefault,
       signal,
+      tokenProvider,
+      isServer,
     };
 
     return useQuery<TResponse, ApiError>({

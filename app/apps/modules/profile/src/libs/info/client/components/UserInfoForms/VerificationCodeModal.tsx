@@ -60,7 +60,6 @@ export const VerificationCodeModal = ({
           <Form.Input
             type={Input.Password}
             name="verificationCode"
-            inputProps={{ maxLength: 6 }}
             className="mb-0"
             errorVariant="snackbar"
           />

@@ -26,3 +26,4 @@ export { getQueryClient, QueryProvider } from './lib/queryClientProvider';
 
 export * from './lib/queries/auth';
 export * from './lib/services';
+export * from './lib/utils';

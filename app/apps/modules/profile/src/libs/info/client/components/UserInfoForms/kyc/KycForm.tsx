@@ -2,9 +2,12 @@
 
 import { Form, Input } from '@rush88/ui';
 import { useTranslation } from 'react-i18next';
+import { useClientUserQuery } from '../../hooks/useClientUserQuery';
+import { useClientPatchUserMutation } from '../../hooks/useClientPatchUserMutation';
 
 import { createKycSchema, type KycSchema } from './kycSchema';
 import { UserInfoForm } from '../UserInfoForm';
+import { getRequiredProfileFields } from '../../../../shared';
 
 type KycFormProps = {
   data: string;
@@ -13,6 +16,9 @@ type KycFormProps = {
 
 export const KycForm = ({ data, isVerified }: KycFormProps) => {
   const { t } = useTranslation('info');
+
+  const { data: user } = useClientUserQuery();
+  const patchUserMutation = useClientPatchUserMutation();
 
   const form = Form.useForm<KycSchema>({
     zodSchema: createKycSchema(t),
@@ -24,6 +30,13 @@ export const KycForm = ({ data, isVerified }: KycFormProps) => {
   return (
     <UserInfoForm
       form={form}
+      onSubmit={async formData => {
+        await patchUserMutation.mutateAsync({
+          ...(user ? getRequiredProfileFields(user) : {}),
+          kyc_level_type: formData.kycVerification,
+        });
+      }}
+      submitLabel={t('save')}
       verification={{
         isVerified,
         onClick: () => {

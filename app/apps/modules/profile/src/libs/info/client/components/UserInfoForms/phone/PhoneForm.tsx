@@ -4,10 +4,13 @@ import { Form } from '@rush88/ui';
 import { useTranslation } from 'react-i18next';
 import { parsePhoneNumber } from '@rush88/utils';
 import { lazy, useState, Suspense } from 'react';
+import { useClientUserQuery } from '../../hooks/useClientUserQuery';
+import { useClientPatchUserMutation } from '../../hooks/useClientPatchUserMutation';
 
 import { InfoModalLoading } from '../../InfoModalLoading';
 import { createPhoneSchema, type PhoneSchema } from './phoneSchema';
 import { UserInfoForm } from '../UserInfoForm';
+import { getRequiredProfileFields } from '../../../../shared';
 
 type PhoneFormProps = {
   data: string;
@@ -24,6 +27,9 @@ export const PhoneForm = ({ data, isVerified }: PhoneFormProps) => {
   const { t } = useTranslation('info');
   const [isVerificationModalOpen, setIsVerificationModalOpen] = useState(false);
 
+  const { data: user } = useClientUserQuery();
+  const patchUserMutation = useClientPatchUserMutation();
+
   const phoneNumber = parsePhoneNumber(data);
 
   const form = Form.useForm<PhoneSchema>({
@@ -38,6 +44,12 @@ export const PhoneForm = ({ data, isVerified }: PhoneFormProps) => {
     <>
       <UserInfoForm
         form={form}
+        onSubmit={async formData => {
+          await patchUserMutation.mutateAsync({
+            ...(user ? getRequiredProfileFields(user) : {}),
+            phone: formData.phone,
+          });
+        }}
         submitLabel={t('change')}
         verification={{
           isVerified,
