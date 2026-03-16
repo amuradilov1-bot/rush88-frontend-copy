@@ -1,13 +1,21 @@
 import { Text } from '@rush88/ui';
 import { ProfileInfoForm } from '../../client/components';
-import { getProfileInfo } from '../__mock__';
+import type { ProfileInfoSchema } from '../../shared';
+import type { CountryOption, CityOption } from '@rush88/api';
 import { getTranslation } from '@/libs/i18n';
 
-export const ProfileInfoSection = async () => {
-  const [{ t }, profileInfo] = await Promise.all([
-    getTranslation(['info']),
-    getProfileInfo(),
-  ]);
+type ProfileInfoSectionProps = {
+  data: ProfileInfoSchema;
+  countries: CountryOption[];
+  cities: CityOption[];
+};
+
+export const ProfileInfoSection = async ({
+  data,
+  countries,
+  cities,
+}: ProfileInfoSectionProps) => {
+  const { t } = await getTranslation(['info']);
 
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-6">
@@ -15,7 +23,7 @@ export const ProfileInfoSection = async () => {
         {t('personalInformation')}
       </Text>
 
-      <ProfileInfoForm data={profileInfo} />
+      <ProfileInfoForm data={data} countries={countries} cities={cities} />
     </section>
   );
 };

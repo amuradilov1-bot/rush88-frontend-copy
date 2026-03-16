@@ -1,13 +1,14 @@
 import { Text } from '@rush88/ui';
 import { getTranslation } from '@/libs/i18n';
 import { UserInfoForms } from '../../client/components';
-import { getUserInfo } from '../__mock__';
+import type { UserInfoSchema } from '../../shared';
 
-export const UserInfoSection = async () => {
-  const [{ t }, userInfo] = await Promise.all([
-    getTranslation(['info']),
-    getUserInfo(),
-  ]);
+type UserInfoSectionProps = {
+  data: UserInfoSchema;
+};
+
+export const UserInfoSection = async ({ data }: UserInfoSectionProps) => {
+  const { t } = await getTranslation(['info']);
 
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-6">
@@ -15,7 +16,7 @@ export const UserInfoSection = async () => {
         {t('userInfo')}
       </Text>
 
-      <UserInfoForms data={userInfo} />
+      <UserInfoForms data={data} />
     </section>
   );
 };

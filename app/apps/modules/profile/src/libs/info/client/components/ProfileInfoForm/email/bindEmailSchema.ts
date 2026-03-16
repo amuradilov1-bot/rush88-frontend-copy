@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 
 export const createEmailBindSchema = (t: TFunction<'info'>) =>
   z.object({
-    email: z.string().min(1, t('emailRequired')),
+    email: z.string().email(t('emailRequired')),
     // Optional on step one, validated explicitly on step two
     emailCode: z.string().min(1, t('verificationCodeRequired')).optional(),
   });

@@ -1,9 +1,14 @@
 import { createQueryHook } from '../../core/hooks';
-import { getUser, type User } from './user';
+import type { EndpointOptions } from '../../core/types';
+import { getUser } from './user';
+import type { User } from './user.types';
 
-const { useQuery, getQueryKey } = createQueryHook<User, void>(
-  ['auth-service', 'user'],
-  (_, options) => getUser(options),
+// No data identity params for getUser — fetches the current user.
+// We use EndpointOptions as the "params" type so that `request` accepts
+// the full options object (forceLegacy, tokenProvider, isServer, etc.).
+const { useQuery, getQueryKey } = createQueryHook<User, EndpointOptions>(
+  () => ['auth-service', 'user'], // Only stable prefix — no transport/auth options in key
+  (_params, options) => getUser(options),
 );
 
 export const useGetUserQuery = useQuery;

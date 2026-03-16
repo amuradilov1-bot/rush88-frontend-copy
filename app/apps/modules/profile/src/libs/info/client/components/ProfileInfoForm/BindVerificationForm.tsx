@@ -47,7 +47,6 @@ export const BindVerificationForm = <T extends FieldValues>({
           <Form.Input
             type={Input.Password}
             name={codeFieldName}
-            inputProps={{ maxLength: 6 }}
             className="mb-0"
             errorVariant="snackbar"
           />

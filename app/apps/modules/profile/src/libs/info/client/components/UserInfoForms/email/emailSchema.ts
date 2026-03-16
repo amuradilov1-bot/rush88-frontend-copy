@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const createEmailSchema = (t: TFunction<'info'>) =>
   z.object({
-    email: z.string().min(1, t('emailRequired')),
+    email: z.string().email(t('emailRequired')),
   });
 
 export const createEmailVerificationSchema = (t: TFunction<'info'>) =>

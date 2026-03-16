@@ -1,9 +1,13 @@
+import type { TokenProvider } from '../../tokenProvider';
+
 export type EndpointOptions = {
   forceLegacy?: boolean;
   forceNew?: boolean;
   flagKey?: string;
   flagDefault?: boolean;
   signal?: AbortSignal;
+  tokenProvider?: TokenProvider;
+  isServer?: boolean;
 };
 
 export type EndpointImplementations<TResponse, TParams = void> = {
@@ -11,13 +15,17 @@ export type EndpointImplementations<TResponse, TParams = void> = {
   php: (params: TParams) => Promise<TResponse>;
 };
 
+type RequestParams<TParams> = TParams extends void
+  ? EndpointOptions
+  : EndpointOptions & TParams;
+
 export type QueryHookOptions<TResponse, TParams = void> = {
   query?: {
     enabled?: boolean;
     staleTime?: number;
     gcTime?: number;
   };
-  request?: EndpointOptions & TParams;
+  request?: RequestParams<TParams>;
   select?: (data: TResponse) => TResponse;
 };
 

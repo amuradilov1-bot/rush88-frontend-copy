@@ -17,6 +17,7 @@
   "male": "Man",
   "female": "Vrouw",
   "optional": "*optioneel",
+  "other": "Anders",
   
   "firstNamePlaceholder": "Je naam",
   "lastNamePlaceholder": "Je achternaam",
@@ -88,5 +89,9 @@
   "verificationCodeRequired": "Vul een geldige code in",
 
   "phoneVerificationTitle": "Telefoonverificatie",
-  "emailVerificationTitle": "E-mailverificatie"
+  "emailVerificationTitle": "E-mailverificatie",
+
+  "errorTitle": "Er is iets misgegaan",
+  "errorMessage": "Sorry, we konden je profielinformatie niet laden.",
+  "errorRetry": "Probeer opnieuw"
 }

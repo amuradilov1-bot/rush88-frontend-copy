@@ -1,6 +1,9 @@
 import { montserrat } from '@rush88/ui/fonts';
 import './global.css';
 
+import { auth } from '@/auth';
+import { BaseRootLayout } from '@rush88/layouts';
+
 // TODO: Adjust page title and description
 export const metadata = {
   title: 'Profile',
@@ -14,9 +17,13 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
+  const session = await auth();
+
   return (
     <html lang="en" className={montserrat.className}>
-      <body>{children}</body>
+      <body>
+        <BaseRootLayout session={session}>{children}</BaseRootLayout>
+      </body>
     </html>
   );
 }

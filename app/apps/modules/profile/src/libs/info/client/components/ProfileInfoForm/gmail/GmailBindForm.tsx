@@ -22,7 +22,7 @@ export const GmailBindForm = ({ form, onSubmit }: GmailBindFormProps) => {
     >
       <Form.Input
         name="gmail"
-        inputProps={{ placeholder: t('gmailPlaceholder') }}
+        inputProps={{ placeholder: t('gmailPlaceholder'), type: 'email' }}
         errorVariant="snackbar"
       />
     </BindDetailsForm>

@@ -22,7 +22,7 @@ export const EmailBindForm = ({ form, onSubmit }: EmailBindFormProps) => {
     >
       <Form.Input
         name="email"
-        inputProps={{ placeholder: t('emailPlaceholder') }}
+        inputProps={{ placeholder: t('emailPlaceholder'), type: 'email' }}
         errorVariant="snackbar"
       />
     </BindDetailsForm>

@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 
 export const createGmailBindSchema = (t: TFunction<'info'>) =>
   z.object({
-    gmail: z.string().min(1, t('gmailRequired')),
+    gmail: z.string().email(t('gmailRequired')),
     // Optional on step one, validated explicitly on step two
     gmailCode: z.string().min(1, t('verificationCodeRequired')).optional(),
   });
