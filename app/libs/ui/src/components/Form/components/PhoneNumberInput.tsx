@@ -7,6 +7,7 @@ import { InputGroup } from '../../InputGroup';
 import { InlineSubmitButton } from './InlineSubmitButton';
 import { cn } from '../../../utils';
 import type { ComponentProps } from 'react';
+import { fallbackLng } from '@casino/i18n';
 
 type PhoneNumberInputProps = {
   name: string;
@@ -57,7 +58,9 @@ export const PhoneNumberInput = ({
                 render={({ field: countryField }) => (
                   <Base
                     value={phoneField.value}
-                    countryCode={countryField.value || null}
+                    countryCode={
+                      countryField.value || fallbackLng.toUpperCase()
+                    }
                     placeholder={placeholder}
                     onInputChange={phoneField.onChange}
                     onCountryCodeChange={code =>

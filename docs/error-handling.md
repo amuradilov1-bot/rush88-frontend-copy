@@ -12,8 +12,8 @@
 
 Error handling is split across two packages:
 
-- **`@rush88/api`** — defines error classes (`ApiError`, `AuthenticationError`), type guards, and error code constants
-- **`@rush88/error-handling`** — provides i18n-based translation utilities, React hooks, and locale bundles for presenting errors to users
+- **`@casino/api`** — defines error classes (`ApiError`, `AuthenticationError`), type guards, and error code constants
+- **`@casino/error-handling`** — provides i18n-based translation utilities, React hooks, and locale bundles for presenting errors to users
 
 ## Architecture
 
@@ -121,7 +121,7 @@ handleError(error); // translates + calls onError(message, error)
 The package exports locale bundles and a namespace constant:
 
 ```ts
-import { errorsEn, errorsNl, ERROR_NAMESPACE } from "@rush88/error-handling";
+import { errorsEn, errorsNl, ERROR_NAMESPACE } from "@casino/error-handling";
 ```
 
 ### Registering with i18next
@@ -132,7 +132,7 @@ Two things are required for `t('errors.AUTH_FAILED')` to resolve correctly:
 2. **`addResourceBundle`** — load the locale bundles after init
 
 ```ts
-import { errorsEn, errorsNl, ERROR_NAMESPACE } from "@rush88/error-handling";
+import { errorsEn, errorsNl, ERROR_NAMESPACE } from "@casino/error-handling";
 
 // in i18n init config
 fallbackNS: ([defaultNS, ERROR_NAMESPACE],
@@ -172,7 +172,7 @@ i18nInstance.addResourceBundle("nl", ERROR_NAMESPACE, errorsNl, true, true);
 ### Direct `getErrorMessage` in a component
 
 ```ts
-import { getErrorMessage } from "@rush88/error-handling";
+import { getErrorMessage } from "@casino/error-handling";
 import { useTranslation } from "react-i18next";
 
 const { t } = useTranslation();
@@ -188,7 +188,7 @@ try {
 ### `useErrorHandler` in a custom hook
 
 ```ts
-import { useErrorHandler } from "@rush88/error-handling";
+import { useErrorHandler } from "@casino/error-handling";
 
 const { handleError } = useErrorHandler({
   t,

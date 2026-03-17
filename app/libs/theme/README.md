@@ -1,4 +1,4 @@
-# @rush88/theme
+# @casino/theme
 
 Share theme styles and configurations for applications.
 
@@ -7,7 +7,7 @@ Share theme styles and configurations for applications.
 This is an internal library. Import directly via the path alias:
 
 ```ts
-import '@rush88/theme/rush88/theme.css';
+import '@casino/theme/rush88/theme.css';
 ```
 
 ## Running unit tests

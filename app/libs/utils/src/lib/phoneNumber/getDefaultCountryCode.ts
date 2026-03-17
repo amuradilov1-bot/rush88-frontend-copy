@@ -1,7 +1,8 @@
-export const getDefaultCountryCode = (): string => {
-  if (typeof navigator === 'undefined') return '';
-  // navigator.language returns "en-US", "pt-BR", etc.
-  const locale = navigator.language || '';
-  const parts = locale.split('-');
-  return parts.length > 1 ? parts[1].toUpperCase() : '';
+export const getDefaultCountryCode = (locale?: string): string => {
+  const source =
+    locale ??
+    (typeof navigator !== 'undefined' ? navigator.language : undefined) ??
+    'en';
+  const parts = source.split('-');
+  return parts[0].toUpperCase();
 };

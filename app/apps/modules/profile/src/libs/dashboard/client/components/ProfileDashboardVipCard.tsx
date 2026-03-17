@@ -1,4 +1,4 @@
-import { Button, Checked, LockIcon, Text } from '@rush88/ui';
+import { Button, Checked, LockIcon, Text } from '@casino/ui';
 import { VipLevel, VipLevelBonus } from '@/libs/dashboard/shared';
 import { JSX } from 'react';
 import clsx from 'clsx';

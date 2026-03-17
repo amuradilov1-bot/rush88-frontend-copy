@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { ChevronDown, InfiniteList } from '@rush88/ui';
+import { ChevronDown, InfiniteList } from '@casino/ui';
 import { TAvatar } from '@/libs/avatars/shared';
 import AvatarItem from '../AvatarItem/AvatarItem';
 

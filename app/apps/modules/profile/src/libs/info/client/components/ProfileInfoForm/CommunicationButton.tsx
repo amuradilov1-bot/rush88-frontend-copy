@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, cn } from '@rush88/ui';
-import type { ButtonProps } from '@rush88/ui';
+import { Button, cn } from '@casino/ui';
+import type { ButtonProps } from '@casino/ui';
 
 type CommunicationButtonProps = ButtonProps & { isConnected?: boolean };
 

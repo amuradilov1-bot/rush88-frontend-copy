@@ -1,4 +1,4 @@
-import { AuthTokens } from '@rush88/shared-types';
+import { AuthTokens } from '@casino/shared-types';
 
 export type TokenProvider = {
   getAccessToken: () => Promise<string | null>;

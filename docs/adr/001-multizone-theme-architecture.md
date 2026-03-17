@@ -55,7 +55,7 @@ Implement host-based theme routing with path-namespaced layouts in Next.js multi
 
 ### Components
 
-#### 1. Theme Library (`@rush88/theme`)
+#### 1. Theme Library (`@casino/theme`)
 
 Centralized CSS exports via package.json:
 
@@ -126,7 +126,7 @@ Root layout imports brand-specific theme:
 
 ```typescript
 // apps/rush88/src/app/layout.tsx
-import "@rush88/theme/rush88/theme.css";
+import "@casino/theme/rush88/theme.css";
 ```
 
 #### 5. Traefik Routing

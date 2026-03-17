@@ -5,7 +5,7 @@ import ProfileDashboardInfoBlock from './ProfileDashboardInfoBlock';
 import CupIcon from 'public/images/cup-icon.svg';
 import SevensIcon from 'public/images/777.svg';
 import FlashIcon from 'public/images/flash-icon.svg';
-import { StatisticTile } from '@rush88/ui';
+import { StatisticTile } from '@casino/ui';
 import { useTranslation } from 'next-i18next';
 
 type ProfileDashboardCompetitionsProps = {

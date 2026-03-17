@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from '@rush88/ui';
+import { toast } from '@casino/ui';
 import {
   ActiveCurrency,
   AvailableCardAction,

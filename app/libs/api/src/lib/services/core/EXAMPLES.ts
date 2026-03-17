@@ -12,7 +12,7 @@
 // Step 1: Create implementation files
 // File: profile.go.ts
 /*
-import { fetchWrapper } from '@rush88/api';
+import { fetchWrapper } from '@casino/api';
 import { AUTH_SERVICE_BASE_URL } from '../core/config';
 
 export type Profile = {
@@ -29,7 +29,7 @@ export async function getProfile(): Promise<Profile> {
 
 // File: profile.php.ts
 /*
-import { fetchWrapper } from '@rush88/api';
+import { fetchWrapper } from '@casino/api';
 import { AUTH_SERVICE_BASE_URL } from '../core/config';
 
 export type Profile = {
@@ -81,7 +81,7 @@ export const getProfileQueryKey = getQueryKey;
 // Step 1: Define types and implementations
 // File: updateProfile.go.ts
 /*
-import { fetchWrapper } from '@rush88/api';
+import { fetchWrapper } from '@casino/api';
 import { AUTH_SERVICE_BASE_URL } from '../core/config';
 import type { Profile } from './profile';
 
@@ -133,7 +133,7 @@ export const useUpdateProfileMutation = createMutationHook<Profile, UpdateProfil
 // File: deleteAccount.ts (all in one!)
 /*
 import { createSimpleEndpoint } from '../core/factory';
-import { fetchWrapper } from '@rush88/api';
+import { fetchWrapper } from '@casino/api';
 import { AUTH_SERVICE_BASE_URL } from '../core/config';
 
 // Go implementation

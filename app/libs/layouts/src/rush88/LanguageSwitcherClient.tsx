@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from '@rush88/ui';
+import { LanguageSwitcher } from '@casino/ui';
 
 export default function LanguageSwitcherClient({ locale }: { locale: string }) {
   const [value, setValue] = useState(locale);

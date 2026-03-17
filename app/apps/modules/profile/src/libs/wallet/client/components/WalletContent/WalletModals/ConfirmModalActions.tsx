@@ -1,4 +1,4 @@
-import { Button } from '@rush88/ui';
+import { Button } from '@casino/ui';
 
 type ConfirmModalActionsProps = {
   onConfirm: () => void;

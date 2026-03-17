@@ -19,13 +19,13 @@ const rule = {
       preferAuthFetchWithRetry:
         '`authFetch` does not retry on 401. If the access token expires mid-session, this request\n' +
         'will fail silently instead of refreshing the token and retrying.\n\n' +
-        'Consider using `authFetchWithRetry` from `@rush88/api`, which:\n' +
+        'Consider using `authFetchWithRetry` from `@casino/api`, which:\n' +
         '  • attaches the current access token automatically\n' +
         '  • on 401: refreshes the token and retries the original request\n' +
         '  • on refresh failure: redirects to login (server) or calls signOut() (client)\n\n' +
         'If token expiry is not a concern for this call (e.g. logout, fire-and-forget),\n' +
         'suppress this warning with:\n' +
-        '  // eslint-disable-next-line @rush88/prefer-auth-fetch-with-retry\n\n' +
+        '  // eslint-disable-next-line @casino/prefer-auth-fetch-with-retry\n\n' +
         'Docs:\n' +
         '  • Architecture   : docs/adr/002-multi-zone-authentication.md\n' +
         '  • Token providers: docs/auth/auth-token-providers.md\n' +

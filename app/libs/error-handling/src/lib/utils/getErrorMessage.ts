@@ -1,5 +1,5 @@
 import { TFunction } from 'i18next';
-import { isApiError } from '@rush88/api';
+import { isApiError } from '@casino/api';
 import { ERROR_NAMESPACE } from '../locales';
 
 export const getErrorMessage = (

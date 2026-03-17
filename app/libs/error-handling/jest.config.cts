@@ -10,15 +10,15 @@ const swcJestConfig = JSON.parse(
 swcJestConfig.swcrc = false;
 
 module.exports = {
-  displayName: '@rush88/error-handling',
+  displayName: '@casino/error-handling',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
   transform: {
     '^.+\\.[tj]s$': ['@swc/jest', swcJestConfig],
   },
   moduleNameMapper: {
-    '^@rush88/api/(.*)$': path.resolve(__dirname, '../api/src/$1'),
-    '^@rush88/api$': path.resolve(__dirname, '../api/src/lib/errors/index.ts'),
+    '^@casino/api/(.*)$': path.resolve(__dirname, '../api/src/$1'),
+    '^@casino/api$': path.resolve(__dirname, '../api/src/lib/errors/index.ts'),
   },
   moduleFileExtensions: ['ts', 'js', 'html'],
   coverageDirectory: 'test-output/jest/coverage',

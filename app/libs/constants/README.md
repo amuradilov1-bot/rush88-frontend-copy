@@ -1,4 +1,4 @@
-# @rush88/constants
+# @casino/constants
 
 Shared constants for Rush88 applications.
 
@@ -7,7 +7,7 @@ Shared constants for Rush88 applications.
 This is an internal library. Import directly via the path alias:
 
 ```ts
-import { COUNTRIES_MAP } from '@rush88/constants';
+import { COUNTRIES_MAP } from '@casino/constants';
 ```
 
 ## Running unit tests

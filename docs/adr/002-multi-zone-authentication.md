@@ -8,7 +8,7 @@
 
 Adding authentication to a new consumer app requires:
 
-1. Create `src/auth.ts` — import `createAuthConfig` from `@rush88/auth/server`, use `isAuthApp: false`
+1. Create `src/auth.ts` — import `createAuthConfig` from `@casino/auth/server`, use `isAuthApp: false`
 2. Export `auth` with explicit typing: `export const auth: NextAuthResult['auth'] = nextAuth.auth`
 3. Add `SessionProvider` to root layout — fetch session with `await auth()` and pass as `session` prop to avoid a client round-trip
 4. Add `/api/auth/:path*` rewrites in docker-compose.yaml
@@ -39,7 +39,7 @@ We needed a shared authentication system where:
 
 ## Decision
 
-Implement **NextAuth.js v5** with **JWT strategy** and **shared cookies** via a centralized `@rush88/auth` library.
+Implement **NextAuth.js v5** with **JWT strategy** and **shared cookies** via a centralized `@casino/auth` library.
 
 ### Architecture Overview
 
@@ -74,7 +74,7 @@ Implement **NextAuth.js v5** with **JWT strategy** and **shared cookies** via a 
            └────────────┬───────────────────────┘
                         ▼
               ┌──────────────────────────┐
-              │   @rush88/auth           │
+              │   @casino/auth           │
               │   (shared library)       │
               │                          │
               │  index.ts (client):      │
@@ -88,21 +88,21 @@ Implement **NextAuth.js v5** with **JWT strategy** and **shared cookies** via a 
 
 ### Components
 
-#### 1. Shared Library (`@rush88/auth`)
+#### 1. Shared Library (`@casino/auth`)
 
 Centralized auth configuration via dual tsconfig path mappings:
 
 ```json
 {
-  "@rush88/auth": ["libs/auth/src/index.ts"],
-  "@rush88/auth/server": ["libs/auth/src/server.ts"]
+  "@casino/auth": ["libs/auth/src/index.ts"],
+  "@casino/auth/server": ["libs/auth/src/server.ts"]
 }
 ```
 
 The library exposes two entry points to enforce the server/client boundary:
 
-- **`@rush88/auth`** (client-safe) — `createCookieConfig`, types (`CredentialsInput`, `User`, `Session`)
-- **`@rush88/auth/server`** (server-only) — `createAuthConfig`, `AuthConfigOptions`
+- **`@casino/auth`** (client-safe) — `createCookieConfig`, types (`CredentialsInput`, `User`, `Session`)
+- **`@casino/auth/server`** (server-only) — `createAuthConfig`, `AuthConfigOptions`
 
 Structure:
 
@@ -117,7 +117,7 @@ libs/auth/src/
 │   └── types.ts      # CredentialsInput
 ```
 
-> **Note:** `getDomainWithoutSubdomain()` lives in `@rush88/utils`, not in this library.
+> **Note:** `getDomainWithoutSubdomain()` lives in `@casino/utils`, not in this library.
 
 #### 2. Type Augmentation (`next-auth.ts`)
 
@@ -183,8 +183,8 @@ type CredentialsInput = {
 Cross-domain cookie sharing via root domain extraction:
 
 ```typescript
-// getDomainWithoutSubdomain is imported from @rush88/utils
-import { getDomainWithoutSubdomain } from '@rush88/utils';
+// getDomainWithoutSubdomain is imported from @casino/utils
+import { getDomainWithoutSubdomain } from '@casino/utils';
 
 getDomainWithoutSubdomain('account.rush88.com') // → '.rush88.com'
 getDomainWithoutSubdomain('localhost:3000')     // → undefined
@@ -226,7 +226,7 @@ Read-only session configuration:
 ```typescript
 // apps/rush88/src/auth.ts
 import NextAuth, { type NextAuthResult } from "next-auth";
-import { createAuthConfig } from "@rush88/auth/server";
+import { createAuthConfig } from "@casino/auth/server";
 
 const nextAuth = NextAuth(async () => {
   return await createAuthConfig({ isAuthApp: false });
@@ -242,7 +242,7 @@ Root layout — pre-fetch session server-side and pass to `SessionProvider` to a
 ```typescript
 // apps/rush88/src/app/layout.tsx
 import { auth } from "@/auth";
-import { BaseRootLayout } from "@rush88/layouts";
+import { BaseRootLayout } from "@casino/layouts";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -376,13 +376,13 @@ AUTH_SECRET=<openssl rand -base64 32>
 
 This section documents each file in the authentication system, explaining its purpose, architectural rationale, and relationships.
 
-### Shared Library: `@rush88/auth`
+### Shared Library: `@casino/auth`
 
 Located at `libs/auth/src/`, this library is the single source of truth for authentication configuration.
 
 #### `index.ts` (client entry point)
 
-**Purpose:** Client-safe API surface for `@rush88/auth`. Imports `next-auth.ts` as a side-effect to activate type augmentation.
+**Purpose:** Client-safe API surface for `@casino/auth`. Imports `next-auth.ts` as a side-effect to activate type augmentation.
 
 **Key exports:**
 
@@ -394,7 +394,7 @@ Located at `libs/auth/src/`, this library is the single source of truth for auth
 
 #### `server.ts` (server entry point)
 
-**Purpose:** Server-only API surface for `@rush88/auth/server`. Guarded by `import 'server-only'` to prevent client-side bundling of auth config logic.
+**Purpose:** Server-only API surface for `@casino/auth/server`. Guarded by `import 'server-only'` to prevent client-side bundling of auth config logic.
 
 **Key exports:**
 
@@ -418,7 +418,7 @@ Located at `libs/auth/src/`, this library is the single source of truth for auth
 - When `isAuthApp: true`: Includes `CredentialsProvider` with the provided `authorizeHandler`
 - When `isAuthApp: false`: Returns config with empty `providers: []` (read-only mode)
 - Both modes share identical JWT/session/redirect callbacks and cookie configuration
-- Configures proactive JWT token refresh via `refreshAccessToken` from `@rush88/api`
+- Configures proactive JWT token refresh via `refreshAccessToken` from `@casino/api`
 
 ---
 
@@ -432,7 +432,7 @@ Located at `libs/auth/src/`, this library is the single source of truth for auth
 
 - `createCookieConfig(hostname)` - Returns NextAuth cookies configuration object
 
-**Key dependency:** Imports `getDomainWithoutSubdomain` from `@rush88/utils` (not from this library).
+**Key dependency:** Imports `getDomainWithoutSubdomain` from `@casino/utils` (not from this library).
 
 **Security flags configured:**
 
@@ -486,7 +486,7 @@ The account module is the **auth app** - it handles login, registration, and ses
 - `mapAuthResponseToUser()` — normalizes backend `AuthResponse` (snake_case) to NextAuth `User` (camelCase)
 - Three auth paths: password, OTP, pre-authenticated `authData`
 
-**Dependencies:** `@rush88/auth/server`, `@rush88/auth`, `@rush88/api`, `next-auth`
+**Dependencies:** `@casino/auth/server`, `@casino/auth`, `@casino/api`, `next-auth`
 
 ---
 
@@ -526,7 +526,7 @@ The rush88 app is a **consumer app** - it reads sessions but cannot create them.
 
 **What's NOT exported:** `handlers`, `signIn`, `signOut` - these would be non-functional anyway with no providers configured.
 
-**Dependencies:** `@rush88/auth/server`, `next-auth`
+**Dependencies:** `@casino/auth/server`, `next-auth`
 
 ---
 
@@ -534,18 +534,18 @@ The rush88 app is a **consumer app** - it reads sessions but cannot create them.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                          @rush88/auth (libs/auth/src/)                  │
+│                          @casino/auth (libs/auth/src/)                  │
 ├─────────────────────────────────────────────────────────────────────────┤
 │  index.ts ──exports──► createCookieConfig, types (User, Session)       │
 │  server.ts ─exports──► createAuthConfig, AuthConfigOptions             │
 │      │                                                                  │
 │      └── lib/                                                           │
-│           ├── config.ts ───uses───► cookies.ts, types.ts, @rush88/api  │
-│           ├── cookies.ts ──uses───► @rush88/utils (getDomain...)       │
-│           ├── next-auth.ts ─uses──► @rush88/shared-types (AuthTokens)  │
+│           ├── config.ts ───uses───► cookies.ts, types.ts, @casino/api  │
+│           ├── cookies.ts ──uses───► @casino/utils (getDomain...)       │
+│           ├── next-auth.ts ─uses──► @casino/shared-types (AuthTokens)  │
 │           └── types.ts                                                  │
 └─────────────────────────────────────────────────────────────────────────┘
-          │ @rush88/auth/server                │ @rush88/auth
+          │ @casino/auth/server                │ @casino/auth
           ▼                                    ▼
 ┌────────────────────────────┐          ┌────────────────────────────────┐
 │  account/src/auth.ts       │          │  rush88/src/auth.ts            │

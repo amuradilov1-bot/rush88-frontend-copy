@@ -1,4 +1,4 @@
-# @rush88/utils
+# @casino/utils
 
 Shared utility functions for Rush88 applications.
 
@@ -7,7 +7,7 @@ Shared utility functions for Rush88 applications.
 This is an internal library. Import directly via the path alias:
 
 ```ts
-import { getDefaultCountryCode } from '@rush88/utils';
+import { getDefaultCountryCode } from '@casino/utils';
 ```
 
 ## Running unit tests

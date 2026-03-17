@@ -8,7 +8,7 @@ jest.mock('next-auth/react', () => ({
   signIn: jest.fn(() => Promise.resolve({ error: null })),
 }));
 
-jest.mock('@rush88/api', () => ({
+jest.mock('@casino/api', () => ({
   ApiError: class ApiError extends Error {
     code: string;
     constructor(code: string, message: string) {
@@ -38,8 +38,8 @@ Object.defineProperty(document, 'elementFromPoint', {
   writable: true,
 });
 
-jest.mock('@rush88/utils', () => {
-  const actual = jest.requireActual('@rush88/utils');
+jest.mock('@casino/utils', () => {
+  const actual = jest.requireActual('@casino/utils');
   return {
     ...actual,
     getDefaultCountryCode: jest.fn(() => 'US'),
@@ -53,7 +53,7 @@ jest.mock('@rush88/utils', () => {
   };
 });
 
-jest.mock('@rush88/hooks', () => ({
+jest.mock('@casino/hooks', () => ({
   useCountdown: jest.fn(() => ({
     seconds: 59,
     isFinished: false,
@@ -78,6 +78,7 @@ jest.mock('libphonenumber-js', () => ({
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
+    i18n: { language: 'en' },
   }),
 }));
 

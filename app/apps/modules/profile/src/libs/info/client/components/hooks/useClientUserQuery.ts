@@ -1,6 +1,6 @@
 'use client';
 
-import { useClientTokenProvider, useUserQuery } from '@rush88/api';
+import { useClientTokenProvider, useUserQuery } from '@casino/api';
 
 export const useClientUserQuery = () => {
   const tokenProvider = useClientTokenProvider();

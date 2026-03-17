@@ -1,7 +1,7 @@
 'use client';
 
 import { TAvatar } from '@/libs/avatars/shared';
-import { DefaultPagination as AvatarsPagination } from '@rush88/ui';
+import { DefaultPagination as AvatarsPagination } from '@casino/ui';
 import AvatarItem from '../AvatarItem/AvatarItem';
 
 type DesktopListProps = {

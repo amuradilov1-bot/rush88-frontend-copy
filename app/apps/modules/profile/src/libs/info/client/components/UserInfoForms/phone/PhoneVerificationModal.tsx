@@ -1,8 +1,8 @@
 'use client';
 
-import type { ModalProps } from '@rush88/ui';
+import type { ModalProps } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
-import { Phone } from '@rush88/ui';
+import { Phone } from '@casino/ui';
 
 import { createPhoneVerificationSchema } from './phoneSchema';
 import { VerificationCodeModal } from '../VerificationCodeModal';

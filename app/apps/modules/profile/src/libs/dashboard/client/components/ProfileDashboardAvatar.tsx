@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import NoAvatar from 'public/images/standard-avatar.png';
 import { UserRank, getRankTheme } from '../../shared';
-import { Text } from '@rush88/ui';
+import { Text } from '@casino/ui';
 
 type DashboardAvatarProps = {
   url?: string;

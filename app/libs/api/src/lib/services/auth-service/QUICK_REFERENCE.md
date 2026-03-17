@@ -73,7 +73,7 @@ export const useDeleteResourceMutation =
 
 ```typescript
 // resource.go.ts (Go v2 implementation)
-import { fetchWrapper } from '@rush88/api';
+import { fetchWrapper } from '@casino/api';
 import { AUTH_SERVICE_BASE_URL } from '../config';
 
 export type Resource = {

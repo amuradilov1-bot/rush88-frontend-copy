@@ -1,16 +1,16 @@
-# @rush88/eslint-rules
+# @casino/eslint-rules
 
 Custom ESLint rules for the Rush88 monorepo. These rules encode project conventions that can't be expressed with off-the-shelf plugins — enforcing approved abstractions, preventing footguns, and surfacing helpful error messages that point straight to the right alternative.
 
-The plugin is consumed by the root `eslint.config.mjs` under the `@rush88/` namespace and applies workspace-wide.
+The plugin is consumed by the root `eslint.config.mjs` under the `@casino/` namespace and applies workspace-wide.
 
 ---
 
 ## Rules
 
-### `@rush88/no-restricted-fetch`
+### `@casino/no-restricted-fetch`
 
-Disallows calling the global `fetch()` API directly. All HTTP requests must go through one of the approved wrappers in `@rush88/api`:
+Disallows calling the global `fetch()` API directly. All HTTP requests must go through one of the approved wrappers in `@casino/api`:
 
 | Wrapper | When to use |
 |---|---|
@@ -31,13 +31,13 @@ Disallows calling the global `fetch()` API directly. All HTTP requests must go t
 
 ---
 
-### `@rush88/prefer-auth-fetch`
+### `@casino/prefer-auth-fetch`
 
 **Severity:** `warn`
 
 Warns when `fetchWrapper(...)` is called outside its implementation files. `fetchWrapper` does not inject auth tokens, so using it for authenticated endpoints will silently produce unauthenticated requests.
 
-**What to use instead** (both from `@rush88/api`):
+**What to use instead** (both from `@casino/api`):
 
 | Alternative | When to use |
 |---|---|
@@ -52,13 +52,13 @@ Warns when `fetchWrapper(...)` is called outside its implementation files. `fetc
 **Suppress for intentional unauthenticated calls** (e.g. login, token refresh, public endpoints):
 
 ```js
-// eslint-disable-next-line @rush88/prefer-auth-fetch
+// eslint-disable-next-line @casino/prefer-auth-fetch
 fetchWrapper('/auth/login', options);
 ```
 
 ---
 
-### `@rush88/prefer-auth-fetch-with-retry`
+### `@casino/prefer-auth-fetch-with-retry`
 
 **Severity:** `warn`
 
@@ -75,7 +75,7 @@ Warns when `authFetch(...)` is called outside its implementation file. `authFetc
 **Suppress when token expiry is not a concern** (e.g. logout, fire-and-forget):
 
 ```js
-// eslint-disable-next-line @rush88/prefer-auth-fetch-with-retry
+// eslint-disable-next-line @casino/prefer-auth-fetch-with-retry
 authFetch('/auth/logout', options);
 ```
 
@@ -175,19 +175,19 @@ const plugin = {
 export default plugin;
 ```
 
-The key in `rules` becomes the rule name used in config (without the `@rush88/` prefix).
+The key in `rules` becomes the rule name used in config (without the `@casino/` prefix).
 
 ### 4. Enable the rule in `eslint.config.mjs`
 
-Open `app/eslint.config.mjs` and add the rule inside the `@rush88` plugin block:
+Open `app/eslint.config.mjs` and add the rule inside the `@casino` plugin block:
 
 ```js
 {
   files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
-  plugins: { '@rush88': rushEslintRules },
+  plugins: { '@casino': rushEslintRules },
   rules: {
-    '@rush88/no-restricted-fetch': 'error',
-    '@rush88/my-rule': 'error',   // add this
+    '@casino/no-restricted-fetch': 'error',
+    '@casino/my-rule': 'error',   // add this
   },
 },
 ```

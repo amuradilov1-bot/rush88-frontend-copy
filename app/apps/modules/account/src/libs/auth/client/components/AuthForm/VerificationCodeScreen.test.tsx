@@ -17,7 +17,7 @@ Object.defineProperty(document, 'elementFromPoint', {
 
 const mockRestart = jest.fn();
 
-jest.mock('@rush88/hooks', () => ({
+jest.mock('@casino/hooks', () => ({
   useCountdown: jest.fn(() => ({
     seconds: 59,
     isFinished: false,
@@ -28,8 +28,8 @@ jest.mock('@rush88/hooks', () => ({
 const mockIsValidPhoneNumber = jest.fn();
 const mockParsePhoneNumber = jest.fn();
 
-jest.mock('@rush88/utils', () => {
-  const actual = jest.requireActual('@rush88/utils');
+jest.mock('@casino/utils', () => {
+  const actual = jest.requireActual('@casino/utils');
   return {
     ...actual,
     isValidPhoneNumber: (...args: unknown[]) => mockIsValidPhoneNumber(...args),
@@ -120,7 +120,7 @@ describe('VerificationCodeScreen', () => {
     });
 
     it('shows resend link when countdown is finished', () => {
-      const { useCountdown } = jest.requireMock('@rush88/hooks');
+      const { useCountdown } = jest.requireMock('@casino/hooks');
       useCountdown.mockReturnValue({
         seconds: 0,
         isFinished: true,
@@ -141,7 +141,7 @@ describe('VerificationCodeScreen', () => {
       const user = userEvent.setup();
       const onResend = jest.fn();
 
-      const { useCountdown } = jest.requireMock('@rush88/hooks');
+      const { useCountdown } = jest.requireMock('@casino/hooks');
       useCountdown.mockReturnValue({
         seconds: 0,
         isFinished: true,

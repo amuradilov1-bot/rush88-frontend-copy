@@ -1,4 +1,4 @@
-# @rush88/ui
+# @casino/ui
 
 Shared UI component library powered by shadcn/ui components.
 
@@ -12,7 +12,7 @@ Shared UI component library powered by shadcn/ui components.
 ## Usage
 
 ```tsx
-import { Button } from '@rush88/ui';
+import { Button } from '@casino/ui';
 
 export function Example() {
   return <Button>Click me</Button>;

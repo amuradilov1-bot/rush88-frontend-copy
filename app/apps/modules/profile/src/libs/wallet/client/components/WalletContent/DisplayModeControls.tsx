@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { Switch, Select, cn, Text } from '@rush88/ui';
+import { Switch, Select, cn, Text } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
 import { DisplayMode, FiatCurrency } from '@/libs/wallet/shared/types';
 

@@ -1,10 +1,10 @@
 {
-  "name": "@rush88/account-e2e",
+  "name": "@casino/account-e2e",
   "version": "0.0.1",
   "private": true,
   "nx": {
     "implicitDependencies": [
-      "@rush88/account"
+      "@casino/account"
     ]
   }
 }

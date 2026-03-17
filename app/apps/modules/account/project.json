@@ -1,5 +1,5 @@
 {
-  "name": "@rush88/account",
+  "name": "@casino/account",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/modules/account/src",
   "projectType": "application",

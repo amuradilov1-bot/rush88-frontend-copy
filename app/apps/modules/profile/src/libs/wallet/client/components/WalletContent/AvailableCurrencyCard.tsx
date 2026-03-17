@@ -1,4 +1,4 @@
-import { SelectCard } from '@rush88/ui';
+import { SelectCard } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
 import { AvailableCurrency, CurrencyStatus } from '@/libs/wallet/shared/types';
 import { walletContentStyles } from './WalletContent.styles';

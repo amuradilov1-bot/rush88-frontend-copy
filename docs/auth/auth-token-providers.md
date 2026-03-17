@@ -55,13 +55,13 @@ Imagine tokens are like hotel room keys stored in a safe.
 
 ## Side-by-Side Comparison
 
-| Aspect | Server | Client |
-|--------|--------|--------|
-| **Where code runs** | Next.js server | User's browser |
-| **Can read cookies?** | Yes, directly | No (HttpOnly blocked) |
-| **How to get token** | `auth()` - instant | `getSession()` - network call |
-| **Speed** | Fast (no network) | Slower (HTTP request) |
-| **Provider** | `createServerTokenProvider()` → `{ provider, resetCache }` | `useClientTokenProvider()` |
+| Aspect                | Server                                                     | Client                        |
+| --------------------- | ---------------------------------------------------------- | ----------------------------- |
+| **Where code runs**   | Next.js server                                             | User's browser                |
+| **Can read cookies?** | Yes, directly                                              | No (HttpOnly blocked)         |
+| **How to get token**  | `auth()` - instant                                         | `getSession()` - network call |
+| **Speed**             | Fast (no network)                                          | Slower (HTTP request)         |
+| **Provider**          | `createServerTokenProvider()` → `{ provider, resetCache }` | `useClientTokenProvider()`    |
 
 ---
 
@@ -84,6 +84,7 @@ const session = await getSession(); // ❌ Makes unnecessary HTTP request
 ```
 
 On server, this would:
+
 1. Server makes HTTP request to itself
 2. That request reads the cookie
 3. Returns the session
@@ -107,13 +108,13 @@ They're fundamentally different paths. One provider can't serve both.
 
 ```tsx
 // app/dashboard/page.tsx (runs on server)
-import { auth } from '@/auth';
-import { authFetchWithRetry, createServerTokenProvider } from '@rush88/api';
+import { auth } from "@/auth";
+import { authFetchWithRetry, createServerTokenProvider } from "@casino/api";
 
 export default async function Dashboard() {
   // createServerTokenProvider returns { provider, resetCache }
   const { provider } = createServerTokenProvider({ auth });
-  const data = await authFetchWithRetry('/api/user', {
+  const data = await authFetchWithRetry("/api/user", {
     tokenProvider: provider,
     isServer: true,
   });
@@ -123,6 +124,7 @@ export default async function Dashboard() {
 ```
 
 **What happens:**
+
 1. `createServerTokenProvider` is called with `auth` function, returning `{ provider, resetCache }`
 2. When `authFetchWithRetry` needs a token, it calls `auth()`
 3. `auth()` reads the cookie directly from the request
@@ -131,16 +133,16 @@ export default async function Dashboard() {
 ### Client Component
 
 ```tsx
-'use client';
+"use client";
 // components/Profile.tsx (runs in browser)
-import { authFetchWithRetry, useClientTokenProvider } from '@rush88/api';
+import { authFetchWithRetry, useClientTokenProvider } from "@casino/api";
 
 export function Profile() {
   // useClientTokenProvider uses useSession() internally
   const tokenProvider = useClientTokenProvider();
 
   const fetchProfile = async () => {
-    const data = await authFetchWithRetry('/api/user', {
+    const data = await authFetchWithRetry("/api/user", {
       tokenProvider,
       isServer: false,
     });
@@ -151,6 +153,7 @@ export function Profile() {
 ```
 
 **What happens:**
+
 1. `useClientTokenProvider` hooks into React's SessionProvider
 2. SessionProvider already fetched session from `/api/auth/session`
 3. When token needed, it reads from React state (no new request)
@@ -195,13 +198,13 @@ type TokenProvider = {
 
 ## When to Use Which?
 
-| You're writing... | Use this provider |
-|-------------------|-------------------|
+| You're writing...                          | Use this provider                                          |
+| ------------------------------------------ | ---------------------------------------------------------- |
 | Server Component (`async function Page()`) | `const { provider } = createServerTokenProvider({ auth })` |
-| Server Action (`'use server'`) | `const { provider } = createServerTokenProvider({ auth })` |
-| Route Handler (`app/api/*/route.ts`) | `const { provider } = createServerTokenProvider({ auth })` |
-| Client Component (`'use client'`) | `useClientTokenProvider()` |
-| Non-React client code | `createClientTokenProvider()` |
+| Server Action (`'use server'`)             | `const { provider } = createServerTokenProvider({ auth })` |
+| Route Handler (`app/api/*/route.ts`)       | `const { provider } = createServerTokenProvider({ auth })` |
+| Client Component (`'use client'`)          | `useClientTokenProvider()`                                 |
+| Non-React client code                      | `createClientTokenProvider()`                              |
 
 ---
 
@@ -217,6 +220,7 @@ type TokenProvider = {
 One provider cannot do both because the underlying APIs (`auth()` vs `getSession()`) only work in their respective environments.
 
 **Think of it as:**
+
 - Same destination (get the token)
 - Different vehicles (server API vs client API)
 - Different roads (direct cookie vs HTTP request)

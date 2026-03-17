@@ -1,6 +1,6 @@
 'use client';
 
-import { cn, Form } from '@rush88/ui';
+import { cn, Form } from '@casino/ui';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
 
 import { VerificationButton } from './VerificationButton';

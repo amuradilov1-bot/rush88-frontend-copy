@@ -10,8 +10,8 @@ import {
   sendOtp,
   API_ERROR_CODES,
   verifyCode,
-} from '@rush88/api';
-import { AUTH_ROUTES } from '@rush88/utils';
+} from '@casino/api';
+import { AUTH_ROUTES, stripUrlPrefixes, withMinDuration } from '@casino/utils';
 import { UseFormReturn } from 'react-hook-form';
 import { AuthFlowState, AuthMode, AuthSigningProcessMethod } from '../types';
 import { AuthSchema } from '../schemas/auth.schema';
@@ -101,21 +101,27 @@ export const useAuthOperations = ({
   const handleSignUpFlow = useCallback(
     async (values: AuthSchema) => {
       setFlowState(AuthFlowState.registering);
-      const authData = await register({
-        email: loginMethod === AuthLoginMethod.email ? values.email : undefined,
-        phone: loginMethod === AuthLoginMethod.phone ? values.phone : undefined,
-        password: values.password || '',
-      });
+      const authData = await withMinDuration(() =>
+        register({
+          email:
+            loginMethod === AuthLoginMethod.email ? values.email : undefined,
+          phone:
+            loginMethod === AuthLoginMethod.phone ? values.phone : undefined,
+          password: values.password || '',
+        }),
+      );
       setRegistrationAuthData(authData);
 
       setFlowState(AuthFlowState.sending_code);
       const contactValue = getContactValue(loginMethod, values) || sentTo || '';
-      await sendCode(contactValue, loginMethod, {
-        tokenProvider: {
-          getAccessToken: async () => authData?.auth.access_token ?? null,
-          getRefreshToken: async () => authData?.auth.refresh_token ?? null,
-        },
-      });
+      await withMinDuration(() =>
+        sendCode(contactValue, loginMethod, {
+          tokenProvider: {
+            getAccessToken: async () => authData?.auth.access_token ?? null,
+            getRefreshToken: async () => authData?.auth.refresh_token ?? null,
+          },
+        }),
+      );
 
       setSentTo(contactValue);
       setFlowState(AuthFlowState.form);
@@ -145,7 +151,9 @@ export const useAuthOperations = ({
       contactType: ReturnType<typeof getOtpSendType>,
     ) => {
       setFlowState(AuthFlowState.sending_code);
-      await sendOtp(contactValue || sentTo || '', contactType);
+      await withMinDuration(() =>
+        sendOtp(contactValue || sentTo || '', contactType),
+      );
       setSentTo(contactValue);
       setFlowState(AuthFlowState.form);
     },
@@ -200,7 +208,10 @@ export const useAuthOperations = ({
   const handleBack = useCallback(() => {
     resetFlow();
     clearSentTo(
-      mode === AuthMode.signIn ? AUTH_ROUTES.LOGIN : AUTH_ROUTES.REGISTER,
+      stripUrlPrefixes(
+        mode === AuthMode.signIn ? AUTH_ROUTES.LOGIN : AUTH_ROUTES.REGISTER,
+        1,
+      ),
     );
   }, [resetFlow, clearSentTo, mode]);
 
@@ -213,12 +224,14 @@ export const useAuthOperations = ({
       setFlowState(AuthFlowState.verifying_registration);
       const accessToken = registrationAuthData?.auth.access_token;
       const refreshToken = registrationAuthData?.auth.refresh_token;
-      await verifyCode(contactValue || sentTo || '', code, contactType, {
-        tokenProvider: {
-          getAccessToken: async () => accessToken ?? null,
-          getRefreshToken: async () => refreshToken ?? null,
-        },
-      });
+      await withMinDuration(() =>
+        verifyCode(contactValue || sentTo || '', code, contactType, {
+          tokenProvider: {
+            getAccessToken: async () => accessToken ?? null,
+            getRefreshToken: async () => refreshToken ?? null,
+          },
+        }),
+      );
 
       setFlowState(AuthFlowState.signing_in);
       const success = await performSignIn({
@@ -294,14 +307,16 @@ export const useAuthOperations = ({
       if (mode === AuthMode.signUp && registrationAuthData) {
         const accessToken = registrationAuthData.auth.access_token;
         const refreshToken = registrationAuthData.auth.refresh_token;
-        await sendCode(contactValue, loginMethod, {
-          tokenProvider: {
-            getAccessToken: async () => accessToken ?? null,
-            getRefreshToken: async () => refreshToken ?? null,
-          },
-        });
+        await withMinDuration(() =>
+          sendCode(contactValue, loginMethod, {
+            tokenProvider: {
+              getAccessToken: async () => accessToken ?? null,
+              getRefreshToken: async () => refreshToken ?? null,
+            },
+          }),
+        );
       } else {
-        await sendOtp(contactValue || '', contactType);
+        await withMinDuration(() => sendOtp(contactValue || '', contactType));
       }
     } catch (error) {
       setFlowState(AuthFlowState.form);

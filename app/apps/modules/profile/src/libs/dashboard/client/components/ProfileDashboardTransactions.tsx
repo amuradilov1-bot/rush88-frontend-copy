@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Table } from '@rush88/ui';
+import { Button, Table } from '@casino/ui';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Transaction } from '../../shared';

@@ -1,7 +1,7 @@
 'use client';
 
-import { useScrollOverflow } from '@rush88/hooks';
-import { cn } from '@rush88/ui';
+import { useScrollOverflow } from '@casino/hooks';
+import { cn } from '@casino/ui';
 
 export const ScrollOverflowContainer = ({
   children,

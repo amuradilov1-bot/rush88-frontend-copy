@@ -1,6 +1,6 @@
 'use client';
 
-import { Spinner, Text, cn } from '@rush88/ui';
+import { Spinner, Text, cn } from '@casino/ui';
 
 import { AuthFormTexts, AuthFormTheme } from './types';
 import { VerificationLayout } from './VerificationLayout';

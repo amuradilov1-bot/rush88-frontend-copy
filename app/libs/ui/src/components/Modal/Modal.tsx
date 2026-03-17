@@ -1,11 +1,15 @@
 'use client';
 
 import { useCallback, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useIsMounted } from '@casino/hooks';
 import { Button } from '../Button';
 import { Close } from '../../icons';
 import { cn } from '../../utils';
 import {
   modalContainer,
+  modalCenterWrapper,
   modalOverlay,
   modalWindow,
   modalTitle,
@@ -47,6 +51,8 @@ export const Modal = ({
   closeOnOverlayClick = true,
   'data-testid': dataTestId,
 }: ModalProps) => {
+  const mounted = useIsMounted();
+
   const handleOnClose = useCallback(() => {
     onClose(false);
   }, [onClose]);
@@ -68,47 +74,64 @@ export const Modal = ({
     };
   }, [closeOnOverlayClick, handleOnClose, isVisible]);
 
-  return (
-    <div
-      data-state={isVisible ? 'open' : 'closed'}
-      className={cn(modalContainer({ className }))}
-      data-testid={dataTestId}
-    >
-      <div
-        className={modalOverlay()}
-        onClick={closeOnOverlayClick ? handleOnClose : undefined}
-      ></div>
-      <div
-        data-state={isVisible ? 'open' : 'closed'}
-        className={cn(modalWindow(), windowClassName)}
-        onClick={event => event.stopPropagation()}
-      >
-        {showOnlyChildren ? (
-          children
-        ) : (
-          <>
-            <Button
-              onClick={handleOnClose}
-              variant="tertiary"
-              className={cn(modalCloseButton({ variant }))}
+  if (!mounted) {
+    return null;
+  }
+
+  return createPortal(
+    <AnimatePresence>
+      {isVisible && (
+        <div
+          className={cn(modalContainer({ className }))}
+          data-testid={dataTestId}
+        >
+          <div className={modalCenterWrapper()}>
+            <motion.div
+              className={modalOverlay()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={closeOnOverlayClick ? handleOnClose : undefined}
+            />
+            <motion.div
+              className={cn(modalWindow(), windowClassName)}
+              initial={{ opacity: 0, scale: 0.75 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.75 }}
+              transition={{ duration: 0.2, ease: 'easeIn' }}
+              onClick={event => event.stopPropagation()}
             >
-              <Close />
-            </Button>
-            {title && (
-              <div
-                className={cn(
-                  modalTitle(),
-                  titleClassName,
-                  !children && 'mb-0 sm:mb-0',
-                )}
-              >
-                {title}
-              </div>
-            )}
-            {children && children}
-          </>
-        )}
-      </div>
-    </div>
+              {showOnlyChildren ? (
+                children
+              ) : (
+                <>
+                  <Button
+                    onClick={handleOnClose}
+                    variant="tertiary"
+                    className={cn(modalCloseButton({ variant }))}
+                  >
+                    <Close />
+                  </Button>
+                  {title && (
+                    <div
+                      className={cn(
+                        modalTitle(),
+                        titleClassName,
+                        !children && 'mb-0 sm:mb-0',
+                      )}
+                    >
+                      {title}
+                    </div>
+                  )}
+                  {children && children}
+                </>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body,
   );
 };

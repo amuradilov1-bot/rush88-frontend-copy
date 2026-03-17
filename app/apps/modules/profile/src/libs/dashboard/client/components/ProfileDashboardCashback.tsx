@@ -1,6 +1,6 @@
 'use client';
 
-import { StatisticTile, Text } from '@rush88/ui';
+import { StatisticTile, Text } from '@casino/ui';
 import Image from 'next/image';
 import ProfileDashboardInfoBlock from './ProfileDashboardInfoBlock';
 

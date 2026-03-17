@@ -1,4 +1,4 @@
-import { AuthLoginMethod } from '@rush88/api';
+import { AuthLoginMethod } from '@casino/api';
 import {
   AuthFormValidationMessages,
   AuthMode,

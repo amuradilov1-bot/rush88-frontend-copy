@@ -1,4 +1,4 @@
-import { Separator, Text } from '@rush88/ui';
+import { Separator, Text } from '@casino/ui';
 
 export const CurrencyGroup = ({
   label,
@@ -16,7 +16,7 @@ export const CurrencyGroup = ({
       </Text>
       {withSeparator && <Separator className="flex-1" />}
     </div>
-    <div className="grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-4 lg:gap-4">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-2 max-[440px]:grid-cols-1 lg:grid-cols-4 lg:gap-4">
       {children}
     </div>
   </section>

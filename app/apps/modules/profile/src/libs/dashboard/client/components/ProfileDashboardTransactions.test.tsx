@@ -9,7 +9,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   Button: ({ children, ...props }: any) => (
     <button {...props}>{children}</button>
   ),

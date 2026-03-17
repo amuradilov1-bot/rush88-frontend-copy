@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 
-import type { MobileSidemenuLabels } from '@rush88/ui';
+import type { MobileSidemenuLabels } from '@casino/ui';
 
 import {
   AffilateIcon,
@@ -42,7 +42,7 @@ import {
   TournamentsIcon,
   VIPLevels,
   XIcon,
-} from '@rush88/ui';
+} from '@casino/ui';
 
 /**
  * TODO: Replace placeholder routes & URLs with backend/router config.
@@ -50,7 +50,7 @@ import {
  */
 
 export const useMobileSidemenuData = () => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('shell');
 
   const mobileSidemenuMenuItems = [
     {

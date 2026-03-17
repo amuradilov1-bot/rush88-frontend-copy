@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import { toast } from '@rush88/ui';
+import { toast } from '@casino/ui';
 import { WalletContent } from './WalletContent';
 
 jest.mock('react-i18next', () => ({
@@ -15,7 +15,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   cn: (...classes: (string | boolean | undefined)[]) =>
     classes.filter(Boolean).join(' '),
   WarningIcon: () => null,
@@ -149,7 +149,7 @@ jest.mock('framer-motion', () => ({
   },
 }));
 
-jest.mock('@rush88/utils', () => ({
+jest.mock('@casino/utils', () => ({
   formatNumber: () => 'formatted',
 }));
 

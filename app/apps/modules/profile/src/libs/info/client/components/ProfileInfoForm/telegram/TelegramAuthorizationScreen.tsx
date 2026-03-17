@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Text } from '@rush88/ui';
+import { Button, Text } from '@casino/ui';
 import { useCommunicationModal } from '../CommunicationModalContext';
 import { useTranslation } from 'react-i18next';
 

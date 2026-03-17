@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Telegram, Form } from '@rush88/ui';
-import type { ModalProps } from '@rush88/ui';
+import { Telegram, Form } from '@casino/ui';
+import type { ModalProps } from '@casino/ui';
 import { InfoModal } from '../../InfoModal';
 import { TelegramBindForm } from './TelegramBindForm';
 import { TelegramAuthorizationScreen } from './TelegramAuthorizationScreen';

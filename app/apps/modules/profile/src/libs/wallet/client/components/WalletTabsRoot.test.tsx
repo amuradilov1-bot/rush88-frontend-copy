@@ -8,7 +8,7 @@ import { DEFAULT_WALLET_TAB } from '@/libs/wallet/shared';
 
 jest.mock('next/navigation', () => ({ usePathname: jest.fn() }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   Tabs: ({ value, children }: { value: string; children: React.ReactNode }) => (
     <div data-testid="tabs" data-value={value}>
       {children}

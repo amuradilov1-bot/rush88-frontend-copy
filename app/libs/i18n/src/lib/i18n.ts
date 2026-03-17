@@ -2,7 +2,7 @@ import { createInstance, type i18n } from 'i18next';
 import { initReactI18next } from 'react-i18next/initReactI18next';
 import resourcesToBackend from 'i18next-resources-to-backend';
 import { defaultNS, fallbackLng, languages } from './settings';
-import { isServer } from '@rush88/utils';
+import { isServer } from '@casino/utils';
 
 const runsOnServerSide = isServer();
 

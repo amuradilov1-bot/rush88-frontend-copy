@@ -21,7 +21,7 @@ import {
   createQueryHook,
   createMutationHook,
   createSimpleMutationHook,
-} from '@rush88/api';
+} from '@casino/api';
 
 // GET endpoint
 export const getResource = createSimpleEndpoint<Resource>(

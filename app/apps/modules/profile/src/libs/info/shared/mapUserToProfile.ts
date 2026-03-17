@@ -1,5 +1,5 @@
-import type { User, CountryOption } from '@rush88/api';
-import { parseDate } from '@rush88/api';
+import type { User, CountryOption } from '@casino/api';
+import { parseDate } from '@casino/api';
 import type { ProfileInfoSchema } from './profileInfoSchema';
 
 export const mapUserToProfile = (

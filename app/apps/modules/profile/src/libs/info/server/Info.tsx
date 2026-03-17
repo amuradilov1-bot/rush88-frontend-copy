@@ -8,11 +8,11 @@ import {
   getQueryClient,
   getUser,
   getCities,
-} from '@rush88/api';
+} from '@casino/api';
 import { auth } from '@/auth';
 import { mapUserToProfile, mapUserToUserInfo } from '../shared';
 import { ProfileInfoError } from '../client/components';
-import { toTitleCase } from '@rush88/utils';
+import { toTitleCase } from '@casino/utils';
 
 export const Info = async () => {
   const queryClient = getQueryClient();

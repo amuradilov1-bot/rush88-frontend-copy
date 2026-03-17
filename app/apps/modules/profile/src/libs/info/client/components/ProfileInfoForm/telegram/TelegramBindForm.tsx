@@ -1,6 +1,6 @@
 'use client';
 
-import { Form } from '@rush88/ui';
+import { Form } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
 import type { BindTelegramSchema } from './bindTelegramSchema';
 import { BindDetailsForm } from '../BindDetailsForm';

@@ -18,7 +18,7 @@ jest.mock('./ProfileDashboardInfoBlock', () => ({
   ),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   StatisticTile: ({
     title,
     description,

@@ -1,6 +1,6 @@
 'use client';
 
-import { Tabs, TabsList, TabsTrigger } from '@rush88/ui';
+import { Tabs, TabsList, TabsTrigger } from '@casino/ui';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
 import { PROFILE_ROUTES } from '@/libs/common/shared/routes';

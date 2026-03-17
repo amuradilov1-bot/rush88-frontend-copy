@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@rush88/ui';
+import { Button } from '@casino/ui';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import NoAvatar from 'public/images/no-avatar.png';

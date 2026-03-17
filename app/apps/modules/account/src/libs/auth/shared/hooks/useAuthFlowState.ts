@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
-import type { AuthResponse } from '@rush88/api';
-import { useStateWithSessionStorage } from '@rush88/hooks';
+import type { AuthResponse } from '@casino/api';
+import { useStateWithSessionStorage } from '@casino/hooks';
 import { AuthFlowState } from '../types/AuthFlowState';
 
 const REGISTRATION_AUTH_DATA_KEY = 'registrationAuthData';

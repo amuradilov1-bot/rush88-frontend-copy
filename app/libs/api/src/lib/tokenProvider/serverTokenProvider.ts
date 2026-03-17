@@ -1,4 +1,4 @@
-// Note: auth() must be passed in to avoid circular dependency with @rush88/auth
+// Note: auth() must be passed in to avoid circular dependency with @casino/auth
 // Each app has its own auth() instance from NextAuth setup
 
 import type { TokenProvider } from './types';

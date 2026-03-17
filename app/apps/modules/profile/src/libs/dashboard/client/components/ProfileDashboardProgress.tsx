@@ -2,9 +2,9 @@
 
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { useIsDesktop } from '@rush88/hooks';
+import { useIsDesktop } from '@casino/hooks';
 import { UserRank, getRankTheme } from '../../shared';
-import { Text } from '@rush88/ui';
+import { Text } from '@casino/ui';
 
 type SegmentProgressProps = {
   userName: string;

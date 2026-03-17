@@ -1,4 +1,4 @@
-# @rush88/error-handling
+# @casino/error-handling
 
 i18n-powered error translation for API errors.
 

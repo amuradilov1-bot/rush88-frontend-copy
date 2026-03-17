@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, cn, UnverifiedIcon, VerifiedIcon } from '@rush88/ui';
-import type { ButtonProps } from '@rush88/ui';
+import { Button, cn, UnverifiedIcon, VerifiedIcon } from '@casino/ui';
+import type { ButtonProps } from '@casino/ui';
 
 type VerificationButtonProps = {
   isVerified: boolean;

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { AuthLoginMethod } from '@rush88/api';
-import { getRequiredPasswordValidator } from '@rush88/utils';
+import { AuthLoginMethod } from '@casino/api';
+import { getRequiredPasswordValidator } from '@casino/utils';
 import { AuthFormValidationMessages } from '../types';
 import {
   getRequiredEmailValidator,

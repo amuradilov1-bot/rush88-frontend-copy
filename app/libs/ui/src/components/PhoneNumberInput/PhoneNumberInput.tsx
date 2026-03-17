@@ -8,7 +8,7 @@ import {
   PHONE_COUNTRIES,
   type PhoneCountry,
   type PhoneCountryCode,
-} from '@rush88/constants';
+} from '@casino/constants';
 
 type PhoneNumberInputProps = {
   value: string | null;
@@ -28,10 +28,12 @@ export const PhoneNumberInput = ({
   'data-testid': dataTestId,
 }: PhoneNumberInputProps) => {
   const [isPopoverVisible, setIsPopoverVisible] = useState(false);
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('shell');
 
   const selectedCountry = useMemo(
-    () => PHONE_COUNTRIES.find(c => c.code === countryCode) ?? null,
+    () =>
+      PHONE_COUNTRIES.find(c => c.code === countryCode) ??
+      PHONE_COUNTRIES.find(c => c.code === 'US'),
     [countryCode],
   );
 

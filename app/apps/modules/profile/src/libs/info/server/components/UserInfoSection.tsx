@@ -1,4 +1,4 @@
-import { Text } from '@rush88/ui';
+import { Text } from '@casino/ui';
 import { getTranslation } from '@/libs/i18n';
 import { UserInfoForms } from '../../client/components';
 import type { UserInfoSchema } from '../../shared';

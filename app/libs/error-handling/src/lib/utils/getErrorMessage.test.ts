@@ -1,4 +1,4 @@
-import { ApiError } from '@rush88/api';
+import { ApiError } from '@casino/api';
 import { getErrorMessage } from './getErrorMessage';
 
 const mockT = ((key: string, opts?: Record<string, unknown>) => {

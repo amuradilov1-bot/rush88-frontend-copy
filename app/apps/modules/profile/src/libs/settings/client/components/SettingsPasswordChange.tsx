@@ -3,12 +3,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
-import { Form, Input } from '@rush88/ui';
+import { Form, Input } from '@casino/ui';
 import {
   updatePassword,
   createClientTokenProvider,
   isApiError,
-} from '@rush88/api';
+} from '@casino/api';
 import {
   passwordChangeSchema,
   PasswordChangeSchema,

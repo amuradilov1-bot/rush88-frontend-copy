@@ -1,5 +1,5 @@
-import { SelectCard } from '@rush88/ui';
-import { formatNumber } from '@rush88/utils';
+import { SelectCard } from '@casino/ui';
+import { formatNumber } from '@casino/utils';
 import { useTranslation } from 'react-i18next';
 import {
   ActiveCurrency,

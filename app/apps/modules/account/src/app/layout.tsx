@@ -1,6 +1,7 @@
 import { auth } from '@/auth';
-import { BaseRootLayout } from '@rush88/layouts';
-import { montserrat } from '@rush88/ui/fonts';
+import { getTranslation } from '@/libs/i18n';
+import { BaseRootLayout } from '@casino/layouts';
+import { montserrat } from '@casino/ui/fonts';
 import './global.css';
 
 export const metadata = {
@@ -13,10 +14,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth();
+  const [session, { lng }] = await Promise.all([auth(), getTranslation()]);
 
   return (
-    <html lang="en" className={montserrat.className}>
+    <html lang={lng} className={montserrat.className}>
       <body>
         <BaseRootLayout session={session}>{children}</BaseRootLayout>
       </body>

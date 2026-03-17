@@ -1,7 +1,7 @@
-import { Text } from '@rush88/ui';
+import { Text } from '@casino/ui';
 import { ProfileInfoForm } from '../../client/components';
 import type { ProfileInfoSchema } from '../../shared';
-import type { CountryOption, CityOption } from '@rush88/api';
+import type { CountryOption, CityOption } from '@casino/api';
 import { getTranslation } from '@/libs/i18n';
 
 type ProfileInfoSectionProps = {

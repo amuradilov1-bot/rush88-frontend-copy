@@ -9,7 +9,7 @@ const swcJestConfig = JSON.parse(
 swcJestConfig.swcrc = false;
 
 module.exports = {
-  displayName: '@rush88/auth',
+  displayName: '@casino/auth',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
   transform: {

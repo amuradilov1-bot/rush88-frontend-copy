@@ -1,7 +1,7 @@
 'use client';
 
-import { Form, WhatsApp } from '@rush88/ui';
-import type { ModalProps } from '@rush88/ui';
+import { Form, WhatsApp } from '@casino/ui';
+import type { ModalProps } from '@casino/ui';
 import { InfoModal } from '../../InfoModal';
 import {
   type CommunicationBindStepType,

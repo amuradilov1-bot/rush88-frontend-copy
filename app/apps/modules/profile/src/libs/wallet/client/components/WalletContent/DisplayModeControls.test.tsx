@@ -43,7 +43,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   cn: (...args: unknown[]) => args.filter(Boolean).join(' '),
   Switch: ({
     checked,

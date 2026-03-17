@@ -47,7 +47,7 @@ export const Deposit = ({
   onBuyCryptoClick,
   onWalletSettingsClick,
 }: DepositProps) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('shell');
 
   const createFlag = (countryCode: string, label: string) => (
     <ReactCountryFlag

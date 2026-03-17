@@ -6,15 +6,15 @@ import Image from 'next/image';
 import logoSrc from '../../public/images/logo.svg';
 import giftIconSrc from '../../public/images/gift-icon.png';
 
-import { Header, Toggle, Button } from '@rush88/ui';
-import { BTCIcon, Deposit, DropdownIcon, AddIcon } from '@rush88/ui';
+import { Header, Toggle, Button } from '@casino/ui';
+import { BTCIcon, Deposit, DropdownIcon, AddIcon } from '@casino/ui';
 import {
   HeaderHamburgerIcon,
   NotificationIcon,
   SearchIcon,
   HeaderSidemenuButton,
 } from '../../icons';
-import type { DepositProps } from '@rush88/ui';
+import type { DepositProps } from '@casino/ui';
 
 import {
   signInOutButtonWrapper,
@@ -26,7 +26,7 @@ import {
   depositWrapSpacer,
   giftNotificationWrapper,
 } from './Rush88Header.styles';
-import Link from 'next/link';
+import { AUTH_ROUTES } from '@casino/utils';
 
 export type Rush88HeaderProps = {
   isAuthenticated?: boolean;
@@ -92,18 +92,16 @@ export const Rush88Header = ({
 
       {!isAuthenticated && (
         <div className={signInOutButtonWrapper}>
-          {/* TODO: Add proper link from some routes config file */}
-          <Link href="/account/login">
+          <a href={AUTH_ROUTES.LOGIN}>
             <Button variant="primary" vector>
               {t('header.signin')}
             </Button>
-          </Link>
-          {/* TODO: Add proper link from some routes config file */}
-          <Link href="/account/register">
+          </a>
+          <a href={AUTH_ROUTES.REGISTER}>
             <Button variant="secondary" vector>
               {t('header.signup')}
             </Button>
-          </Link>
+          </a>
         </div>
       )}
 

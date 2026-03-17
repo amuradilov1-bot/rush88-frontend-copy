@@ -45,7 +45,6 @@ export const CircleIcon = (props: React.ComponentProps<"svg">) => {
 - Use the **defined theme** for colors, font sizes, and other design tokens.
 - Plain text values should **never** be used directly.
 - Ensure components are **reusable**:
-
   - Props like `onChange`, `value`, etc., must be supported.
   - If mocking behavior, use `TODO:` comments to mark it in the code.
 
@@ -86,7 +85,7 @@ button.styles.ts     -> styles
 #### Import
 
 ```ts
-import { cn } from "@rush88/ui";
+import { cn } from "@casino/ui";
 ```
 
 #### Usage
@@ -103,7 +102,7 @@ export function Card({ className, ...props }: { className?: string }) {
 
 ```tsx
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@rush88/ui";
+import { cn } from "@casino/ui";
 
 const buttonVariants = cva("inline-flex items-center justify-center", {
   variants: {
@@ -253,12 +252,10 @@ export const Button = ({ children }) => {
 2. **Branch naming**
    Each JIRA ticket corresponds to **one GitLab branch**.
    Branch names must include the JIRA task key:
-
    - Feature: `feature/RUSH-142-login-form`
    - Bugfix: `bugfix/RUSH-21-login-fix`
 
 3. **Merge request rules**
-
    - Include the **JIRA task key** in the MR title: `RUSH-142 Login form`
    - Add a **short description** explaining the changes for the reviewer.
 
@@ -327,6 +324,7 @@ interface User {
 ### Examples
 
 **1. Basic interactive elements**
+
 ```tsx
 // Button — data-testid passed directly (component spreads all HTML props)
 <Button data-testid="deposit-submit-button">Deposit</Button>
@@ -339,6 +337,7 @@ interface User {
 ```
 
 **2. Structural / assertion targets**
+
 ```tsx
 <p data-testid="deposit-error-message" className="text-error">
   {errorMessage}
@@ -350,14 +349,15 @@ interface User {
 ```
 
 **3. Reusable component — forwarding `data-testid`**
+
 ```tsx
 // Component definition
 type SelectCardProps = {
   label: string;
-  'data-testid'?: string;
+  "data-testid"?: string;
 };
 
-function SelectCard({ label, 'data-testid': testId }: SelectCardProps) {
+function SelectCard({ label, "data-testid": testId }: SelectCardProps) {
   return (
     <button data-testid={testId} className="...">
       {label}
@@ -366,15 +366,16 @@ function SelectCard({ label, 'data-testid': testId }: SelectCardProps) {
 }
 
 // Caller overrides the testid
-<SelectCard label="Bitcoin" data-testid="crypto-bitcoin-card" />
+<SelectCard label="Bitcoin" data-testid="crypto-bitcoin-card" />;
 ```
 
 **4. Using in a Playwright e2e test**
+
 ```ts
 // Locate by testid
-await page.getByTestId('deposit-submit-button').click();
-await expect(page.getByTestId('deposit-error-message')).toBeVisible();
-await expect(page.getByTestId('deposit-modal')).toBeVisible();
+await page.getByTestId("deposit-submit-button").click();
+await expect(page.getByTestId("deposit-error-message")).toBeVisible();
+await expect(page.getByTestId("deposit-modal")).toBeVisible();
 ```
 
 ---

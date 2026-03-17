@@ -39,6 +39,9 @@
   "references": [
     {
       "path": "../constants/tsconfig.lib.json"
+    },
+    {
+      "path": "../hooks/tsconfig.lib.json"
     }
   ]
 }

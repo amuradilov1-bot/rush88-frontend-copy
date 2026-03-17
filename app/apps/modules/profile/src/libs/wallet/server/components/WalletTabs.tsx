@@ -1,4 +1,4 @@
-import { TabsList } from '@rush88/ui';
+import { TabsList } from '@casino/ui';
 import { getTranslation } from '@/libs/i18n';
 import { DepositButton } from './DepositButton';
 import { WalletTabItem } from './WalletTabItem';

@@ -2,7 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import ProfileDashboardInfoBlock from './ProfileDashboardInfoBlock';
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   Text: ({ children }: any) => <span>{children}</span>,
 }));
 
