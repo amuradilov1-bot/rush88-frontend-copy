@@ -1,0 +1,11 @@
+{
+  "title": "Cooling Off",
+  "selectPeriod": "Select period",
+  "blockingWarning": "Blocking means you will not be able to access the site for the selected period.",
+  "confirm": "Confirm",
+  "periods": {
+    "sixHours": "6 hours",
+    "oneDay": "1 day",
+    "threeDays": "3 days"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Afkoelperiode",
+  "selectPeriod": "Selecteer periode",
+  "blockingWarning": "Blokkeren betekent dat u de site niet kunt bezoeken voor de geselecteerde periode.",
+  "confirm": "Bevestigen",
+  "periods": {
+    "sixHours": "6 uur",
+    "oneDay": "1 dag",
+    "threeDays": "3 dagen"
+  }
+}
