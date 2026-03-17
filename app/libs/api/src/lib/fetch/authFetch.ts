@@ -1,5 +1,5 @@
-import type { AuthTokens } from '@rush88/shared-types';
-import { AUTH_ROUTES, getOriginFromHeaders } from '@rush88/utils';
+import type { AuthTokens } from '@casino/shared-types';
+import { AUTH_ROUTES, getOriginFromHeaders } from '@casino/utils';
 import { refreshAccessToken } from '../queries';
 import { isApiError } from '../errors';
 import { fetchWrapper } from './fetchWrapper';

@@ -1,7 +1,7 @@
 'use client';
 
-import { Modal } from '@rush88/ui';
-import type { ModalProps } from '@rush88/ui';
+import { Modal } from '@casino/ui';
+import type { ModalProps } from '@casino/ui';
 
 import { InfoModalTitle } from './InfoModalTitle';
 

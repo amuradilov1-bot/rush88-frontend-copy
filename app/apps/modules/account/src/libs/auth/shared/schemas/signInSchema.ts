@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AuthLoginMethod } from '@rush88/api';
+import { AuthLoginMethod } from '@casino/api';
 import { AuthFormValidationMessages, AuthSigningProcessMethod } from '../types';
 import {
   getEmailSchema,

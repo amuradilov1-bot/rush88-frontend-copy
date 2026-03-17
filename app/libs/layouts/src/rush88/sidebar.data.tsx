@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
 // it relies on importing from the app package which has the correct path alias configured
 // TODO: Think for better solution to fix this problem
 import { getTranslation } from '@/libs/i18n';
-import { SidebarPromo, SidebarPromoAlt, type MenuItem } from '@rush88/ui';
+import { SidebarPromo, SidebarPromoAlt, type MenuItem } from '@casino/ui';
 
 import {
   AffilateIcon,

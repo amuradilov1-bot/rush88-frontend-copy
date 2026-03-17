@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { StatisticTile } from '@rush88/ui';
+import { StatisticTile } from '@casino/ui';
 
 import SlotIcon from 'public/images/slot-icon.svg';
 import CoinIcon from 'public/images/coin-icon.svg';

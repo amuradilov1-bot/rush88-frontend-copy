@@ -329,7 +329,7 @@ The i18n router middleware sets the `x-next-i18n-router-locale` header on every 
 1. Import the data object(s) from their source package
 
    ```typescript
-   import { errorsEn, errorsNl } from "@rush88/error-handling";
+   import { errorsEn, errorsNl } from "@casino/error-handling";
    ```
 
 2. Add the namespace to `additionalBundles` in `createAppI18n` config

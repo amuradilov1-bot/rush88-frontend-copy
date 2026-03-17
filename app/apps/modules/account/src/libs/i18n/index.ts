@@ -1,5 +1,5 @@
 import { createAppI18n } from '@casino/i18n';
-import { errorsEn, errorsNl } from '@rush88/error-handling';
+import { errorsEn, errorsNl } from '@casino/error-handling';
 
 export const { getTranslation, TranslationsProvider, initTranslations } =
   createAppI18n({

@@ -1,6 +1,6 @@
 'use client';
 import { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from 'react';
-import { KEYBOARD_KEYS } from '@rush88/constants';
+import { KEYBOARD_KEYS } from '@casino/constants';
 import { cn } from '../../utils';
 import {
   selectCardVariants,

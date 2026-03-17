@@ -1,7 +1,7 @@
 'use client';
 
-import { Form, PostOffice } from '@rush88/ui';
-import type { ModalProps } from '@rush88/ui';
+import { Form, PostOffice } from '@casino/ui';
+import type { ModalProps } from '@casino/ui';
 import { InfoModal } from '../../InfoModal';
 import {
   type CommunicationBindStepType,

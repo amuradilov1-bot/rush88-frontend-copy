@@ -16,7 +16,7 @@ jest.mock('next/link', () => {
   return MockLink;
 });
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   StatisticTile: ({ title, description, rightPart }: any) => (
     <div>
       <div>{title}</div>

@@ -1,6 +1,6 @@
 import { auth } from '@/auth';
 import { TranslationsProvider } from '@/libs/i18n';
-import { AppShell } from '@rush88/layouts';
+import { AppShell } from '@casino/layouts';
 
 export default async function Layout({
   children,

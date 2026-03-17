@@ -27,7 +27,7 @@ jest.mock('../../client/components', () => ({
   ),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   TabsList: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),

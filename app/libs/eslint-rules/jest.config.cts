@@ -6,7 +6,7 @@ const swcJestConfig = JSON.parse(
 swcJestConfig.swcrc = false;
 
 module.exports = {
-  displayName: '@rush88/eslint-rules',
+  displayName: '@casino/eslint-rules',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
   transform: {

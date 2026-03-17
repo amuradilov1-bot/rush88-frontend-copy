@@ -1,4 +1,4 @@
-# @rush88/hooks
+# @casino/hooks
 
 Shared hooks for Rush88 applications.
 
@@ -7,7 +7,7 @@ Shared hooks for Rush88 applications.
 This is an internal library. Import directly via the path alias:
 
 ```ts
-import { useCountdown } from '@rush88/hooks';
+import { useCountdown } from '@casino/hooks';
 ```
 
 ## Running unit tests

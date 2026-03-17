@@ -1,14 +1,16 @@
 'use server';
 
-import { logout, createServerTokenProvider } from '@rush88/api';
-import { AUTH_ROUTES } from '@rush88/utils';
+import { logout, createServerTokenProvider } from '@casino/api';
+import { AUTH_ROUTES, withMinDuration } from '@casino/utils';
 import { auth, signOut } from '@/auth';
 
 export async function logoutAction() {
   const { provider } = createServerTokenProvider({ auth });
 
   try {
-    await logout({ tokenProvider: provider, isServer: true });
+    await withMinDuration(() =>
+      logout({ tokenProvider: provider, isServer: true }),
+    );
   } catch (error) {
     // TODO: Add logging service here
   }

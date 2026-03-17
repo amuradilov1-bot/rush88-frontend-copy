@@ -6,7 +6,7 @@ import {
   CardDecoratorInn,
   CardDecoratorOut,
   Text,
-} from '@rush88/ui';
+} from '@casino/ui';
 import Image from 'next/image';
 
 import GreenStone from 'public/images/green-stone.avif';

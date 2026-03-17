@@ -1,4 +1,4 @@
-import { Button, cn } from '@rush88/ui';
+import { Button, cn } from '@casino/ui';
 import { SocialLogin } from './types';
 
 type SocialLoginGridProps = {

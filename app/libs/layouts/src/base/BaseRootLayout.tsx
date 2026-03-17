@@ -1,5 +1,5 @@
 import type { Session } from 'next-auth';
-import { QueryProvider } from '@rush88/api';
+import { QueryProvider } from '@casino/api';
 import { SessionProvider } from 'next-auth/react';
 
 export const BaseRootLayout = ({

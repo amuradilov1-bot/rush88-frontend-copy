@@ -1,4 +1,4 @@
-import { Text, cn } from '@rush88/ui';
+import { Text, cn } from '@casino/ui';
 import { WalletOption } from './types';
 
 type WalletOptionsProps = {

@@ -1,4 +1,4 @@
-import { Text } from '@rush88/ui';
+import { Text } from '@casino/ui';
 
 export const CurrencySection = ({
   title,

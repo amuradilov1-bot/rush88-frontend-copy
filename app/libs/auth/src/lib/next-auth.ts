@@ -1,4 +1,4 @@
-import type { AuthTokens } from '@rush88/shared-types';
+import type { AuthTokens } from '@casino/shared-types';
 
 declare module '@auth/core/types' {
   interface User {

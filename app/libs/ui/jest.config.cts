@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: '@rush88/ui',
+  displayName: '@casino/ui',
   preset: '../../jest.preset.js',
   transform: {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',

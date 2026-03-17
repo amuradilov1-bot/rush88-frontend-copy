@@ -16,7 +16,7 @@ const nextConfig = {
    * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix
    */
   basePath: '/profile',
-  transpilePackages: ['@rush88/ui', '@rush88/layouts'],
+  transpilePackages: ['@casino/ui', '@casino/layouts'],
 };
 
 const plugins = [withNx];

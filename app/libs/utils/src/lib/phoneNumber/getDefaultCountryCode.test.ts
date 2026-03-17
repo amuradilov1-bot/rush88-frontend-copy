@@ -14,25 +14,25 @@ describe('getDefaultCountryCode', () => {
       configurable: true,
     });
 
-    expect(getDefaultCountryCode()).toBe('US');
+    expect(getDefaultCountryCode()).toBe('EN');
   });
 
-  it('should return empty string when navigator is undefined (SSR)', () => {
+  it('should return EN when navigator is undefined (SSR)', () => {
     Object.defineProperty(global, 'navigator', {
       value: undefined,
       configurable: true,
     });
 
-    expect(getDefaultCountryCode()).toBe('');
+    expect(getDefaultCountryCode()).toBe('EN');
   });
 
-  it('should return empty string when locale has no hyphen', () => {
+  it('should return uppercased language when locale has no hyphen', () => {
     Object.defineProperty(global, 'navigator', {
       value: { language: 'en' },
       configurable: true,
     });
 
-    expect(getDefaultCountryCode()).toBe('');
+    expect(getDefaultCountryCode()).toBe('EN');
   });
 
   it('should convert lowercase country code to uppercase', () => {
@@ -41,7 +41,7 @@ describe('getDefaultCountryCode', () => {
       configurable: true,
     });
 
-    expect(getDefaultCountryCode()).toBe('US');
+    expect(getDefaultCountryCode()).toBe('EN');
   });
 
   it('should return empty string when navigator.language is empty', () => {
@@ -51,5 +51,22 @@ describe('getDefaultCountryCode', () => {
     });
 
     expect(getDefaultCountryCode()).toBe('');
+  });
+
+  it('returns country code from locale param', () => {
+    expect(getDefaultCountryCode('fr-FR')).toBe('FR');
+  });
+
+  it('locale param takes priority over navigator.language', () => {
+    Object.defineProperty(global, 'navigator', {
+      value: { language: 'en-US' },
+      configurable: true,
+    });
+    expect(getDefaultCountryCode('fr-FR')).toBe('FR');
+  });
+
+  it('falls back to en when no locale param and navigator missing', () => {
+    // navigator already undefined in SSR mock (afterEach sets it to undefined)
+    expect(getDefaultCountryCode()).toBe('EN');
   });
 });

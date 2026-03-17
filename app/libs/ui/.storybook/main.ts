@@ -26,7 +26,7 @@ const config: StorybookConfig = {
         alias: {
           'next/image': join(__dirname, 'next-image.mock.tsx'),
           'next/link': join(__dirname, 'next-link.mock.tsx'),
-          '@rush88/ui': join(__dirname, '../src'),
+          '@casino/ui': join(__dirname, '../src'),
           '@': join(__dirname, '../src'),
           'virtual:brand-rush88.css': join(
             __dirname,

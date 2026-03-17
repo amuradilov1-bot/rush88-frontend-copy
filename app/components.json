@@ -11,8 +11,8 @@
     "prefix": ""
   },
   "aliases": {
-    "components": "@rush88/ui/components",
-    "ui": "@rush88/ui",
-    "utils": "@rush88/ui/utils"
+    "components": "@casino/ui/components",
+    "ui": "@casino/ui",
+    "utils": "@casino/ui/utils"
   }
 }

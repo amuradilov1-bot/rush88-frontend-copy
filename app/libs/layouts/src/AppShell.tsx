@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Rush88AppShell } from './rush88/AppShell';
-import { Toaster } from '@rush88/ui';
+import { Toaster } from '@casino/ui';
 
 export function AppShell({
   children,

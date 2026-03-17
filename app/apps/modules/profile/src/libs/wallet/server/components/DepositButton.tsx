@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button, MakeDepositIcon } from '@rush88/ui';
+import { Button, MakeDepositIcon } from '@casino/ui';
 import { getTranslation } from '@/libs/i18n';
 import { PROFILE_ROUTES } from '@/libs/common/shared/routes';
 

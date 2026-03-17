@@ -1,7 +1,7 @@
-import { Text, UserProfileIcon } from '@rush88/ui';
+import { Text, UserProfileIcon } from '@casino/ui';
 import { TranslationsProvider, getTranslation } from '@/libs/i18n';
 import ProfileTabsServer from '@/libs/profileTabs/server/ProfileTabs.server';
-import { AppShell } from '@rush88/layouts';
+import { AppShell } from '@casino/layouts';
 import { auth } from '@/auth';
 
 export default async function Layout({

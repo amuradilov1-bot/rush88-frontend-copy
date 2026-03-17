@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Modal } from '@rush88/ui';
+import { Modal } from '@casino/ui';
 import { AuthForm, AuthFormProps } from '../AuthForm';
 
 export const AuthModal = (props: AuthFormProps) => {

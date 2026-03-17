@@ -1,4 +1,4 @@
-import { AuthLoginMethod, OtpSendType } from '@rush88/api';
+import { AuthLoginMethod, OtpSendType } from '@casino/api';
 
 export const getContactValue = (
   loginMethod: AuthLoginMethod,

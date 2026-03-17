@@ -4,7 +4,7 @@ jest.mock('libphonenumber-js', () => ({
 
 import { signInSchema } from './signInSchema';
 import { AuthSigningProcessMethod } from '../types';
-import { AuthLoginMethod } from '@rush88/api';
+import { AuthLoginMethod } from '@casino/api';
 import { DEFAULT_VALIDATION_MESSAGES } from './validationMessages';
 
 describe('signInSchema', () => {

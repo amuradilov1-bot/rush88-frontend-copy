@@ -1,4 +1,4 @@
-import type { User } from '@rush88/api';
+import type { User } from '@casino/api';
 import type { UserInfoSchema } from './userInfoSchema';
 
 /**

@@ -1,5 +1,5 @@
-import type { AuthTokens, JsonData } from '@rush88/shared-types';
-import { getExpiresAt } from '@rush88/utils';
+import type { AuthTokens, JsonData } from '@casino/shared-types';
+import { getExpiresAt } from '@casino/utils';
 import { AUTH_API_BASE_URL } from './baseUrl';
 import { fetchWrapper } from '../../fetch';
 

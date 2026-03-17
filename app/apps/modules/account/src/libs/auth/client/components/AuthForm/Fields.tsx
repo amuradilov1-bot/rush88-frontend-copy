@@ -1,5 +1,5 @@
-import { cn, Email, Form, Input, LockPassword, Text } from '@rush88/ui';
-import { AuthLoginMethod } from '@rush88/api';
+import { cn, Email, Form, Input, LockPassword, Text } from '@casino/ui';
+import { AuthLoginMethod } from '@casino/api';
 import { AuthSigningProcessMethod } from '@/libs/auth/shared/types';
 
 export type FieldsProps = {

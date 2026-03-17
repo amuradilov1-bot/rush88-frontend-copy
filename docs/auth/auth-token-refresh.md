@@ -73,7 +73,7 @@
 ```tsx
 // app/dashboard/page.tsx (Server Component)
 import { auth } from "@/auth";
-import { authFetchWithRetry, createServerTokenProvider } from "@rush88/api";
+import { authFetchWithRetry, createServerTokenProvider } from "@casino/api";
 
 export default async function Dashboard() {
   const { provider } = createServerTokenProvider({ auth });
@@ -98,7 +98,7 @@ export default async function Dashboard() {
 
 ```tsx
 "use client";
-import { authFetchWithRetry, useClientTokenProvider } from "@rush88/api";
+import { authFetchWithRetry, useClientTokenProvider } from "@casino/api";
 import { useQuery } from "@tanstack/react-query";
 
 export function UserProfile() {
@@ -120,7 +120,7 @@ export function UserProfile() {
 **Usage outside React components:**
 
 ```ts
-import { authFetchWithRetry, createClientTokenProvider } from "@rush88/api";
+import { authFetchWithRetry, createClientTokenProvider } from "@casino/api";
 
 const tokenProvider = createClientTokenProvider();
 const data = await authFetchWithRetry("/api/data", { tokenProvider });

@@ -1,7 +1,7 @@
 'use client';
 
 import ProfileDashboardInfoBlock from './ProfileDashboardInfoBlock';
-import { StatisticTile } from '@rush88/ui';
+import { StatisticTile } from '@casino/ui';
 import { useTranslation } from 'next-i18next';
 
 type ProfileDashboardStatisticProps = {

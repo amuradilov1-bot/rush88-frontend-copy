@@ -1,8 +1,8 @@
 'use client';
 
-import { Form, Text, Button, Input } from '@rush88/ui';
-import type { ModalProps } from '@rush88/ui';
-import { useCountdown } from '@rush88/hooks';
+import { Form, Text, Button, Input } from '@casino/ui';
+import type { ModalProps } from '@casino/ui';
+import { useCountdown } from '@casino/hooks';
 import type { z } from 'zod';
 
 import { InfoModal } from '../InfoModal';

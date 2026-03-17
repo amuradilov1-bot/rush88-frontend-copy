@@ -6,7 +6,7 @@ import {
   API_ERROR_CODES,
   AuthenticationError,
   refreshAccessToken,
-} from '@rush88/api';
+} from '@casino/api';
 import type { CredentialsInput } from './types';
 import { headers } from 'next/headers';
 import {
@@ -14,7 +14,7 @@ import {
   getHostFromHeaders,
   AUTH_ROUTES,
   getExpiresAt,
-} from '@rush88/utils';
+} from '@casino/utils';
 
 export type AuthConfigOptions = {
   isAuthApp: boolean;

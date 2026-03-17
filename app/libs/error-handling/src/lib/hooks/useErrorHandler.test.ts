@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { renderHook, act } from '@testing-library/react';
-import { ApiError } from '@rush88/api';
+import { ApiError } from '@casino/api';
 import { useErrorHandler } from './useErrorHandler';
 
 const mockT = ((key: string, opts?: Record<string, unknown>) => {

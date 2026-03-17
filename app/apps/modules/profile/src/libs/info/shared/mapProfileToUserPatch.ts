@@ -1,5 +1,5 @@
-import type { User } from '@rush88/api';
-import { formatDate } from '@rush88/api';
+import type { User } from '@casino/api';
+import { formatDate } from '@casino/api';
 import type { ProfileInfoSchema } from './profileInfoSchema';
 
 export const mapProfileToUserPatch = (

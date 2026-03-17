@@ -19,7 +19,7 @@ const rule = {
     schema: [],
     messages: {
       noRestrictedFetch:
-        'Do not use the global `fetch` API directly. Use one of the approved utilities from `@rush88/api`:\n' +
+        'Do not use the global `fetch` API directly. Use one of the approved utilities from `@casino/api`:\n' +
         '  • `fetchWrapper`       — low-level HTTP with error normalisation & 15s timeout (unauthenticated)\n' +
         '  • `authFetch`          — attaches auth tokens automatically\n' +
         '  • `authFetchWithRetry` — like authFetch but retries on 401 by refreshing the token\n\n' +

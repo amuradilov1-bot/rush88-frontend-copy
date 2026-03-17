@@ -13,8 +13,8 @@ import {
   Messenger,
   Share,
   X,
-} from '@rush88/ui';
-import { copyToClipboard } from '@rush88/hooks';
+} from '@casino/ui';
+import { copyToClipboard } from '@casino/hooks';
 
 // @TODO: Move it to a structured data source when backend is ready to provide real values.
 const exampleCode = 'cb5436044fb61bb4';

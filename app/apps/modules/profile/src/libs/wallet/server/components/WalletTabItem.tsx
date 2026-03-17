@@ -1,4 +1,4 @@
-import { TabsTrigger } from '@rush88/ui';
+import { TabsTrigger } from '@casino/ui';
 import Link from 'next/link';
 
 type WalletTabItemProps = {

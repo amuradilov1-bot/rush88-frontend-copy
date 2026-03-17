@@ -1,4 +1,4 @@
-import { Button, SwiperArrowIcon } from '@rush88/ui';
+import { Button, SwiperArrowIcon } from '@casino/ui';
 
 type SwiperArrowProps = {
   onClick: () => void;

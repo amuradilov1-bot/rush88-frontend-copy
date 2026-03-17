@@ -36,12 +36,12 @@ const config = [
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
     plugins: {
-      '@rush88': rushEslintRules,
+      '@casino': rushEslintRules,
     },
     rules: {
-      '@rush88/no-restricted-fetch': 'error',
-      '@rush88/prefer-auth-fetch': 'warn',
-      '@rush88/prefer-auth-fetch-with-retry': 'warn',
+      '@casino/no-restricted-fetch': 'error',
+      '@casino/prefer-auth-fetch': 'warn',
+      '@casino/prefer-auth-fetch-with-retry': 'warn',
       '@nx/enforce-module-boundaries': [
         'error',
         {

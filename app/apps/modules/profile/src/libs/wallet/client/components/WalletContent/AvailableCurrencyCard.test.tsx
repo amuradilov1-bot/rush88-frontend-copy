@@ -14,7 +14,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   SelectCard: ({ value }: { value?: string }) => (
     <div data-testid="select-card" data-value={value} />
   ),

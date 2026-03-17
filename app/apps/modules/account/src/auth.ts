@@ -1,6 +1,7 @@
 import NextAuth, { CredentialsSignin, NextAuthResult } from 'next-auth';
-import { createAuthConfig } from '@rush88/auth/server';
-import type { User } from '@rush88/auth';
+import { createAuthConfig } from '@casino/auth/server';
+import { withMinDuration } from '@casino/utils';
+import type { User } from '@casino/auth';
 import {
   loginWithPassword,
   loginWithOtp,
@@ -8,7 +9,7 @@ import {
   API_ERROR_CODES,
   OtpSendType,
   isApiError,
-} from '@rush88/api';
+} from '@casino/api';
 
 export class BackendAuthError extends CredentialsSignin {
   override code: string;
@@ -64,13 +65,17 @@ const nextAuth = NextAuth(async () => {
 
         // OTP-based login
         if (isValidPayload(otp)) {
-          const result = await loginWithOtp(identifier, otp, identifierType);
+          const result = await withMinDuration(() =>
+            loginWithOtp(identifier, otp, identifierType),
+          );
           return mapAuthResponseToUser(result);
         }
 
         // Password-based login
         if (isValidPayload(password)) {
-          const result = await loginWithPassword(identifier, password);
+          const result = await withMinDuration(() =>
+            loginWithPassword(identifier, password),
+          );
           return mapAuthResponseToUser(result);
         }
 

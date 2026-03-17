@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import type { CityOption } from '@rush88/api';
+import type { CityOption } from '@casino/api';
 
 type UseCityOptionsParams = {
   cities: CityOption[];

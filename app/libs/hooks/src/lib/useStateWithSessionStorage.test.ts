@@ -4,9 +4,9 @@ import {
   getSessionItem,
   setSessionItem,
   removeSessionItem,
-} from '@rush88/utils';
+} from '@casino/utils';
 
-jest.mock('@rush88/utils', () => ({
+jest.mock('@casino/utils', () => ({
   getSessionItem: jest.fn(),
   setSessionItem: jest.fn(),
   removeSessionItem: jest.fn(),

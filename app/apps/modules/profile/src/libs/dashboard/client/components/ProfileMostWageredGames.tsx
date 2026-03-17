@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import Image from 'next/image';
 import { WageredGame } from '../../shared';
-import { useScrollOverflow } from '@rush88/hooks';
+import { useScrollOverflow } from '@casino/hooks';
 
 type ProfileMostWageredGamesProps = {
   games: WageredGame[];

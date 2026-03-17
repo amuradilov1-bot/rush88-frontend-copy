@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Form, Toggle, cn } from '@rush88/ui';
-import { getDefaultCountryCode } from '@rush88/utils';
+import { Form, Toggle, cn } from '@casino/ui';
+import { getDefaultCountryCode } from '@casino/utils';
 import { useTranslation } from 'react-i18next';
-import { AuthLoginMethod } from '@rush88/api';
+import { AuthLoginMethod } from '@casino/api';
 
 import { AuthFormHeader } from './AuthFormHeader';
 import { Fields } from './Fields';
@@ -53,7 +53,7 @@ export const AuthForm = ({
   mode = AuthMode.signUp,
   brandConfig,
 }: AuthFormProps) => {
-  const { t } = useTranslation(['common']);
+  const { t, i18n } = useTranslation(['common']);
   const config = useMergeAuthFormConfig(brandConfig);
   const confirmationCode = useConfirmationCodeSentTo();
 
@@ -104,7 +104,7 @@ export const AuthForm = ({
       email: '',
       phone: '',
       password: '',
-      countryCode: getDefaultCountryCode(),
+      countryCode: getDefaultCountryCode(i18n.language),
     },
   });
 

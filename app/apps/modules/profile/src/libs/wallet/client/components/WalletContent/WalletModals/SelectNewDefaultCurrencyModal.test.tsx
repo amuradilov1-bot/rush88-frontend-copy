@@ -12,7 +12,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   SelectCard: ({
     text,
     active,
@@ -45,7 +45,7 @@ jest.mock('@rush88/ui', () => ({
   ),
 }));
 
-jest.mock('@rush88/utils', () => ({
+jest.mock('@casino/utils', () => ({
   formatNumber: () => 'formatted',
 }));
 

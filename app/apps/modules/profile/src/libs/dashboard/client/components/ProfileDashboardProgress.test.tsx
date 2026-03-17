@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import ProfileDashboardProgress from './ProfileDashboardProgress';
-import { useIsDesktop } from '@rush88/hooks';
+import { useIsDesktop } from '@casino/hooks';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -9,7 +9,7 @@ jest.mock('react-i18next', () => ({
   }),
 }));
 
-jest.mock('@rush88/hooks', () => ({
+jest.mock('@casino/hooks', () => ({
   useIsDesktop: jest.fn(),
 }));
 
@@ -21,7 +21,7 @@ jest.mock('../../shared', () => ({
   })),
 }));
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   Text: ({ children, ...props }: any) => <span {...props}>{children}</span>,
 }));
 

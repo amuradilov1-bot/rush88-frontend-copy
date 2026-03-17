@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import DesktopList from './DesktopList';
 import MobileList from './MobileList';
-import { useIsDesktop } from '@rush88/hooks';
+import { useIsDesktop } from '@casino/hooks';
 import { TAvatar } from '@/libs/avatars/shared';
 
 type AvatarListProps = {

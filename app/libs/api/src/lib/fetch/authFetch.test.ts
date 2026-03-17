@@ -8,7 +8,7 @@ jest.mock('../queries', () => ({ refreshAccessToken: jest.fn() }));
 jest.mock('next/navigation', () => ({ redirect: jest.fn() }));
 jest.mock('next-auth/react', () => ({ signOut: jest.fn() }));
 jest.mock('next/headers', () => ({ headers: jest.fn().mockResolvedValue({}) }));
-jest.mock('@rush88/utils', () => ({
+jest.mock('@casino/utils', () => ({
   AUTH_ROUTES: { LOGOUT: '/logout', LOGIN: '/login' },
   getOriginFromHeaders: jest.fn().mockReturnValue('http://localhost'),
 }));

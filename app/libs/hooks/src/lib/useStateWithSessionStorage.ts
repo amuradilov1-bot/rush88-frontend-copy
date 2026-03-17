@@ -4,7 +4,7 @@ import {
   getSessionItem,
   setSessionItem,
   removeSessionItem,
-} from '@rush88/utils';
+} from '@casino/utils';
 
 export const useStateWithSessionStorage = <T>(
   key: string,

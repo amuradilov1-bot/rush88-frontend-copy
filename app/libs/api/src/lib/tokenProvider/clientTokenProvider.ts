@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { getSession, useSession } from 'next-auth/react';
-import type { AuthTokens } from '@rush88/shared-types';
+import type { AuthTokens } from '@casino/shared-types';
 import { TokenProvider } from './types';
 
 // Cache to avoid multiple getSession() calls

@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { Button, Close, ChevronLeft, Text, cn } from '@rush88/ui';
+import { Button, Close, ChevronLeft, Text, cn } from '@casino/ui';
 
 import { AuthFormTheme } from './types';
 

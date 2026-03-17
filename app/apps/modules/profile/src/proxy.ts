@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { i18nRouter } from 'next-i18n-router';
-import { resolveTheme } from '@rush88/theme';
+import { resolveTheme } from '@casino/theme';
 
 const APP_NAME = 'profile';
 

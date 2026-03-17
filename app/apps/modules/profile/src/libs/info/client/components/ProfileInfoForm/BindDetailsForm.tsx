@@ -1,6 +1,6 @@
 'use client';
 
-import { Form, Text, Button } from '@rush88/ui';
+import { Form, Text, Button } from '@casino/ui';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
 import { useCommunicationModal } from './CommunicationModalContext';
 import { useTranslation } from 'react-i18next';

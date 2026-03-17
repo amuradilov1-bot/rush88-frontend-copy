@@ -1,4 +1,4 @@
-import { Button, Close, Text, cn } from '@rush88/ui';
+import { Button, Close, Text, cn } from '@casino/ui';
 import type { ReactNode } from 'react';
 
 type AuthFormHeaderProps = {

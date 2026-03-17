@@ -1,23 +1,18 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 
-export const modalContainer = cva(
-  clsx(
-    'fixed w-full min-h-full flex items-center justify-center max-sm:items-end left-0 top-0 transition-opacity duration-300 z-50 py-2 max-sm:pb-0',
-    'data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto',
-    'overflow-y-auto',
-  ),
+export const modalContainer = cva('fixed inset-0 overflow-y-auto z-50');
+
+export const modalCenterWrapper = cva(
+  'flex min-h-full items-center justify-center py-2 max-sm:items-end max-sm:pb-0',
 );
 
-export const modalOverlay = cva(
-  'fixed left-0 right-0 w-full min-h-full bg-dark-500',
-);
+export const modalOverlay = cva('fixed inset-0 bg-dark-500');
 
 export const modalWindow = cva(
   clsx(
-    'rounded-lg max-sm:rounded-b-none bg-gradient-modal p-4 sm:p-6 text-white max-w-xl relative mx-4 max-sm:mx-0 duration-300 max-sm:w-full',
+    'rounded-lg max-sm:rounded-b-none bg-gradient-modal p-4 sm:p-6 text-white max-w-xl relative mx-4 max-sm:mx-0 max-sm:w-full',
     'max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))]',
-    'data-[state=closed]:scale-75 data-[state=open]:scale-100',
   ),
 );
 

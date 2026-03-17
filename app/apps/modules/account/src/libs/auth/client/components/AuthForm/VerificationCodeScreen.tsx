@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Form, Text, cn } from '@rush88/ui';
-import { isValidPhoneNumber, parsePhoneNumber } from '@rush88/utils';
-import { getErrorMessage } from '@rush88/error-handling';
-import { useCountdown } from '@rush88/hooks';
+import { Button, Form, Text, cn } from '@casino/ui';
+import { isValidPhoneNumber, parsePhoneNumber } from '@casino/utils';
+import { getErrorMessage } from '@casino/error-handling';
+import { useCountdown } from '@casino/hooks';
 import { AuthFormTexts, AuthFormTheme } from './types';
 import { getVerificationCodeSchema } from '@/libs/auth/shared/schemas';
 import { VerificationLayout } from './VerificationLayout';

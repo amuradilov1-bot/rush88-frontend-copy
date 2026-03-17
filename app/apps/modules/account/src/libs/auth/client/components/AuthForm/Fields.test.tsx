@@ -1,8 +1,8 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { z } from 'zod';
-import { Form } from '@rush88/ui';
-import { AuthLoginMethod } from '@rush88/api';
+import { Form } from '@casino/ui';
+import { AuthLoginMethod } from '@casino/api';
 import { Fields, FieldsProps } from './Fields';
 import { AuthSigningProcessMethod } from '@/libs/auth/shared/types';
 import { useEffect } from 'react';

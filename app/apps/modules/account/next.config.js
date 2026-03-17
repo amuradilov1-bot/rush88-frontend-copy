@@ -15,7 +15,7 @@ const nextConfig = {
    * because the main app wouldn't know to forward /_next/* requests to this module.
    * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix
    */
-  transpilePackages: ['@rush88/ui'],
+  transpilePackages: ['@casino/ui'],
   basePath: '/account',
 };
 

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import ProfileDashboardBlockTitle from './ProfileDashboardBlockTitle';
-import { StarIcon } from '@rush88/ui';
+import { StarIcon } from '@casino/ui';
 describe('ProfileDashboardBlockTitle', () => {
   it('renders text when provided', () => {
     render(<ProfileDashboardBlockTitle text="Dashboard" />);

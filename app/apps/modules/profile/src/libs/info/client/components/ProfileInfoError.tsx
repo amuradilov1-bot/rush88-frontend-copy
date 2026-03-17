@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Text } from '@rush88/ui';
+import { Button, Text } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
 
 type ProfileInfoErrorProps = {

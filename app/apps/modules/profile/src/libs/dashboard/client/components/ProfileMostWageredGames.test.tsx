@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import ProfileMostWageredGames from './ProfileMostWageredGames';
-import { useScrollOverflow } from '@rush88/hooks';
+import { useScrollOverflow } from '@casino/hooks';
 
-jest.mock('@rush88/hooks');
+jest.mock('@casino/hooks');
 
 const mockedUseScrollOverflow = useScrollOverflow as jest.Mock;
 

@@ -1,4 +1,4 @@
-import { cn, Modal, WarningIcon } from '@rush88/ui';
+import { cn, Modal, WarningIcon } from '@casino/ui';
 import type { ReactNode } from 'react';
 import type { BaseModalProps } from './types';
 

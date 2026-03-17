@@ -3,7 +3,7 @@ import {
   defaultShouldDehydrateQuery,
 } from '@tanstack/react-query';
 import { isApiError } from '../errors';
-import { isServer } from '@rush88/utils';
+import { isServer } from '@casino/utils';
 import { HTTP_STATUS_CODES } from '../fetch';
 
 const STALE_TIME_1_MINUTE = 60 * 1_000;

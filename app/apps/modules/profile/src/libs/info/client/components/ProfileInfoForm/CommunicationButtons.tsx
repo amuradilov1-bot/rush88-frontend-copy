@@ -1,9 +1,9 @@
 'use client';
 
-import { Google, PostOffice, Telegram, Text, WhatsApp } from '@rush88/ui';
+import { Google, PostOffice, Telegram, Text, WhatsApp } from '@casino/ui';
 import { CommunicationButton } from './CommunicationButton';
 import type { CommunicationName } from './types';
-import { cn } from '@rush88/ui';
+import { cn } from '@casino/ui';
 import { useCommunicationModal } from './CommunicationModalContext';
 import { useTranslation } from 'react-i18next';
 

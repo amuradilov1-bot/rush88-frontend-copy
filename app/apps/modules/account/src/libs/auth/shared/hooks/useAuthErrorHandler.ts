@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from 'react';
-import { AuthLoginMethod } from '@rush88/api';
+import { AuthLoginMethod } from '@casino/api';
 import { TFunction } from 'i18next';
 import { UseFormReturn } from 'react-hook-form';
-import { useErrorHandler } from '@rush88/error-handling';
+import { useErrorHandler } from '@casino/error-handling';
 import { AuthSchema } from '../../shared/schemas/auth.schema';
 import { getContactLabelKey, getContactFieldName } from '../../shared/utils';
 import { AuthFlowState } from '../types/AuthFlowState';

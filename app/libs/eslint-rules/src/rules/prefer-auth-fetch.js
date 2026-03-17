@@ -21,12 +21,12 @@ const rule = {
     messages: {
       preferAuthFetch:
         '`fetchWrapper` does not inject auth tokens and will make unauthenticated requests.\n' +
-        'If this endpoint requires authentication, use one of the approved alternatives from `@rush88/api`:\n\n' +
+        'If this endpoint requires authentication, use one of the approved alternatives from `@casino/api`:\n\n' +
         '  • `authFetch`          — attaches the current access token automatically\n' +
         '  • `authFetchWithRetry` — like authFetch, but also retries on 401 by refreshing the token\n\n' +
         'If this is intentionally unauthenticated (e.g. login, token refresh, public endpoint),\n' +
         'suppress this warning with:\n' +
-        '  // eslint-disable-next-line @rush88/prefer-auth-fetch\n\n' +
+        '  // eslint-disable-next-line @casino/prefer-auth-fetch\n\n' +
         'Docs:\n' +
         '  • Architecture   : docs/adr/002-multi-zone-authentication.md\n' +
         '  • Token providers: docs/auth/auth-token-providers.md\n' +

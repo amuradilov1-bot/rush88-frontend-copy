@@ -8,7 +8,6 @@ import {
   rightSectionStyles,
   logoContainerStyles,
 } from './Header.styles';
-import Link from 'next/link';
 
 export type HeaderBaseProps = HTMLAttributes<HTMLElement> & {
   logo?: ReactNode;
@@ -31,9 +30,9 @@ export const Header = ({
       <div className={cn(leftSectionStyles)}>
         {leftSlot}
         {logo ? (
-          <Link href={homeHref} className={cn(logoContainerStyles)}>
+          <a href={homeHref} className={cn(logoContainerStyles)}>
             {logo}
-          </Link>
+          </a>
         ) : null}
       </div>
 

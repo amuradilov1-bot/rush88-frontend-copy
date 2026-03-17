@@ -1,5 +1,5 @@
 import { Rush88Header } from './components/Rush88Header';
-import { Footer, Sidebar } from '@rush88/ui';
+import { Footer, Sidebar } from '@casino/ui';
 import type { ReactNode } from 'react';
 import { getRush88FooterProps } from './footer.data';
 import { headerProps } from './header.data';

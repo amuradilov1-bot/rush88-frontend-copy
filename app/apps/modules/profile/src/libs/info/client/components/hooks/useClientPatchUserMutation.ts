@@ -5,7 +5,7 @@ import {
   authServiceUserQueryKey,
   useClientTokenProvider,
   usePatchUserMutation,
-} from '@rush88/api';
+} from '@casino/api';
 
 type ClientPatchUserMutationConfig = {
   onSuccess?: () => void | Promise<void>;

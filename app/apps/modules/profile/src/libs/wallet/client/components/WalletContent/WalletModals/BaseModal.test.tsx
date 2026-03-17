@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { BaseModal } from './BaseModal';
 
-jest.mock('@rush88/ui', () => ({
+jest.mock('@casino/ui', () => ({
   cn: (...classes: (string | undefined)[]) => classes.filter(Boolean).join(' '),
   Modal: ({
     children,

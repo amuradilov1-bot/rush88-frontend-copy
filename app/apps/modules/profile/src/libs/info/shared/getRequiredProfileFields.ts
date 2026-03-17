@@ -1,5 +1,5 @@
-import type { User } from '@rush88/api';
-import { formatDate, parseDate } from '@rush88/api';
+import type { User } from '@casino/api';
+import { formatDate, parseDate } from '@casino/api';
 
 export const getRequiredProfileFields = (user: User): Partial<User> => {
   return {

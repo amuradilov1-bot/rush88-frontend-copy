@@ -1,7 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
-import { Tabs } from '@rush88/ui';
+import { Tabs } from '@casino/ui';
 import type React from 'react';
 import { WALLET_TABS, DEFAULT_WALLET_TAB } from '@/libs/wallet/shared';
 import type { WalletTabValue } from '@/libs/wallet/shared';

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { TFunction } from 'i18next';
-import { getRequiredPasswordValidator } from '@rush88/utils';
+import { getRequiredPasswordValidator } from '@casino/utils';
 
 export const passwordChangeSchema = (t: TFunction<'common'>) =>
   z

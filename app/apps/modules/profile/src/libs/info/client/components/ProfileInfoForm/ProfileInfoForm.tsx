@@ -1,17 +1,16 @@
 'use client';
 
-import { Form } from '@rush88/ui';
-import { type CountryOption, type CityOption, type User } from '@rush88/api';
+import { type CountryOption, type CityOption, type User } from '@casino/api';
 import { useClientUserQuery } from '../hooks/useClientUserQuery';
 import { useClientPatchUserMutation } from '../hooks/useClientPatchUserMutation';
+import { Form } from '@casino/ui';
+
 import {
   DATE_OF_BIRTH_DAY_OPTIONS,
   DATE_OF_BIRTH_MONTH_OPTIONS,
   getGenderOptions,
   getDateOfBirthYearOptions,
-} from '@rush88/constants';
-import { useTranslation } from 'react-i18next';
-
+} from '@casino/constants';
 import { createProfileInfoSchema } from '../../../shared';
 import type { ProfileInfoSchema } from '../../../shared';
 import { mapUserToProfile } from '../../../shared';
@@ -20,6 +19,7 @@ import { CommunicationBindModals } from './CommunicationBindModals';
 import { CommunicationButtons } from './CommunicationButtons';
 import { CommunicationModalProvider } from './CommunicationModalContext';
 import { useCityOptions } from './hooks/useCityOptions';
+import { useTranslation } from 'react-i18next';
 
 type ProfileInfoFormProps = {
   data?: ProfileInfoSchema | null;

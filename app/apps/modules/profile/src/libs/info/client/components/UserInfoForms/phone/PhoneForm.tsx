@@ -1,8 +1,8 @@
 'use client';
 
-import { Form } from '@rush88/ui';
+import { Form } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
-import { parsePhoneNumber } from '@rush88/utils';
+import { parsePhoneNumber } from '@casino/utils';
 import { lazy, useState, Suspense } from 'react';
 import { useClientUserQuery } from '../../hooks/useClientUserQuery';
 import { useClientPatchUserMutation } from '../../hooks/useClientPatchUserMutation';
