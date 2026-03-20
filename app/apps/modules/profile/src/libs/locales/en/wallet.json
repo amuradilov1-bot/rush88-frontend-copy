@@ -58,6 +58,7 @@
     },
     "toasts": {
       "activationFailed": "Activation failed. Please try again.",
+      "deactivationFailed": "Deactivation failed. Please try again.",
       "activated": "{{name}} activated successfully.",
       "deactivated": "{{name}} deactivated successfully."
     },

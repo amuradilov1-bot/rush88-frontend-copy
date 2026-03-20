@@ -2,6 +2,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { Switch, Select, cn, Text } from '@casino/ui';
 import { useTranslation } from 'react-i18next';
 import { DisplayMode, FiatCurrency } from '@/libs/wallet/shared/types';
+import { FIAT_CURRENCIES } from '@/libs/wallet/shared';
 
 type DisplayModeControlsProps = {
   displayMode: DisplayMode;
@@ -18,16 +19,10 @@ export const DisplayModeControls = ({
 }: DisplayModeControlsProps) => {
   const { t } = useTranslation('wallet');
 
-  const FIAT_OPTIONS = [
-    {
-      value: FiatCurrency.EUR,
-      label: t('walletContent.displayMode.currencies.EUR'),
-    },
-    {
-      value: FiatCurrency.USD,
-      label: t('walletContent.displayMode.currencies.USD'),
-    },
-  ];
+  const FIAT_OPTIONS = FIAT_CURRENCIES.map(currency => ({
+    value: currency,
+    label: t(`walletContent.displayMode.currencies.${currency}`),
+  }));
 
   return (
     <LayoutGroup>

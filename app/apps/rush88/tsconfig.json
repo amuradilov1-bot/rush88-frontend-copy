@@ -3,7 +3,6 @@
   "compilerOptions": {
     "jsx": "preserve",
     "noEmit": true,
-    "emitDeclarationOnly": false,
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "lib": ["dom", "dom.iterable", "esnext"],
@@ -46,24 +45,5 @@
     "eslint.config.cjs",
     "eslint.config.mjs"
   ],
-  "references": [
-    {
-      "path": "../../libs/i18n"
-    },
-    {
-      "path": "../../libs/locales"
-    },
-    {
-      "path": "../../libs/auth"
-    },
-    {
-      "path": "../../libs/theme"
-    },
-    {
-      "path": "../../libs/layouts"
-    },
-    {
-      "path": "../../libs/ui"
-    }
-  ]
+  "references": []
 }

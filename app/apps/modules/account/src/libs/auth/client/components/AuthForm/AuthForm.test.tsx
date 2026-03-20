@@ -1,4 +1,4 @@
-import { render, screen, waitFor, act } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { AuthForm, AuthFormProps } from './AuthForm';
@@ -154,6 +154,7 @@ describe('AuthForm', () => {
               {
                 label: 'Google',
                 badge: <span data-testid="google-badge">G</span>,
+                ariaLabel: 'Sign in with Google',
               },
             ],
           }}
@@ -172,6 +173,7 @@ describe('AuthForm', () => {
               {
                 label: 'MetaMask',
                 badge: <span data-testid="metamask-badge">M</span>,
+                ariaLabel: 'Connect MetaMask wallet',
               },
             ],
           }}
@@ -375,10 +377,12 @@ describe('AuthForm', () => {
                 {
                   label: 'Facebook',
                   badge: <span data-testid="facebook-badge">F</span>,
+                  ariaLabel: 'Sign in with Facebook',
                 },
                 {
                   label: 'Twitter',
                   badge: <span data-testid="twitter-badge">T</span>,
+                  ariaLabel: 'Sign in with Twitter',
                 },
               ],
             }}
@@ -398,10 +402,12 @@ describe('AuthForm', () => {
                 {
                   label: 'Coinbase',
                   badge: <span data-testid="coinbase-badge">C</span>,
+                  ariaLabel: 'Connect Coinbase wallet',
                 },
                 {
                   label: 'WalletConnect',
                   badge: <span data-testid="walletconnect-badge">W</span>,
+                  ariaLabel: 'Connect WalletConnect wallet',
                 },
               ],
             }}

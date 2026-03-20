@@ -58,6 +58,7 @@
     },
     "toasts": {
       "activationFailed": "Activering mislukt. Probeer het opnieuw.",
+      "deactivationFailed": "Deactivering mislukt. Probeer het opnieuw.",
       "activated": "{{name}} succesvol geactiveerd.",
       "deactivated": "{{name}} succesvol gedeactiveerd."
     },

@@ -55,15 +55,17 @@ export const createClientTokenProvider = (): TokenProvider => ({
  */
 export const useClientTokenProvider = (): TokenProvider => {
   const { data: session, update } = useSession();
+  const typedSession = session as SessionWithAuth;
 
   return useMemo<TokenProvider>(
     () => ({
-      getAccessToken: async () => session?.user?.auth?.accessToken ?? null,
-      getRefreshToken: async () => session?.user?.auth?.refreshToken ?? null,
+      getAccessToken: async () => typedSession?.user?.auth?.accessToken ?? null,
+      getRefreshToken: async () =>
+        typedSession?.user?.auth?.refreshToken ?? null,
       onTokenRefreshed: async (tokens: AuthTokens) => {
         await update({ auth: tokens });
       },
     }),
-    [session, update],
+    [typedSession, update],
   );
 };

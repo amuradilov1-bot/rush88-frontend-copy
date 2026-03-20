@@ -7,7 +7,12 @@
   "targets": {
     "lint": {},
     "test": {},
-    "typecheck": {},
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p libs/ui/tsconfig.typecheck.json"
+      }
+    },
     "storybook": {
       "executor": "@nx/storybook:storybook",
       "options": {

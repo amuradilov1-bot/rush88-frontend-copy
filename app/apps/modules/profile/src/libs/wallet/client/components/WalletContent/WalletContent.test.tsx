@@ -4,6 +4,263 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { toast } from '@casino/ui';
 import { WalletContent } from './WalletContent';
+import {
+  CurrencyGroup as CurrencyGroupType,
+  CurrencyStatus,
+} from '@/libs/wallet/shared/types';
+import type {
+  ActiveCurrency,
+  AvailableCurrency,
+} from '@/libs/wallet/shared/types';
+
+const ACTIVE_MONEY: ActiveCurrency[] = [
+  {
+    id: 'eur',
+    name: 'EUR',
+    icon: '🇪🇺',
+    balance: 10000,
+    group: CurrencyGroupType.money,
+    isDefault: true,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'dbp',
+    name: 'DBP',
+    icon: '🏴',
+    balance: 0,
+    group: CurrencyGroupType.money,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'usd',
+    name: 'USD',
+    icon: '🇺🇸',
+    balance: 0,
+    group: CurrencyGroupType.money,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+];
+
+const ACTIVE_CRYPTO: ActiveCurrency[] = [
+  {
+    id: 'bnb-1',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: true,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'bnb-2',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 10000000000000000,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'bnb-3',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: true,
+  },
+  {
+    id: 'bnb-4',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+  {
+    id: 'bnb-5',
+    name: 'BNB',
+    icon: '🔶',
+    balance: 0,
+    group: CurrencyGroupType.crypto,
+    isDefault: false,
+    hasPendingTransactions: false,
+    isLockedByCompliance: false,
+    hasActiveWagering: false,
+  },
+];
+
+const AVAILABLE_MONEY: AvailableCurrency[] = [
+  {
+    id: 'eur-a',
+    name: 'EUR',
+    icon: '🇪🇺',
+    canDeposit: true,
+    canWithdraw: true,
+    group: CurrencyGroupType.money,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'dbp-a',
+    name: 'DBP',
+    icon: '🏴',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.money,
+    isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
+  },
+  {
+    id: 'usd-a',
+    name: 'USD',
+    icon: '🇺🇸',
+    canDeposit: true,
+    canWithdraw: false,
+    group: CurrencyGroupType.money,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'try-a',
+    name: 'TRY',
+    icon: '🇹🇷',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.money,
+    isEnabled: false,
+    status: CurrencyStatus.restricted,
+  },
+  {
+    id: 'rub-a',
+    name: 'RUB',
+    icon: '🇷🇺',
+    canDeposit: false,
+    canWithdraw: true,
+    group: CurrencyGroupType.money,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'uah-a',
+    name: 'UAH',
+    icon: '🇺🇦',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.money,
+    isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
+  },
+];
+
+const AVAILABLE_CRYPTO: AvailableCurrency[] = [
+  {
+    id: 'bnb-a1',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: true,
+    canWithdraw: true,
+    group: CurrencyGroupType.crypto,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'bnb-a2',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.crypto,
+    isEnabled: false,
+    status: CurrencyStatus.restricted,
+  },
+  {
+    id: 'bnb-a3',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: true,
+    canWithdraw: false,
+    group: CurrencyGroupType.crypto,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'bnb-a4',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.crypto,
+    isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
+  },
+  {
+    id: 'bnb-a5',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: false,
+    canWithdraw: true,
+    group: CurrencyGroupType.crypto,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'bnb-a6',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: false,
+    canWithdraw: false,
+    group: CurrencyGroupType.crypto,
+    isEnabled: false,
+    status: CurrencyStatus.restricted,
+  },
+  {
+    id: 'bnb-a7',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: true,
+    canWithdraw: true,
+    group: CurrencyGroupType.crypto,
+    isEnabled: true,
+    status: CurrencyStatus.regular,
+  },
+  {
+    id: 'bnb-a8',
+    name: 'BNB',
+    icon: '🔶',
+    canDeposit: true,
+    canWithdraw: false,
+    group: CurrencyGroupType.crypto,
+    isEnabled: false,
+    status: CurrencyStatus.temporarilyDisabled,
+  },
+];
+
+let mockMutate: jest.Mock;
+
+jest.mock('@casino/api', () => ({
+  useUpdateWalletByCurrencyMutation: () => ({
+    mutate: (...args: unknown[]) => mockMutate(...args),
+  }),
+  useGetCurrencyExchangeQuery: () => ({ data: undefined }),
+}));
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -154,9 +411,21 @@ jest.mock('@casino/utils', () => ({
 }));
 
 describe('WalletContent', () => {
-  const renderComponent = () => render(<WalletContent />);
+  const renderComponent = () =>
+    render(
+      <WalletContent
+        activeMoney={ACTIVE_MONEY}
+        activeCrypto={ACTIVE_CRYPTO}
+        availableMoney={AVAILABLE_MONEY}
+        availableCrypto={AVAILABLE_CRYPTO}
+      />,
+    );
 
   beforeEach(() => {
+    mockMutate = jest.fn(
+      (_data: unknown, options?: { onSuccess?: () => void }) =>
+        options?.onSuccess?.(),
+    );
     (toast.success as jest.Mock).mockClear();
     (toast.error as jest.Mock).mockClear();
     (toast.warning as jest.Mock).mockClear();
@@ -636,5 +905,130 @@ describe('WalletContent', () => {
       'walletContent.toasts.deactivated:DBP',
     );
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  describe('mutation error revert', () => {
+    it('deactivation error reverts currency back to active section', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      const activeSection = screen
+        .getByText('walletContent.activeCurrency')
+        .closest('section');
+
+      // Toggle off DBP (clean: balance=0, not default, no pending, no compliance)
+      const dbpCard = within(activeSection).getByText('DBP').closest('div');
+      const dbpToggle = within(dbpCard).getByRole('button', {
+        name: /toggle/i,
+      });
+      await user.click(dbpToggle);
+
+      // Swap mockMutate to call onError before confirming
+      mockMutate = jest.fn(
+        (_data: unknown, options?: { onError?: () => void }) =>
+          options?.onError?.(),
+      );
+
+      const modal = screen.getByRole('dialog');
+      await user.click(
+        within(modal).getByRole('button', {
+          name: 'walletContent.modals.confirmDeactivate.confirm',
+        }),
+      );
+
+      // DBP should be reverted back to active section
+      expect(within(activeSection).getByText('DBP')).toBeInTheDocument();
+      expect(toast.error).toHaveBeenCalledWith(
+        'walletContent.toasts.deactivationFailed',
+      );
+      expect(toast.success).not.toHaveBeenCalled();
+    });
+
+    it('activation error reverts currency back to available section', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      const availableSection = screen
+        .getByText('walletContent.otherAvailableCurrencies')
+        .closest('section');
+
+      // Click EUR in available section (regular status) → opens confirm-activate modal
+      await user.click(within(availableSection).getByText('EUR'));
+
+      // Swap mockMutate to call onError before confirming
+      mockMutate = jest.fn(
+        (_data: unknown, options?: { onError?: () => void }) =>
+          options?.onError?.(),
+      );
+
+      const modal = screen.getByRole('dialog');
+      await user.click(
+        within(modal).getByRole('button', {
+          name: 'walletContent.modals.confirmActivate.confirm',
+        }),
+      );
+
+      // EUR should be reverted back to available section
+      expect(within(availableSection).getByText('EUR')).toBeInTheDocument();
+      expect(toast.error).toHaveBeenCalledWith(
+        'walletContent.toasts.activationFailed',
+      );
+      expect(toast.success).not.toHaveBeenCalled();
+    });
+
+    it('selectNewDefault error reverts deactivation and selectedId', async () => {
+      const user = userEvent.setup();
+      renderComponent();
+      const activeSection = screen
+        .getByText('walletContent.activeCurrency')
+        .closest('section');
+
+      // Step 1: set DBP as default
+      const dbpCard = within(activeSection)
+        .getByText('DBP')
+        .closest('[data-active]');
+      await user.click(dbpCard);
+      const setDefaultModal = screen.getByRole('dialog');
+      await user.click(
+        within(setDefaultModal).getByRole('button', {
+          name: 'walletContent.modals.confirmSetDefault.confirm',
+        }),
+      );
+
+      // Clear toasts from set-default step
+      (toast.success as jest.Mock).mockClear();
+      (toast.error as jest.Mock).mockClear();
+
+      // Step 2: toggle off DBP → select-new-default modal
+      const dbpToggle = within(dbpCard.closest('div')).getByRole('button', {
+        name: /toggle/i,
+      });
+      await user.click(dbpToggle);
+
+      // Step 3: pick EUR as new default
+      const selectModal = screen.getByRole('dialog');
+      const cards = within(selectModal).getAllByText('EUR');
+      await user.click(cards[0]);
+
+      // Swap mockMutate to call onError before confirming
+      mockMutate = jest.fn(
+        (_data: unknown, options?: { onError?: () => void }) =>
+          options?.onError?.(),
+      );
+
+      // Step 4: confirm
+      await user.click(
+        within(selectModal).getByRole('button', {
+          name: 'walletContent.modals.selectNewDefault.confirm',
+        }),
+      );
+
+      // DBP should be reverted back to active section
+      expect(within(activeSection).getByText('DBP')).toBeInTheDocument();
+      // DBP should still be selected (selectedId reverted to 'dbp')
+      expect(dbpCard).toHaveAttribute('data-active', 'true');
+      expect(toast.error).toHaveBeenCalledWith(
+        'walletContent.toasts.deactivationFailed',
+      );
+      expect(toast.success).not.toHaveBeenCalled();
+    });
   });
 });

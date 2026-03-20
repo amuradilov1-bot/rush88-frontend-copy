@@ -3,8 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "preserve",
-    "composite": true,
-    "emitDeclarationOnly": false,
+    "noEmit": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "lib": ["dom", "dom.iterable", "esnext"],
@@ -21,8 +20,6 @@
       "@/*": ["src/*"]
     },
     "types": ["jest", "node"],
-    "outDir": "dist",
-    "rootDir": "src",
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
   },
   "include": [
@@ -48,39 +45,5 @@
     "eslint.config.cjs",
     "eslint.config.mjs"
   ],
-  "references": [
-    {
-      "path": "../../../libs/i18n"
-    },
-    {
-      "path": "../../../libs/locales"
-    },
-    {
-      "path": "../../../libs/hooks"
-    },
-    {
-      "path": "../../../libs/error-handling"
-    },
-    {
-      "path": "../../../libs/utils"
-    },
-    {
-      "path": "../../../libs/ui"
-    },
-    {
-      "path": "../../../libs/api"
-    },
-    {
-      "path": "../../../libs/auth"
-    },
-    {
-      "path": "../../../libs/layouts"
-    },
-    {
-      "path": "../../../libs/theme"
-    },
-    {
-      "path": "./tsconfig.spec.json"
-    }
-  ]
+  "references": []
 }

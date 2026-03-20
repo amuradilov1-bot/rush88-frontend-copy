@@ -77,6 +77,11 @@
   "targetDefaults": {
     "test": {
       "dependsOn": ["^build"]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default"],
+      "outputs": []
     }
   },
   "generators": {

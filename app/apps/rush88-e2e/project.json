@@ -1,0 +1,11 @@
+{
+  "name": "@casino/rush88-e2e",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p apps/rush88-e2e/tsconfig.json"
+      }
+    }
+  }
+}

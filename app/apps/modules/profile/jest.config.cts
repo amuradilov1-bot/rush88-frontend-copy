@@ -11,7 +11,7 @@ const config = {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',
   },
   moduleNameMapper: {
-    'next-auth/react': '<rootDir>/../../../__mocks__/next-image.js',
+    'next-auth/react': '<rootDir>/../../../__mocks__/next-auth-react.js',
     '^swiper/react$': '<rootDir>/../../../__mocks__/swiper-react.js',
     '^swiper$': '<rootDir>/../../../__mocks__/swiper.js',
   },

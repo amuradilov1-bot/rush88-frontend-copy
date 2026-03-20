@@ -1,0 +1,17 @@
+{
+  "name": "@casino/theme",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/theme/src",
+  "projectType": "library",
+  "tags": ["type:theme"],
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p libs/theme/tsconfig.typecheck.json"
+      }
+    }
+  }
+}

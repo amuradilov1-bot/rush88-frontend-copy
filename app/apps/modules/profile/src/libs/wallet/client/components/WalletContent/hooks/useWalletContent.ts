@@ -2,6 +2,7 @@
 import { useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@casino/ui';
+import { useUpdateWalletByCurrencyMutation } from '@casino/api';
 import {
   ActiveCurrency,
   AvailableCardAction,
@@ -10,12 +11,13 @@ import {
   DisplayMode,
   FiatCurrency,
 } from '@/libs/wallet/shared/types';
+import { FIAT_CURRENCIES } from '@/libs/wallet/shared';
 import {
   canDeactivateCurrency,
   getAvailableCardAction,
 } from '@/libs/wallet/shared/utils';
-import { ModalType, ActiveModal } from '../types';
-import { currenciesReducer } from './currenciesReducer';
+import { ModalType, ActiveModal, CurrenciesActionType } from '../types';
+import { currenciesReducer } from '../reducers/currenciesReducer';
 
 export const useWalletContent = (
   initialMoney: ActiveCurrency[],
@@ -25,6 +27,9 @@ export const useWalletContent = (
 ) => {
   const { t, i18n } = useTranslation('wallet');
   const locale = i18n.resolvedLanguage ?? 'en';
+
+  const { mutate: updateWalletByCurrency } =
+    useUpdateWalletByCurrencyMutation();
 
   const [currencies, dispatch] = useReducer(currenciesReducer, {
     activeMoney: initialMoney,
@@ -41,7 +46,7 @@ export const useWalletContent = (
     DisplayMode.crypto,
   );
   const [fiatCurrency, setFiatCurrency] = useState<FiatCurrency>(
-    FiatCurrency.EUR,
+    FIAT_CURRENCIES[0],
   );
 
   const closeModal = () => {
@@ -105,19 +110,51 @@ export const useWalletContent = (
 
   const handleConfirmDeactivate = () => {
     if (modal.type !== ModalType.confirmDeactivate) return;
-    dispatch({ type: 'DEACTIVATE_CURRENCY', currency: modal.currency });
-    toast.success(
-      t('walletContent.toasts.deactivated', { name: modal.currency.name }),
-    );
+    const { currency } = modal;
     closeModal();
+    dispatch({ type: CurrenciesActionType.deactivateCurrency, currency });
+    updateWalletByCurrency(
+      { id: currency.id, state: false },
+      {
+        onSuccess: () =>
+          toast.success(
+            t('walletContent.toasts.deactivated', { name: currency.name }),
+          ),
+        onError: () => {
+          dispatch({ type: CurrenciesActionType.revertDeactivation, currency });
+          toast.error(t('walletContent.toasts.deactivationFailed'));
+        },
+      },
+    );
   };
 
   const handleConfirmActivate = () => {
     if (modal.type !== ModalType.confirmActivate) return;
     const { currencyId, currencyName } = modal;
-    dispatch({ type: 'ACTIVATE_CURRENCY', id: currencyId });
-    toast.success(t('walletContent.toasts.activated', { name: currencyName }));
+    const originalAvailableCurrency = [
+      ...availableMoney,
+      ...availableCrypto,
+    ].find(availableCurrency => availableCurrency.id === currencyId);
     closeModal();
+    dispatch({ type: CurrenciesActionType.activateCurrency, id: currencyId });
+    updateWalletByCurrency(
+      { id: currencyId, state: true },
+      {
+        onSuccess: () =>
+          toast.success(
+            t('walletContent.toasts.activated', { name: currencyName }),
+          ),
+        onError: () => {
+          if (originalAvailableCurrency) {
+            dispatch({
+              type: CurrenciesActionType.revertActivation,
+              currency: originalAvailableCurrency,
+            });
+          }
+          toast.error(t('walletContent.toasts.activationFailed'));
+        },
+      },
+    );
   };
 
   const handleConfirmSetDefault = () => {
@@ -142,13 +179,35 @@ export const useWalletContent = (
       activeCurrency => activeCurrency.id === deactivatingId,
     );
     if (toDeactivate) {
+      const prevSelectedId = selectedId;
+      closeModal();
       setSelectedId(selectedNewDefaultId);
-      dispatch({ type: 'DEACTIVATE_CURRENCY', currency: toDeactivate });
-      toast.success(
-        t('walletContent.toasts.deactivated', { name: toDeactivate.name }),
+      dispatch({
+        type: CurrenciesActionType.deactivateCurrency,
+        currency: toDeactivate,
+      });
+      updateWalletByCurrency(
+        { id: toDeactivate.id, state: false },
+        {
+          onSuccess: () =>
+            toast.success(
+              t('walletContent.toasts.deactivated', {
+                name: toDeactivate.name,
+              }),
+            ),
+          onError: () => {
+            dispatch({
+              type: CurrenciesActionType.revertDeactivation,
+              currency: toDeactivate,
+            });
+            setSelectedId(prevSelectedId);
+            toast.error(t('walletContent.toasts.deactivationFailed'));
+          },
+        },
       );
+    } else {
+      closeModal();
     }
-    closeModal();
   };
 
   const otherActives = useMemo(

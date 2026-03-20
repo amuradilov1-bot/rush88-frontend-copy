@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Select } from '@rush88/ui';
+import { Button, Select } from '@casino/ui';
 import CoolingOffImg from 'public/images/cooling-off-image.avif';
 import CoolingOffImgFallback from 'public/images/cooling-off-image.png';
 

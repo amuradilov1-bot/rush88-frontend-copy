@@ -6,6 +6,11 @@
   "tags": ["type:locales"],
   "targets": {
     "lint": {},
-    "typecheck": {}
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p libs/locales/tsconfig.typecheck.json"
+      }
+    }
   }
 }

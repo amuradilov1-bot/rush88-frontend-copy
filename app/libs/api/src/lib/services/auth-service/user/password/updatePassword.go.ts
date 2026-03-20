@@ -3,10 +3,10 @@ import { AUTH_SERVICE_BASE_URL } from '../../config';
 import { normalizer, type UpdatePasswordParams } from './updatePassword.php';
 import type { TokenProvider } from '../../../../tokenProvider';
 
-export async function updatePassword(
+export const updatePassword = async (
   params: UpdatePasswordParams,
   tokenProvider?: TokenProvider,
-): Promise<unknown> {
+): Promise<unknown> => {
   const headers: Record<string, string> = {};
 
   if (tokenProvider) {
@@ -26,4 +26,4 @@ export async function updatePassword(
   );
 
   return normalizer(response);
-}
+};

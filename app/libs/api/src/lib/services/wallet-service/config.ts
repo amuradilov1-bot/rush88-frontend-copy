@@ -1,0 +1,3 @@
+export const WALLET_SERVICE_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
+export const WALLET_SERVICE_DEFAULT_FLAG = 'WALLET_SERVICE_GO_ENABLED';

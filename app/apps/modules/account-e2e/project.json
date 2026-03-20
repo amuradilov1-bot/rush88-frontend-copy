@@ -1,0 +1,11 @@
+{
+  "name": "@casino/account-e2e",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p apps/modules/account-e2e/tsconfig.json"
+      }
+    }
+  }
+}

@@ -3,7 +3,6 @@
   "compilerOptions": {
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
-    "composite": true,
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
