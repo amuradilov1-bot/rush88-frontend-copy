@@ -24,10 +24,10 @@ include:
       aws_access_key_id: $DEV_AWS_ACCESS_KEY_ID
       aws_secret_access_key: $DEV_AWS_SECRET_ACCESS_KEY
       environment: dev
-      docker_build_args: "--build-arg NEXT_PUBLIC_AUTH_API_BASE_URL=${NEXT_PUBLIC_AUTH_API_BASE_URL} --build-arg APP_THEMES=${APP_THEMES}"
+      docker_build_args: "--build-arg NEXT_PUBLIC_AUTH_API_BASE_URL=${NEXT_PUBLIC_AUTH_API_BASE_URL} --build-arg APP_THEMES=${APP_THEMES} --build-arg NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}"
       docker_file_path: docker/app/Dockerfile
       job_rules:
-        - if: '$CI_COMMIT_BRANCH'
+        - if: "$CI_COMMIT_BRANCH"
           when: manual
         - when: never
 
@@ -40,6 +40,6 @@ include:
       aws_secret_access_key: $DEV_AWS_SECRET_ACCESS_KEY
       ecs_cluster: $DEV_ECS_CLUSTER
       job_rules:
-        - if: '$CI_COMMIT_BRANCH'
+        - if: "$CI_COMMIT_BRANCH"
           when: manual
         - when: never
