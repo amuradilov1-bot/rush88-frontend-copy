@@ -8,8 +8,7 @@
       "@nx/react/typings/cssmodule.d.ts",
       "@nx/react/typings/image.d.ts"
     ],
-    "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
-    "composite": true
+    "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo"
   },
   "exclude": [
     "out-tsc",
@@ -29,19 +28,6 @@
     "**/*.stories.jsx",
     "**/*.stories.tsx"
   ],
-  "include": [
-    "src/**/*.js",
-    "src/**/*.jsx",
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "../layouts/src/rush88/mobileSidemenu.data.tsx"
-  ],
-  "references": [
-    {
-      "path": "../constants/tsconfig.lib.json"
-    },
-    {
-      "path": "../hooks/tsconfig.lib.json"
-    }
-  ]
+  "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
+  "references": []
 }

@@ -5,7 +5,7 @@ import Page from './page';
 
 describe('Page [locale]', () => {
   it('renders with locale from params (en)', async () => {
-    const jsx = await Page({ params: Promise.resolve({ locale: 'en' }) });
+    const jsx = await Page();
     render(jsx);
   });
 });

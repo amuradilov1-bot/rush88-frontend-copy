@@ -14,6 +14,11 @@
   "targets": {
     "lint": {},
     "test": {},
-    "typecheck": {}
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p libs/layouts/tsconfig.typecheck.json"
+      }
+    }
   }
 }

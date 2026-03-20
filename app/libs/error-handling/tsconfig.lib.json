@@ -3,7 +3,6 @@
   "compilerOptions": {
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
-    "composite": true,
     "resolveJsonModule": true,
     "types": ["node"]
   },
@@ -22,9 +21,5 @@
     "src/**/*.spec.jsx",
     "src/**/*.test.jsx"
   ],
-  "references": [
-    {
-      "path": "../api/tsconfig.lib.json"
-    }
-  ]
+  "references": []
 }

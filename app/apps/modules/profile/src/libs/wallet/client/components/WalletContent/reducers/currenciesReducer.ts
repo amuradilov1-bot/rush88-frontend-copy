@@ -1,27 +1,21 @@
 import {
-  ActiveCurrency,
   AvailableCurrency,
   CurrencyGroup,
   CurrencyStatus,
 } from '@/libs/wallet/shared/types';
+import {
+  WalletCurrenciesState,
+  CurrenciesAction,
+  CurrenciesActionType,
+} from '../types';
 
-export type WalletCurrenciesState = {
-  activeMoney: ActiveCurrency[];
-  activeCrypto: ActiveCurrency[];
-  availableMoney: AvailableCurrency[];
-  availableCrypto: AvailableCurrency[];
-};
-
-export type CurrenciesAction =
-  | { type: 'ACTIVATE_CURRENCY'; id: string }
-  | { type: 'DEACTIVATE_CURRENCY'; currency: ActiveCurrency };
-
+// TODO: Instead of using reducer we should manage state thrugh react query once the backend API requests are working fine
 export const currenciesReducer = (
   state: WalletCurrenciesState,
   action: CurrenciesAction,
 ): WalletCurrenciesState => {
   switch (action.type) {
-    case 'ACTIVATE_CURRENCY': {
+    case CurrenciesActionType.activateCurrency: {
       const { id } = action;
       const moneyMatch = state.availableMoney.find(
         currency => currency.id === id,
@@ -75,7 +69,7 @@ export const currenciesReducer = (
       }
       return state;
     }
-    case 'DEACTIVATE_CURRENCY': {
+    case CurrenciesActionType.deactivateCurrency: {
       const { currency } = action;
       const availableEntry: AvailableCurrency = {
         id: currency.id,
@@ -102,6 +96,44 @@ export const currenciesReducer = (
           activeCurrency => activeCurrency.id !== currency.id,
         ),
         availableCrypto: [...state.availableCrypto, availableEntry],
+      };
+    }
+    case CurrenciesActionType.revertActivation: {
+      const { currency } = action;
+      if (currency.group === CurrencyGroup.money) {
+        return {
+          ...state,
+          activeMoney: state.activeMoney.filter(
+            activeCurrency => activeCurrency.id !== currency.id,
+          ),
+          availableMoney: [...state.availableMoney, currency],
+        };
+      }
+      return {
+        ...state,
+        activeCrypto: state.activeCrypto.filter(
+          activeCurrency => activeCurrency.id !== currency.id,
+        ),
+        availableCrypto: [...state.availableCrypto, currency],
+      };
+    }
+    case CurrenciesActionType.revertDeactivation: {
+      const { currency } = action;
+      if (currency.group === CurrencyGroup.money) {
+        return {
+          ...state,
+          availableMoney: state.availableMoney.filter(
+            availableCurrency => availableCurrency.id !== currency.id,
+          ),
+          activeMoney: [...state.activeMoney, currency],
+        };
+      }
+      return {
+        ...state,
+        availableCrypto: state.availableCrypto.filter(
+          availableCurrency => availableCurrency.id !== currency.id,
+        ),
+        activeCrypto: [...state.activeCrypto, currency],
       };
     }
     default:

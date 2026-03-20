@@ -1,13 +1,13 @@
 import { SelectCard } from '@casino/ui';
 import { formatNumber } from '@casino/utils';
 import { useTranslation } from 'react-i18next';
+import { useGetCurrencyExchangeQuery } from '@casino/api';
 import {
   ActiveCurrency,
   CurrencyGroup,
   DisplayMode,
   FiatCurrency,
 } from '@/libs/wallet/shared/types';
-import { convertCryptoToFiat } from '@/libs/wallet/shared/utils';
 
 type ActiveCurrencyCardProps = {
   currency: ActiveCurrency;
@@ -35,9 +35,19 @@ export const ActiveCurrencyCard = ({
 
   const isCrypto = currency.group === CurrencyGroup.crypto;
   const showFiat = displayMode === DisplayMode.fiat && isCrypto;
-  const converted = showFiat
-    ? convertCryptoToFiat(currency.name, currency.balance, fiatCurrency)
-    : null;
+  const { data: exchangeResponse } = useGetCurrencyExchangeQuery({
+    request: {
+      params: { from: currency.name, to: fiatCurrency },
+    },
+    query: {
+      staleTime: 5 * 60 * 1000, // 5 minutes
+    },
+  });
+  const rate = parseFloat(exchangeResponse?.data[0]?.exchange ?? '');
+  const converted =
+    showFiat && exchangeResponse && !isNaN(rate)
+      ? rate * currency.balance
+      : null;
   const displayBalance = converted !== null ? converted : currency.balance;
   const displayFractionDigits =
     showFiat && converted !== null ? 2 : fractionDigits;

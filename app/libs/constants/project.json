@@ -4,5 +4,14 @@
   "sourceRoot": "libs/constants/src",
   "projectType": "library",
   "tags": ["type:constants"],
-  "targets": { "lint": {}, "test": {}, "typecheck": {} }
+  "targets": {
+    "lint": {},
+    "test": {},
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p libs/constants/tsconfig.typecheck.json"
+      }
+    }
+  }
 }

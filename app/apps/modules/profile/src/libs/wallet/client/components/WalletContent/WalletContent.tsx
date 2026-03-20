@@ -1,9 +1,5 @@
 'use client';
-import {
-  ActiveCurrency,
-  AvailableCurrency,
-  CurrencyStatus,
-} from '@/libs/wallet/shared/types';
+import { ActiveCurrency, AvailableCurrency } from '@/libs/wallet/shared/types';
 import { CurrencyGroup } from './CurrencyGroup';
 import { CurrencySection } from './CurrencySection';
 import { useWalletContent } from './hooks';
@@ -11,249 +7,20 @@ import { ActiveCurrencyCard } from './ActiveCurrencyCard';
 import { AvailableCurrencyCard } from './AvailableCurrencyCard';
 import { WalletModals } from './WalletModals';
 import { DisplayModeControls } from './DisplayModeControls';
-import { CurrencyGroup as CurrencyGroupType } from '@/libs/wallet/shared/types';
 
-const ACTIVE_MONEY: ActiveCurrency[] = [
-  {
-    id: 'eur',
-    name: 'EUR',
-    icon: '🇪🇺',
-    balance: 10000,
-    group: CurrencyGroupType.money,
-    isDefault: true,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-  {
-    id: 'dbp',
-    name: 'DBP',
-    icon: '🏴',
-    balance: 0,
-    group: CurrencyGroupType.money,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-  {
-    id: 'usd',
-    name: 'USD',
-    icon: '🇺🇸',
-    balance: 0,
-    group: CurrencyGroupType.money,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-];
+type WalletContentProps = {
+  activeMoney: ActiveCurrency[];
+  activeCrypto: ActiveCurrency[];
+  availableMoney: AvailableCurrency[];
+  availableCrypto: AvailableCurrency[];
+};
 
-const ACTIVE_CRYPTO: ActiveCurrency[] = [
-  {
-    id: 'bnb-1',
-    name: 'BNB',
-    icon: '🔶',
-    balance: 0,
-    group: CurrencyGroupType.crypto,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: true,
-    hasActiveWagering: false,
-  },
-  {
-    id: 'bnb-2',
-    name: 'BNB',
-    icon: '🔶',
-    balance: 10000000000000000,
-    group: CurrencyGroupType.crypto,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-  {
-    id: 'bnb-3',
-    name: 'BNB',
-    icon: '🔶',
-    balance: 0,
-    group: CurrencyGroupType.crypto,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: true,
-  },
-  {
-    id: 'bnb-4',
-    name: 'BNB',
-    icon: '🔶',
-    balance: 0,
-    group: CurrencyGroupType.crypto,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-  {
-    id: 'bnb-5',
-    name: 'BNB',
-    icon: '🔶',
-    balance: 0,
-    group: CurrencyGroupType.crypto,
-    isDefault: false,
-    hasPendingTransactions: false,
-    isLockedByCompliance: false,
-    hasActiveWagering: false,
-  },
-];
-
-const AVAILABLE_MONEY: AvailableCurrency[] = [
-  {
-    id: 'eur-a',
-    name: 'EUR',
-    icon: '🇪🇺',
-    canDeposit: true,
-    canWithdraw: true,
-    group: CurrencyGroupType.money,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'dbp-a',
-    name: 'DBP',
-    icon: '🏴',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.money,
-    isEnabled: false,
-    status: CurrencyStatus.temporarilyDisabled,
-  },
-  {
-    id: 'usd-a',
-    name: 'USD',
-    icon: '🇺🇸',
-    canDeposit: true,
-    canWithdraw: false,
-    group: CurrencyGroupType.money,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'try-a',
-    name: 'TRY',
-    icon: '🇹🇷',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.money,
-    isEnabled: false,
-    status: CurrencyStatus.restricted,
-  },
-  {
-    id: 'rub-a',
-    name: 'RUB',
-    icon: '🇷🇺',
-    canDeposit: false,
-    canWithdraw: true,
-    group: CurrencyGroupType.money,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'uah-a',
-    name: 'UAH',
-    icon: '🇺🇦',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.money,
-    isEnabled: false,
-    status: CurrencyStatus.temporarilyDisabled,
-  },
-];
-
-const AVAILABLE_CRYPTO: AvailableCurrency[] = [
-  {
-    id: 'bnb-a1',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: true,
-    canWithdraw: true,
-    group: CurrencyGroupType.crypto,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'bnb-a2',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.crypto,
-    isEnabled: false,
-    status: CurrencyStatus.restricted,
-  },
-  {
-    id: 'bnb-a3',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: true,
-    canWithdraw: false,
-    group: CurrencyGroupType.crypto,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'bnb-a4',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.crypto,
-    isEnabled: false,
-    status: CurrencyStatus.temporarilyDisabled,
-  },
-  {
-    id: 'bnb-a5',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: false,
-    canWithdraw: true,
-    group: CurrencyGroupType.crypto,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'bnb-a6',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: false,
-    canWithdraw: false,
-    group: CurrencyGroupType.crypto,
-    isEnabled: false,
-    status: CurrencyStatus.restricted,
-  },
-  {
-    id: 'bnb-a7',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: true,
-    canWithdraw: true,
-    group: CurrencyGroupType.crypto,
-    isEnabled: true,
-    status: CurrencyStatus.regular,
-  },
-  {
-    id: 'bnb-a8',
-    name: 'BNB',
-    icon: '🔶',
-    canDeposit: true,
-    canWithdraw: false,
-    group: CurrencyGroupType.crypto,
-    isEnabled: false,
-    status: CurrencyStatus.temporarilyDisabled,
-  },
-];
-
-export const WalletContent = () => {
+export const WalletContent = ({
+  activeMoney: initialActiveMoney,
+  activeCrypto: initialActiveCrypto,
+  availableMoney: initialAvailableMoney,
+  availableCrypto: initialAvailableCrypto,
+}: WalletContentProps) => {
   const {
     t,
     activeMoney,
@@ -277,10 +44,10 @@ export const WalletContent = () => {
     setDisplayMode,
     setFiatCurrency,
   } = useWalletContent(
-    ACTIVE_MONEY,
-    ACTIVE_CRYPTO,
-    AVAILABLE_MONEY,
-    AVAILABLE_CRYPTO,
+    initialActiveMoney,
+    initialActiveCrypto,
+    initialAvailableMoney,
+    initialAvailableCrypto,
   );
 
   return (

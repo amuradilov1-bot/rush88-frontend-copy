@@ -1,16 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "composite": true,
-    "declaration": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": false,
-    "noEmit": false,
+    "noEmit": true,
     "jsx": "preserve",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "types": ["node", "@nx/react/typings/image.d.ts"],
-    "tsBuildInfoFile": "../../dist/out-tsc/libs/layouts/tsconfig.tsbuildinfo"
+    "types": ["node", "@nx/react/typings/image.d.ts"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],
   "exclude": [
@@ -21,12 +16,5 @@
     "out-tsc",
     "node_modules"
   ],
-  "references": [
-    {
-      "path": "../ui"
-    },
-    {
-      "path": "../api"
-    }
-  ]
+  "references": []
 }

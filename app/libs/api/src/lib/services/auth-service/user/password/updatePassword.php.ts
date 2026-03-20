@@ -8,10 +8,10 @@ export type UpdatePasswordParams = {
   password_confirmation?: string;
 };
 
-export async function updatePassword(
+export const updatePassword = async (
   params: UpdatePasswordParams,
   tokenProvider?: TokenProvider,
-): Promise<unknown> {
+): Promise<unknown> => {
   const headers: Record<string, string> = {};
 
   if (tokenProvider) {
@@ -31,7 +31,7 @@ export async function updatePassword(
   );
 
   return normalizer(response);
-}
+};
 
 export const normalizer = (data: unknown): unknown => {
   return data;

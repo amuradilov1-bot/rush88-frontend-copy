@@ -3,7 +3,6 @@
   "compilerOptions": {
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
-    "composite": true,
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
@@ -21,15 +20,5 @@
     "src/**/*.spec.jsx",
     "src/**/*.test.jsx"
   ],
-  "references": [
-    {
-      "path": "../utils/tsconfig.lib.json"
-    },
-    {
-      "path": "../api/tsconfig.lib.json"
-    },
-    {
-      "path": "../shared-types/tsconfig.lib.json"
-    }
-  ]
+  "references": []
 }
